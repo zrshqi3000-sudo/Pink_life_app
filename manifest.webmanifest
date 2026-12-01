@@ -1,0 +1,18 @@
+{
+  "name": "Pink Life | زندگی صورتی",
+  "short_name": "Pink Life",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7fa",
+  "theme_color": "#f8e8ee",
+  "icons": [
+    {
+      "src": "pink_life_logo_icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
