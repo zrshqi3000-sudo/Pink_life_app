@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <meta name="description" content="Pink Life، همراه صورتی تو برای ساختن عادت‌های خوب، برنامه‌ریزی و رسیدن به هدف‌هایت.">
+  <title>Pink Life | زندگی صورتی</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #fff8fb;
+      color: #493541;
+      line-height: 1.9;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #d94d91;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+
+    .hero {
+      padding: 75px 20px;
+      text-align: center;
+      background: linear-gradient(145deg, #ffe2ef, #fff5fa, #f8e6ff);
+    }
+
+    .logo {
+      width: 125px;
+      height: 125px;
+      border-radius: 30px;
+      box-shadow: 0 12px 35px #d98dbb44;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      margin: 0;
+      color: #c83e83;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #795b70;
+      max-width: 550px;
+      margin: 15px auto 28px;
+    }
+
+    .download {
+      display: inline-block;
+      background: linear-gradient(135deg, #e85a9e, #c93c85);
+      color: white;
+      text-decoration: none;
+      padding: 13px 35px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: bold;
+      box-shadow: 0 8px 22px #d94d9144;
+      transition: .2s;
+    }
+
+    .download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px #d94d9155;
+    }
+
+    .features {
+      padding: 60px 7%;
+      text-align: center;
+    }
+
+    .features h2 {
+      color: #c83e83;
+      font-size: 28px;
+      margin-bottom: 35px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .item {
+      background: white;
+      border: 1px solid #f8dce9;
+      border-radius: 22px;
+      padding: 25px 18px;
+      box-shadow: 0 5px 20px #b85b8310;
+    }
+
+    .item .emoji {
+      font-size: 35px;
+    }
+
+    .item h3 {
+      color: #c83e83;
+      margin: 8px 0;
+    }
+
+    .item p {
+      color: #826d7b;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .guide {
+      background: #fff0f6;
+      padding: 45px 20px;
+      text-align: center;
+    }
+
+    .guide h2 {
+      color: #c83e83;
+    }
+
+    .guide p {
+      max-width: 600px;
+      margin: 10px auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9c8291;
+      font-size: 13px;
+    }
+
+    @media(max-width: 500px) {
+      header { padding: 15px 5%; }
+      .hero { padding: 55px 18px; }
+      .subtitle { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="assets/icon.png" alt="Pink Life">
+    Pink Life
+  </div>
+  <span>زندگی صورتی تو 💗</span>
+</header>
+
+<section class="hero">
+  <img class="logo" src="assets/icon.png" alt="لوگوی Pink Life">
+
+  <h1>زندگی رو قشنگ‌تر برنامه‌ریزی کن</h1>
+
+  <p class="subtitle">
+    یک قدم کوچک در هر روز؛
+    برای ساختن عادت‌های بهتر، رسیدن به هدف‌ها و داشتن روزهایی که دوستشان داری.
+  </p>
+
+  <a class="download" href="app-debug.apk" download>
+    ↓ دانلود رایگان Pink Life
+  </a>
+
+  <p style="font-size:12px;color:#987b8d;margin-top:15px">
+    مخصوص گوشی‌های اندرویدی
+  </p>
+</section>
+
+<section class="features">
+  <h2>همراه روزهای بهتر تو</h2>
+
+  <div class="grid">
+
+    <div class="item">
+      <div class="emoji">🌷</div>
+      <h3>عادت‌های روزانه</h3>
+      <p>عادت‌های خوبت رو بساز و پیشرفتت رو دنبال کن.</p>
+    </div>
+
+    <div class="item">
+      <div class="emoji">🎯</div>
+      <h3>هدف‌های شخصی</h3>
+      <p>هدف‌هات رو مشخص کن و قدم‌به‌قدم بهشون نزدیک شو.</p>
+    </div>
+
+    <div class="item">
+      <div class="emoji">📖</div>
+      <h3>برنامه‌ریزی روزانه</h3>
+      <p>کارها و برنامه‌های روزت رو مرتب و منظم نگه دار.</p>
+    </div>
+
+    <div class="item">
+      <div class="emoji">💰</div>
+      <h3>مدیریت پس‌انداز</h3>
+      <p>برای آرزوهات برنامه مالی داشته باش.</p>
+    </div>
+
+    <div class="item">
+      <div class="emoji">💌</div>
+      <h3>یادآوری‌های شخصی</h3>
+      <p>با پیام‌های روزانه، انگیزه‌ات رو زنده نگه دار.</p>
+    </div>
+
+    <div class="item">
+      <div class="emoji">🌙</div>
+      <h3>ثبت حال روزانه</h3>
+      <p>احساسات و لحظه‌های روزت رو ثبت کن.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="guide">
+  <h2>شروع زندگی صورتی فقط چند قدم فاصله داره 💗</h2>
+  <p>فایل برنامه رو دانلود کن، روی آن بزن و مراحل نصب اندروید رو دنبال کن.</p>
+  <p>ممکنه گوشی برای نصب برنامه خارج از فروشگاه، تأیید نصب رو ازت بخواد.</p>
+
+  <a class="download" href="app-debug.apk" download>
+    دانلود Pink Life
+  </a>
+</section>
+
+<footer>
+  © 2026 Pink Life | All Rights Reserved
+</footer>
+
+</body>
+</html>
