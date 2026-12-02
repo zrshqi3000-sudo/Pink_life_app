@@ -2,89 +2,323 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="google-site-verification" content="3I_C3TZ2TWaJPBFDaXvYHb4A5_nLYf7FfSKUiVSlKCA">
+<meta name="google-site-verification" content="3I_C3TZ2TWaJPBFDaXvYHb4A5_nLYf7FfSKUiVSlKCA">
 
-  <title>Pink Life | برنامه‌ریز روزانه و مدیریت عادت‌ها</title>
-  <meta name="description" content="Pink Life یک برنامه‌ریز روزانه برای مدیریت عادت‌ها، اهداف، کارها و ساختن یک زندگی منظم‌تر است.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://zrshqi3000-sudo.github.io/Pink_life_app/">
+<title>Pink Life | زندگی منظم‌تر، حال بهتر</title>
+<meta name="description" content="با Pink Life عادت‌ها، اهداف، کارها، خاطرات و مسیر پیشرفت خودت را مدیریت کن. برنامه‌ریز روزانه با طراحی زیبا و تجربه‌ای متفاوت.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zrshqi3000-sudo.github.io/Pink_life_app/">
+<meta name="theme-color" content="#170d25">
 
-  <meta name="theme-color" content="#f8d7e8">
-
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: linear-gradient(135deg,#fff1f7,#f8d7e8);
-      color: #493442;
-      text-align: center;
-    }
-    header { padding: 55px 20px 30px; }
-    .logo {
-      width: 115px;
-      height: 115px;
-      object-fit: contain;
-      border-radius: 28px;
-      box-shadow: 0 10px 30px #d89ab866;
-    }
-    h1 { font-size: 38px; color: #c34d89; margin-bottom: 12px; }
-    .subtitle { font-size: 17px; line-height: 2; }
-    .content {
-      max-width: 700px;
-      margin: 10px auto 50px;
-      padding: 30px 22px;
-      background: #ffffffd9;
-      border-radius: 25px;
-      box-shadow: 0 12px 35px #bd7d9b22;
-    }
-    h2 { color: #bd4d83; }
-    .features { line-height: 2.5; font-size: 15px; }
-    .download {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 16px 35px;
-      background: #d65b99;
-      color: white;
-      text-decoration: none;
-      border-radius: 15px;
-      font-weight: bold;
-    }
-    footer { padding: 20px; font-size: 12px; color: #98778a; }
-  </style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ color:#fff;
+ background:#130c20;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#ed4baf;
+ filter:blur(150px);
+ opacity:.22;
+ top:-180px;right:-150px;
+ z-index:-1;
+}
+body:after{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#7655ff;
+ filter:blur(150px);
+ opacity:.22;
+ bottom:-180px;left:-150px;
+ z-index:-1;
+}
+a{text-decoration:none;color:inherit}
+nav{
+ max-width:1150px;
+ margin:auto;
+ padding:25px 22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.brand{
+ display:flex;align-items:center;gap:12px;
+ font-size:21px;font-weight:bold;
+}
+.brand img{
+ width:45px;height:45px;
+ border-radius:14px;
+}
+.navlink{
+ color:#e8d8ef;
+ font-size:13px;
+}
+.hero{
+ max-width:1100px;
+ margin:auto;
+ padding:75px 22px 90px;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;
+ gap:45px;
+}
+.tag{
+ display:inline-block;
+ padding:10px 17px;
+ border:1px solid #ffffff25;
+ border-radius:30px;
+ background:#ffffff0c;
+ color:#f7a9d9;
+ font-size:12px;
+}
+h1{
+ font-size:clamp(38px,6vw,65px);
+ line-height:1.5;
+ margin:22px 0;
+}
+.gradient{
+ background:linear-gradient(90deg,#ff8dcf,#b99aff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.hero p{
+ color:#cbbbd7;
+ font-size:16px;
+ line-height:2.4;
+ max-width:540px;
+}
+.actions{
+ display:flex;gap:14px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+.btn{
+ display:inline-block;
+ padding:16px 25px;
+ border-radius:15px;
+ font-size:14px;
+ font-weight:bold;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-4px)}
+.primary{
+ background:linear-gradient(110deg,#f35eae,#a879ff);
+ box-shadow:0 10px 35px #db5cae55;
+}
+.secondary{
+ border:1px solid #ffffff35;
+ background:#ffffff0b;
+}
+.visual{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ min-height:340px;
+}
+.glass{
+ width:270px;height:310px;
+ border:1px solid #ffffff30;
+ border-radius:35px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff05);
+ backdrop-filter:blur(18px);
+ box-shadow:0 25px 90px #0005;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.glass img{
+ width:115px;height:115px;
+ border-radius:30px;
+ box-shadow:0 10px 45px #e75cac55;
+}
+.glass h2{font-size:25px;margin:22px 0 5px}
+.glass span{color:#d9c4e8;font-size:12px}
+.float{
+ position:absolute;
+ padding:15px 18px;
+ background:#ffffff13;
+ border:1px solid #ffffff25;
+ backdrop-filter:blur(15px);
+ border-radius:16px;
+ font-size:13px;
+ box-shadow:0 15px 35px #0004;
+}
+.f1{top:25px;right:0}
+.f2{bottom:25px;left:0}
+section{
+ max-width:1100px;
+ margin:auto;
+ padding:55px 22px;
+}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:30px}
+.section-title p{color:#bfaecb;line-height:2}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+.card{
+ padding:25px;
+ border-radius:23px;
+ border:1px solid #ffffff20;
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ backdrop-filter:blur(15px);
+ transition:.25s;
+}
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#f48bc9;
+}
+.emoji{font-size:29px}
+.card h3{font-size:17px}
+.card p{color:#c5b5d1;font-size:13px;line-height:2.2}
+.download-box{
+ text-align:center;
+ margin:50px auto;
+ padding:55px 20px;
+ border:1px solid #ffffff25;
+ border-radius:30px;
+ background:linear-gradient(130deg,#e64fa933,#8860e533);
+}
+.download-box h2{font-size:30px}
+.download-box p{color:#e0cde9;line-height:2}
+footer{
+ text-align:center;
+ padding:30px 15px;
+ color:#a99ab6;
+ font-size:12px;
+ border-top:1px solid #ffffff15;
+ line-height:2.5;
+}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
+ .hero p{margin:auto}
+ .actions{justify-content:center}
+ .visual{min-height:330px}
+ .cards{grid-template-columns:1fr}
+ .f1{right:0}
+ .f2{left:0}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <img class="logo" src="assets/icon.png" alt="لوگوی Pink Life">
-    <h1>Pink Life</h1>
-    <p class="subtitle">
-      زندگی‌ات را با قدم‌های کوچک، زیباتر بساز. 🌸
-    </p>
-  </header>
 
-  <main class="content">
-    <h2>زندگی منظم‌تر، حال بهتر</h2>
-    <p>با Pink Life عادت‌ها، کارهای روزانه و هدف‌هایت را در یک جا مدیریت کن.</p>
+<nav>
+ <div class="brand">
+  <img src="./assets/icon.png" alt="Pink Life">
+  <span>Pink Life</span>
+ </div>
+ <a class="navlink" href="#features">امکانات برنامه</a>
+</nav>
 
-    <div class="features">
-      🌷 مدیریت عادت‌های روزانه<br>
-      💗 ثبت اهداف و برنامه‌ها<br>
-      📖 دفتر خاطرات و ثبت حال روزانه<br>
-      🎯 پیگیری پیشرفت شخصی<br>
-      ✨ طراحی زیبا و کاربردی
-    </div>
-
-    <a class="download" href="app-debug.apk" download>
-      دانلود برنامه Pink Life
+<main>
+ <div class="hero">
+  <div>
+   <span class="tag">YOUR LIFE · YOUR RULES</span>
+   <h1>
+    زندگی خودت رو<br>
+    <span class="gradient">از نو طراحی کن.</span>
+   </h1>
+   <p>
+    هر روز یک شروع تازه است.
+    با Pink Life عادت‌هایت را بساز،
+    هدف‌هایت را دنبال کن و پیشرفتت را ببین.
+   </p>
+   <div class="actions">
+    <a class="btn primary" href="./app-debug.apk" download>
+     دانلود Pink Life ↓
     </a>
-  </main>
+    <a class="btn secondary" href="#features">
+     کشف امکانات
+    </a>
+   </div>
+  </div>
 
-  <footer>
-    © 2026 Pink Life. All Rights Reserved.
-  </footer>
+  <div class="visual">
+   <div class="float f1">✨ یک قدم بهتر</div>
+   <div class="glass">
+    <img src="./assets/icon.png" alt="لوگوی Pink Life">
+    <h2>Pink Life</h2>
+    <span>Make every day count</span>
+   </div>
+   <div class="float f2">💗 وقت درخشیدنه</div>
+  </div>
+ </div>
+
+ <section id="features">
+  <div class="section-title">
+   <h2>همه چیز برای رشد تو</h2>
+   <p>ابزارهایی برای ساختن روزهایی که دوست داری.</p>
+  </div>
+
+  <div class="cards">
+   <div class="card">
+    <div class="emoji">🌷</div>
+    <h3>عادت‌های روزانه</h3>
+    <p>عادت‌های خوب بساز و استمرار خودت رو دنبال کن.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">🎯</div>
+    <h3>هدف‌ها و برنامه‌ها</h3>
+    <p>هدف‌هات رو مشخص کن و قدم‌به‌قدم جلو برو.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">📖</div>
+    <h3>دفتر خاطرات</h3>
+    <p>لحظه‌ها، احساسات و اتفاقات روزانه‌ات رو ثبت کن.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">💰</div>
+    <h3>مدیریت هزینه‌ها</h3>
+    <p>مخارجت رو ثبت کن و برای پس‌اندازت برنامه بریز.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">🌙</div>
+    <h3>حال و هوای روز</h3>
+    <p>احساساتت رو بشناس و تغییرات روزانه‌ات رو ببین.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">✨</div>
+    <h3>تجربه شخصی</h3>
+    <p>برنامه‌ات رو با سلیقه خودت همراه کن.</p>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="download-box">
+   <h2>شروع تازه‌ات از همین‌جاست 💗</h2>
+   <p>Pink Life رو نصب کن و برای روزهای بهتر برنامه بریز.</p>
+   <a class="btn primary" href="./app-debug.apk" download>
+    دانلود نسخه اندروید
+   </a>
+   <p style="font-size:12px;margin-top:22px">
+    پس از دانلود، فایل APK رو باز کن و مراحل نصب رو انجام بده.
+   </p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ © 2026 Pink Life. All Rights Reserved.<br>
+ ساخته شده برای روزهایی بهتر.
+</footer>
+
 </body>
 </html>
