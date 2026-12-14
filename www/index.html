@@ -125,6 +125,15 @@
   <button class="btn soft" id="pl-notification-disable" style="width:100%;margin-top:8px">خاموش‌کردن یادآوری‌ها</button>
  </div>
  <div class="panel" style="margin-top:12px">
+  <b>یادآوری عادت‌های انجام‌نشده 🔔</b>
+  <p class="muted" style="line-height:2">اگر تا ساعت انتخابی عادت‌هایت را کامل نکرده باشی، یک اعلان دریافت می‌کنی. این یادآوری روی گوشی و بدون اینترنت کار می‌کند.</p>
+  <label for="pl-habit-reminder-time" style="display:block;margin:12px 0 6px;font-weight:700">ساعت یادآوری</label>
+  <input id="pl-habit-reminder-time" type="time" value="20:30" style="width:100%;direction:ltr;text-align:center">
+  <div id="pl-habit-reminder-status" class="muted" role="status" style="font-size:12px;margin:10px 0">یادآوری عادت‌ها هنوز فعال نشده است.</div>
+  <button class="btn" id="pl-habit-reminder-enable" style="width:100%">فعال‌کردن یادآوری عادت‌ها</button>
+  <button class="btn soft" id="pl-habit-reminder-disable" style="width:100%;margin-top:8px">خاموش‌کردن یادآوری عادت‌ها</button>
+ </div>
+ <div class="panel" style="margin-top:12px">
   <b>نام کاربر</b>
   <input id="pl-change-name" placeholder="نامت رو وارد کن" maxlength="28" style="margin-top:8px">
   <button class="btn" id="pl-save-name" style="width:100%;margin-top:8px">ذخیره نام</button>
@@ -258,7 +267,7 @@ function changeReport(n){let d=new Date(reportMonth+'-15T12:00:00');d.setMonth(d
 function renderHabits(){let [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate();$('habitMonth').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(new Date(y,m-1,15));let h='<thead><tr><th>عادت</th>';for(let d=1;d<=days;d++)h+='<th>'+fa(d)+'</th>';h+='</tr></thead><tbody>';
 db.habits.forEach(a=>{h+='<tr><td>'+esc(a.name)+'<div class="actions"><button onclick="renameHabit('+a.id+')">ویرایش</button><button onclick="removeHabit('+a.id+')">حذف</button></div></td>';for(let d=1;d<=days;d++){let date=month+'-'+String(d).padStart(2,'0'),k=a.id+'_'+date;h+='<td><input type="checkbox" '+(db.checks[k]?'checked':'')+' onchange="habitTick('+a.id+',\''+date+'\',this.checked)"></td>'}h+='</tr>'});if(!db.habits.length)h+='<tr><td>هنوز عادتی نداری</td></tr>';$('habitTable').innerHTML=h+'</tbody>';
 let total=0;let rows=db.habits.map(a=>{let n=0;for(let d=1;d<=days;d++)if(db.checks[a.id+'_'+month+'-'+String(d).padStart(2,'0')])n++;total+=n;return '<div class="barrow"><b>'+esc(a.name)+'</b><span>'+fa(n)+'/'+fa(days)+' · '+fa(Math.round(n/days*100))+'٪</span></div><div class="progress"><i style="width:'+n/days*100+'%"></i></div>'}).join('');$('habitStats').innerHTML=rows||'<div class="empty">عادت جدید اضافه کن.</div>'}
-window.habitTick=(id,date,v)=>{let k=id+'_'+date;if(v)db.checks[k]=true;else delete db.checks[k];persist();renderAll()};
+window.habitTick=(id,date,v)=>{let k=id+'_'+date;if(v)db.checks[k]=true;else delete db.checks[k];persist();renderAll();if(window.PinkLifeHabitReminder)window.PinkLifeHabitReminder.refresh()};
 window.renameHabit=id=>{let a=db.habits.find(x=>x.id===id),v=prompt('نام جدید عادت',a.name);if(v&&v.trim()){a.name=v.trim();persist();renderAll()}};
 window.removeHabit=id=>{if(!confirm('این عادت و ثبت‌های آن حذف شوند؟'))return;db.habits=db.habits.filter(x=>x.id!==id);Object.keys(db.checks).forEach(k=>{if(k.startsWith(id+'_'))delete db.checks[k]});persist();renderAll()};
 function renderTasks(){let date=fromPersianDate($('taskDate').value)||today(),filter=$('taskFilter').value;let arr=db.tasks.filter(t=>(t.date===date)&&(filter==='all'||(filter==='done'?t.done:!t.done))).sort((a,b)=>(a.time||'').localeCompare(b.time||''));$('taskList').innerHTML=arr.map(t=>'<div class="item"><input class="check" type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+t.id+',this.checked)"><div class="grow"><b style="'+(t.done?'text-decoration:line-through;color:#aa9ba2':'')+'">'+esc(t.name)+'</b><small>'+[t.time,t.priority].filter(Boolean).join(' · ')+'</small></div><button class="actions" onclick="deleteTask('+t.id+')">حذف</button></div>').join('')||'<div class="empty">برای این روز کاری ثبت نشده 🌷</div>'}
@@ -453,4 +462,42 @@ new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:tr
 </script>
 
 
+
+<script>
+(function(){
+ const TIME_KEY='pink_life_habit_reminder_v1',ID=880001;
+ const timeInput=document.getElementById('pl-habit-reminder-time'),status=document.getElementById('pl-habit-reminder-status');
+ const enable=document.getElementById('pl-habit-reminder-enable'),disable=document.getElementById('pl-habit-reminder-disable');
+ if(!timeInput||!status||!enable||!disable)return;
+ const api=()=>window.PinkLifeNotifications;
+ const read=()=>{try{return JSON.parse(localStorage.getItem(TIME_KEY)||'null')}catch(e){return null}};
+ const save=x=>localStorage.setItem(TIME_KEY,JSON.stringify(x));
+ const todayKey=()=>new Date().toISOString().slice(0,10);
+ function pendingNames(){let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1')||'{}')}catch(e){return []}
+  const date=todayKey(),habits=Array.isArray(db.habits)?db.habits:[],checks=db.checks||{};
+  return habits.filter(h=>!checks[h.id+'_'+date]).map(h=>h.name).filter(Boolean);
+ }
+ async function cancel(){const b=api();if(b&&b.isNativePlatform())try{await b.LocalNotifications.cancel({notifications:[{id:ID}]})}catch(e){}}
+ async function refresh(){
+  const cfg=read();if(!cfg||!cfg.enabled)return;
+  const b=api();if(!b||!b.isNativePlatform()){status.textContent='یادآوری عادت‌ها فقط در نسخه اندروید فعال می‌شود.';return}
+  const plugin=b.LocalNotifications;
+  let p=await plugin.checkPermissions();if(p.display!=='granted')p=await plugin.requestPermissions();
+  if(p.display!=='granted'){status.textContent='برای نمایش یادآوری، اجازه اعلان را از تنظیمات گوشی فعال کن.';return}
+  await cancel();
+  const names=pendingNames();if(!names.length){status.textContent='عادت‌های امروزت کامل شده‌اند. امشب اعلانی نمی‌فرستیم 💗';return}
+  const [hh,mm]=cfg.time.split(':').map(Number),at=new Date();at.setHours(hh,mm,0,0);
+  if(at.getTime()<=Date.now())at.setDate(at.getDate()+1);
+  const tomorrow=at.toISOString().slice(0,10)!==todayKey();
+  const body=tomorrow?'فردا هم برای عادت‌هایت وقت بگذار. 🌱':'هنوز این عادت‌ها باقی مانده: '+names.slice(0,3).join('، ')+(names.length>3?' و چند عادت دیگر.':'');
+  await plugin.schedule({notifications:[{id:ID,title:'یادآوری پینک لایف 💗',body,schedule:{at,allowWhileIdle:true}}]});
+  status.textContent='یادآوری عادت‌ها برای ساعت '+cfg.time+' تنظیم شد.';
+ }
+ enable.addEventListener('click',async()=>{const t=timeInput.value||'20:30';save({enabled:true,time:t});enable.disabled=true;status.textContent='در حال تنظیم یادآوری…';try{await refresh()}catch(e){status.textContent='تنظیم اعلان انجام نشد. مجوز اعلان گوشی را بررسی کن.'}finally{enable.disabled=false}});
+ disable.addEventListener('click',async()=>{save({enabled:false,time:timeInput.value||'20:30'});await cancel();status.textContent='یادآوری عادت‌ها خاموش شد.'});
+ const cfg=read();if(cfg&&cfg.time)timeInput.value=cfg.time;
+ window.PinkLifeHabitReminder={refresh};
+ if(cfg&&cfg.enabled)refresh().catch(()=>{status.textContent='برای تنظیم یادآوری، مجوز اعلان را بررسی کن.'});
+})();
+</script>
 </body></html>
