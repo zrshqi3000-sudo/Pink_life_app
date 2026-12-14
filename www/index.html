@@ -73,6 +73,34 @@
 </section>
 </main>
 
+<section class="page" id="wellness">
+ <div class="section"><h3>سلامت روزانه 🌿</h3><span class="pill">آب و فعالیت</span></div>
+ <div class="panel">
+  <b>آب نوشیده‌شده امروز 💧</b>
+  <div style="display:flex;align-items:center;gap:14px;margin:14px 0">
+   <div class="ring" id="waterRing" style="--deg:0deg"><b id="waterPct">۰٪</b></div>
+   <div><strong id="waterTotal" style="font-size:23px">۰</strong><div class="muted">میلی‌لیتر از هدف روزانه</div><div class="muted" id="waterRemaining" style="margin-top:5px">هدف: ۲۰۰۰ میلی‌لیتر</div></div>
+  </div>
+  <div class="progress"><i id="waterProgress" style="width:0%"></i></div>
+  <div class="formrow" style="margin-top:12px">
+   <button class="btn" type="button" onclick="addWater(250)">＋ ۲۵۰ میلی‌لیتر</button>
+   <button class="btn soft" type="button" onclick="addWater(500)">＋ ۵۰۰ میلی‌لیتر</button>
+  </div>
+  <div class="formrow"><input id="waterCustom" type="number" min="1" max="5000" inputmode="numeric" placeholder="مقدار دلخواه (میلی‌لیتر)"><button class="btn" type="button" onclick="addCustomWater()">ثبت مقدار</button></div>
+  <div class="muted" id="waterStatus" role="status">هر بار آب نوشیدی، مقدارش رو ثبت کن.</div>
+  <div class="section"><b>ثبت‌های امروز</b><button class="btn soft" type="button" onclick="resetTodayWater()">پاک‌کردن ثبت‌های امروز</button></div>
+  <div id="waterHistory" class="list"></div>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <b>فعالیت و ورزش 🏃</b>
+  <p class="muted" style="line-height:1.9">پیاده‌روی، دویدن یا تمرینت رو ثبت کن تا سابقه و مدت فعالیتت رو ببینی.</p>
+  <div class="formrow"><select id="activityType"><option value="پیاده‌روی">پیاده‌روی</option><option value="دویدن">دویدن</option><option value="تمرین در خانه">تمرین در خانه</option><option value="بدنسازی">بدنسازی</option><option value="یوگا">یوگا</option><option value="دوچرخه‌سواری">دوچرخه‌سواری</option><option value="شنا">شنا</option><option value="سایر">سایر</option></select><input id="activityMinutes" type="number" min="1" max="1440" inputmode="numeric" placeholder="مدت (دقیقه)"></div>
+  <div class="formrow"><input id="activityDate" class="persian-date" inputmode="numeric" placeholder="تاریخ شمسی"><button class="btn" type="button" onclick="addActivity()">ثبت فعالیت</button></div>
+  <div class="grid" style="margin:12px 0"><div class="card"><small>دقایق فعالیت این ماه</small><h2 id="activityMonthTotal">۰</h2></div><div class="card"><small>تعداد تمرین این ماه</small><h2 id="activityMonthCount">۰</h2></div></div>
+  <div id="activityHistory" class="list"></div>
+ </div>
+</section>
+
 <section class="page" id="settings">
  <div class="section"><h3>تنظیمات و ظاهر</h3><span class="pill">Pink Life</span></div>
  <div class="panel">
@@ -113,7 +141,7 @@
 </section>
 
 <nav class="nav" id="nav">
- <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
+ <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
 </nav>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
@@ -123,9 +151,10 @@ function fromPersianDate(value){if(!value)return '';let s=String(value).replace(
 function todayFa(){return toPersianDate(today())}
 function bindPersianDates(root=document){root.querySelectorAll('input.persian-date').forEach(el=>{if(el.dataset.boundJalali)return;el.dataset.boundJalali='1';if(/^\d{4}-\d{2}-\d{2}$/.test(el.value))el.value=toPersianDate(el.value);el.addEventListener('blur',()=>{let iso=fromPersianDate(el.value);if(iso)el.value=toPersianDate(iso)})})}
 function normalizeFormDates(f){['date','deadline'].forEach(k=>{if(f[k])f[k]=fromPersianDate(f[k])||f[k]})}
-const defaults={habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
+const defaults={water:{},activities:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
 let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1'))||defaults}catch(e){db=defaults}
 for(const k in defaults)if(db[k]===undefined)db[k]=defaults[k];
+if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];
 let month=new Date().toISOString().slice(0,7),reportMonth=month,selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
 function persist(){localStorage.setItem('pink_planner_v1',JSON.stringify(db))}
 // جمله‌ی روز: انتخاب بر اساس روز تقویم شمسی؛ آفلاین و ثابت در تمام همان روز.
@@ -208,7 +237,7 @@ const dailyLines=[
 const dailyOpeners=['برای امروز این را با خودت داشته باش:','یک یادآوری کوچک برای تو:','اگر امروز به یک جمله نیاز داشتی:','امروز این جمله را به خودت هدیه بده:','این هم پیام امروزت:'];
 function renderDailyQuote(){const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date());const part=k=>Number(parts.find(x=>x.type===k)?.value||1);const m=part('month'),d=part('day');const dayOfYear=(m<=6?(m-1)*31:186+(m-7)*30)+(d-1);const index=((dayOfYear%365)+365)%365;const opener=dailyOpeners[Math.floor(index/dailyLines.length)%dailyOpeners.length];$('dailyQuote').textContent=opener+' '+dailyLines[index%dailyLines.length]}
 
-function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها'};$('pageTitle').textContent=titles[p]||'پلنر من';renderAll()}
+function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها'};$('pageTitle').textContent=titles[p]||'پلنر من';renderAll()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function openModal(type,id=null){$('modal').dataset.type=type;$('modal').dataset.id=id||'';let fields='',titles={habit:'عادت جدید',task:'کار جدید',goal:'هدف جدید',reading:'ثبت مطالعه',expense:'ثبت هزینه'};$('modalTitle').textContent=titles[type];
 if(type==='habit')fields='<input name="name" required placeholder="نام عادت">';
@@ -252,9 +281,26 @@ function renderHome(){renderDailyQuote();let d=today(),[y,m]=month.split('-').ma
 let ts=db.tasks.filter(t=>t.date===d).slice(0,4);$('homeTaskList').innerHTML=ts.map(t=>'<div class="item"><input class="check" type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+t.id+',this.checked)"><div class="grow"><b>'+esc(t.name)+'</b><small>'+esc(t.time||'بدون ساعت')+'</small></div></div>').join('')||'<div class="empty">امروز هنوز کاری ثبت نکردی.</div>';
 $('homeHabitList').innerHTML=db.habits.map(a=>'<div class="item"><input class="check" type="checkbox" '+(db.checks[a.id+'_'+d]?'checked':'')+' onchange="habitTick('+a.id+',\''+d+'\',this.checked)"><div class="grow"><b>'+esc(a.name)+'</b></div></div>').join('')||'<div class="empty">هنوز عادتی اضافه نکردی.</div>';
 let md=db.moods[d];$('homeMood').innerHTML=md?'<div style="font-size:13px;text-align:center;padding:8px">'+(moodSet.find(x=>x[1]===md.mood)||['🌷'])[0][0]+' امروز حالت '+md.mood+' بوده</div>':'<div class="empty">هنوز حال امروزت رو ثبت نکردی.</div>'}
-function renderAll(){renderHome();renderHabits();renderTasks();renderGoals();renderJournal();renderMood();renderReading();renderExpenses();renderReport()}
+function renderAll(){renderHome();renderHabits();renderTasks();renderGoals();renderJournal();renderMood();renderReading();renderExpenses();renderReport();renderWellness()}
+function waterToday(){return db.water[today()]||[]}
+function renderWellness(){
+ const entries=waterToday(),total=entries.reduce((n,x)=>n+(+x.amount||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
+ $('waterTotal').textContent=fa(total);$('waterPct').textContent=fa(pct)+'٪';$('waterRing').style.setProperty('--deg',pct*3.6+'deg');$('waterProgress').style.width=pct+'%';
+ $('waterRemaining').textContent=total>=target?'به هدف امروزت رسیدی 💗':'تا هدف روزانه '+fa(target-total)+' میلی‌لیتر باقی مونده';
+ $('waterHistory').innerHTML=entries.slice().reverse().map(x=>'<div class="item"><div class="grow"><b>'+fa(x.amount)+' میلی‌لیتر</b><small>'+esc(x.time||'')+'</small></div><button class="actions" onclick="deleteWater('+x.id+')">حذف</button></div>').join('')||'<div class="empty">هنوز آبی برای امروز ثبت نکردی.</div>';
+ const arr=db.activities.filter(x=>monthKey(x.date)===month).slice().reverse();
+ $('activityMonthTotal').textContent=fa(arr.reduce((n,x)=>n+(+x.minutes||0),0));
+ $('activityMonthCount').textContent=fa(arr.length);
+ $('activityHistory').innerHTML=arr.slice(0,30).map(x=>'<div class="item"><div class="grow"><b>'+esc(x.type)+'</b><small>'+pretty(x.date)+' · '+fa(x.minutes)+' دقیقه</small></div><button class="actions" onclick="deleteActivity('+x.id+')">حذف</button></div>').join('')||'<div class="empty">هنوز فعالیتی ثبت نکردی.</div>';
+}
+window.addWater=amount=>{if(!db.water[today()])db.water[today()]=[];db.water[today()].push({id:Date.now(),amount,time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})});persist();renderWellness();$('waterStatus').textContent='مقدار آب ثبت شد. آفرین که حواست به خودت هست 💗'};
+window.addCustomWater=()=>{const v=+$('waterCustom').value;if(!Number.isFinite(v)||v<1||v>5000){alert('مقدار باید بین ۱ تا ۵۰۰۰ میلی‌لیتر باشد.');return}addWater(Math.round(v));$('waterCustom').value=''};
+window.deleteWater=id=>{db.water[today()]=waterToday().filter(x=>x.id!==id);persist();renderWellness()};
+window.resetTodayWater=()=>{if(!waterToday().length)return;if(!confirm('همه ثبت‌های آب امروز پاک شوند؟'))return;delete db.water[today()];persist();renderWellness()};
+window.addActivity=()=>{const type=$('activityType').value,minutes=+$('activityMinutes').value,date=fromPersianDate($('activityDate').value)||today();if(!Number.isFinite(minutes)||minutes<1||minutes>1440){alert('مدت فعالیت باید بین ۱ تا ۱۴۴۰ دقیقه باشد.');return}db.activities.push({id:Date.now(),type,minutes:Math.round(minutes),date});persist();$('activityMinutes').value='';$('activityDate').value=todayFa();renderWellness();};
+window.deleteActivity=id=>{db.activities=db.activities.filter(x=>x.id!==id);persist();renderWellness()};
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('taskDate').value=todayFa();$('taskDate').onchange=renderTasks;$('journalDate').value=todayFa();$('todayLabel').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+$('taskDate').value=todayFa();$('taskDate').onchange=renderTasks;$('journalDate').value=todayFa();$('activityDate').value=todayFa();$('todayLabel').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
 renderAll();
 const currentTheme=localStorage.getItem('pink_life_theme')||'pink';
 document.documentElement.dataset.theme=currentTheme;
@@ -290,7 +336,7 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
     !Array.isArray(d.habits)||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!Array.isArray(d.readings)||!Array.isArray(d.expenses)||
     !d.checks||typeof d.checks!=='object'||!d.journals||typeof d.journals!=='object'||!d.moods||typeof d.moods!=='object')throw new Error('invalid backup');
    if(!confirm('بازیابی، اطلاعات فعلی این برنامه را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی هم نسخه پشتیبان بگیر. ادامه می‌دهی؟'))return;
-   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,moods:d.moods,readings:d.readings,expenses:d.expenses};
+   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,moods:d.moods,readings:d.readings,expenses:d.expenses,water:d.water&&typeof d.water==='object'?d.water:{},activities:Array.isArray(d.activities)?d.activities:[]};
    localStorage.setItem('pink_planner_v1',JSON.stringify(clean));
    const settings=payload.settings||{};
    if(typeof settings.theme==='string'&&['pink','nature','ocean','lavender','vanilla','midnight'].includes(settings.theme))localStorage.setItem('pink_life_theme',settings.theme);
