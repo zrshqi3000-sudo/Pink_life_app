@@ -48,43 +48,36 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.PINKLIFE_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.PINKLIFE_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.PINKLIFE_KEY_PASSWORD }}
+          PINKLIFE_KEYSTORE_PATH: ${{ runner.temp }}/pinklife-release.jks
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_BASE64" || (echo "Missing PINKLIFE_KEYSTORE_BASE64 secret" && exit 1)
           test -n "$KEYSTORE_PASSWORD" || (echo "Missing PINKLIFE_KEYSTORE_PASSWORD secret" && exit 1)
           test -n "$KEY_ALIAS" || (echo "Missing PINKLIFE_KEY_ALIAS secret" && exit 1)
           test -n "$KEY_PASSWORD" || (echo "Missing PINKLIFE_KEY_PASSWORD secret" && exit 1)
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pinklife-release.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$PINKLIFE_KEYSTORE_PATH"
           python3 - <<'PY'
           from pathlib import Path
           import re
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          s = s.replace(
-              "android {",
-              """android {
+          if "signingConfigs {" not in s:
+              s = s.replace("android {", """android {
               signingConfigs {
                   release {
                       storeFile file(System.getenv("PINKLIFE_KEYSTORE_PATH"))
-                      storePassword System.getenv("PINKLIFE_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("PINKLIFE_KEY_ALIAS")
-                      keyPassword System.getenv("PINKLIFE_KEY_PASSWORD")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
                   }
               }
-          """,
-              1
-          )
+          """, 1)
           pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
           s, count = re.subn(pattern, r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
-          if count != 1:
-              raise SystemExit("Could not locate the Android release build type")
+          if count != 1 and "signingConfig signingConfigs.release" not in s:
+              raise SystemExit("Could not locate Android release build type")
           p.write_text(s)
           PY
-        env:
-          PINKLIFE_KEYSTORE_PATH: ${{ runner.temp }}/pinklife-release.jks
-          PINKLIFE_KEYSTORE_PASSWORD: ${{ secrets.PINKLIFE_KEYSTORE_PASSWORD }}
-          PINKLIFE_KEY_ALIAS: ${{ secrets.PINKLIFE_KEY_ALIAS }}
-          PINKLIFE_KEY_PASSWORD: ${{ secrets.PINKLIFE_KEY_PASSWORD }}
 
       - name: Build signed release APK
         working-directory: android
