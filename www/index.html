@@ -101,6 +101,15 @@
   <input id="pl-change-name" placeholder="نامت رو وارد کن" maxlength="28" style="margin-top:8px">
   <button class="btn" id="pl-save-name" style="width:100%;margin-top:8px">ذخیره نام</button>
  </div>
+ <div class="panel" style="margin-top:12px">
+  <b>پشتیبان‌گیری و بازیابی اطلاعات 💾</b>
+  <p class="muted" style="line-height:2">یک نسخه از اطلاعاتت روی گوشی ذخیره کن تا اگر گوشی عوض شد یا برنامه پاک شد، بتوانی اطلاعاتت را برگردانی. این قابلیت همیشه رایگان است.</p>
+  <button class="btn" id="pl-backup-export" style="width:100%;margin-top:8px">دریافت فایل پشتیبان</button>
+  <button class="btn soft" id="pl-backup-import" style="width:100%;margin-top:8px">بازیابی از فایل پشتیبان</button>
+  <input id="pl-backup-file" type="file" accept=".json,application/json" style="display:none">
+  <div id="pl-backup-status" class="muted" role="status" style="margin-top:9px;line-height:1.8">فایل پشتیبان فقط روی دستگاه خودت ساخته می‌شود.</div>
+ </div>
+
 </section>
 
 <nav class="nav" id="nav">
@@ -251,6 +260,49 @@ const currentTheme=localStorage.getItem('pink_life_theme')||'pink';
 document.documentElement.dataset.theme=currentTheme;
 document.querySelectorAll('.theme-choice').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===currentTheme);btn.addEventListener('click',()=>{document.documentElement.dataset.theme=btn.dataset.theme;localStorage.setItem('pink_life_theme',btn.dataset.theme);document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('active',x===btn))})});
 $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.trim();if(!n)return alert('اول اسمت رو وارد کن.');localStorage.setItem('pink_life_user_name_v2',n);$('pageTitle').textContent='سلام '+n+' عزیز 💗';alert('اسمت ذخیره شد 🌷')});
+
+(function(){
+ const exportBtn=$('pl-backup-export'),importBtn=$('pl-backup-import'),fileInput=$('pl-backup-file'),status=$('pl-backup-status');
+ if(!exportBtn||!importBtn||!fileInput||!status)return;
+ const notifyKey='pink_life_daily_notifications_v1';
+ const setStatus=t=>status.textContent=t;
+ exportBtn.addEventListener('click',()=>{
+  try{
+   const payload={app:'Pink Life',backupVersion:1,createdAt:new Date().toISOString(),
+    data:JSON.parse(localStorage.getItem('pink_planner_v1')||'{}'),
+    settings:{theme:localStorage.getItem('pink_life_theme')||'pink',
+     userName:localStorage.getItem('pink_life_user_name_v2')||'',
+     dailyNotifications:JSON.parse(localStorage.getItem(notifyKey)||'null')}};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='pink-life-backup-'+new Date().toISOString().slice(0,10)+'.json';
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   setStatus('فایل پشتیبان آماده شد. آن را در جای امنی نگه دار. 💗');
+  }catch(e){setStatus('ساخت فایل پشتیبان انجام نشد. دوباره تلاش کن.');}
+ });
+ importBtn.addEventListener('click',()=>fileInput.click());
+ fileInput.addEventListener('change',async()=>{
+  const file=fileInput.files&&fileInput.files[0];if(!file)return;
+  try{
+   const payload=JSON.parse(await file.text()),d=payload&&payload.data;
+   const required=['habits','checks','tasks','goals','journals','moods','readings','expenses'];
+   if(payload.app!=='Pink Life'||!d||typeof d!=='object'||!required.every(k=>Object.prototype.hasOwnProperty.call(d,k))||
+    !Array.isArray(d.habits)||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!Array.isArray(d.readings)||!Array.isArray(d.expenses)||
+    !d.checks||typeof d.checks!=='object'||!d.journals||typeof d.journals!=='object'||!d.moods||typeof d.moods!=='object')throw new Error('invalid backup');
+   if(!confirm('بازیابی، اطلاعات فعلی این برنامه را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی هم نسخه پشتیبان بگیر. ادامه می‌دهی؟'))return;
+   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,moods:d.moods,readings:d.readings,expenses:d.expenses};
+   localStorage.setItem('pink_planner_v1',JSON.stringify(clean));
+   const settings=payload.settings||{};
+   if(typeof settings.theme==='string'&&['pink','nature','ocean','lavender','vanilla','midnight'].includes(settings.theme))localStorage.setItem('pink_life_theme',settings.theme);
+   if(typeof settings.userName==='string')localStorage.setItem('pink_life_user_name_v2',settings.userName);
+   if(settings.dailyNotifications!==undefined)localStorage.setItem(notifyKey,JSON.stringify(settings.dailyNotifications));
+   setStatus('اطلاعات بازیابی شد. برنامه در حال بارگذاری دوباره است…');
+   setTimeout(()=>window.location.reload(),500);
+  }catch(e){setStatus('این فایل پشتیبان معتبر نیست یا قابل خواندن نیست. اطلاعات فعلی تغییر نکرد.');}
+  finally{fileInput.value='';}
+ });
+})();
+
 bindPersianDates();
 new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:true,subtree:true});
 </script>
