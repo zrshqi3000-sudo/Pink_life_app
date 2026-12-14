@@ -43,7 +43,7 @@ jobs:
           if-no-files-found: error
 
   release-unsigned:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    # Build the unsigned release on pushes as well, so each source update can produce an installable release artifact.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
