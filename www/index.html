@@ -423,7 +423,7 @@ $('taskDate').value=todayFa();$('taskDate').onchange=renderTasks;$('journalDate'
 renderAll();
 const currentTheme=localStorage.getItem('pink_life_theme')||'pink';
 document.documentElement.dataset.theme=currentTheme;
-document.querySelectorAll('.theme-choice').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===currentTheme);btn.addEventListener('click',()=>{document.documentElement.dataset.theme=btn.dataset.theme;localStorage.setItem('pink_life_theme',btn.dataset.theme);document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('active',x===btn))})});
+document.querySelectorAll('.theme-choice').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===currentTheme);btn.addEventListener('click',()=>{document.documentElement.removeAttribute('style');document.documentElement.dataset.theme=btn.dataset.theme;localStorage.setItem('pink_life_theme',btn.dataset.theme);document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('active',x===btn))})});
 $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.trim();if(!n)return alert('اول اسمت رو وارد کن.');localStorage.setItem('pink_life_user_name_v2',n);$('pageTitle').textContent='سلام '+n+' عزیز 💗';alert('اسمت ذخیره شد 🌷')});
 
 (function(){
@@ -662,8 +662,8 @@ new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:tr
  ['visionSymbol','visionColor','journalCategory','activityType'].forEach(id=>{const el=$(id);if(!el||el.dataset.customPicker)return;el.dataset.customPicker='1';const w=document.createElement('div');w.className='pl-select-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);el.classList.add('pl-select-native');const b=document.createElement('button');b.type='button';b.className='pl-select-trigger';b.onclick=()=>open(el);w.appendChild(b)});refresh();
  $('plPickerClose').onclick=close;backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
  // Vision photos
- let pending='';const vf=$('visionImageFile');$('visionImageChoose').onclick=()=>{vf.dataset.targetId='';vf.click()};$('visionImageClear').onclick=()=>{pending='';vf.value='';$('visionImagePreview').style.display='none'};
- vf.addEventListener('change',async()=>{const f=vf.files&&vf.files[0];if(!f)return;try{const data=await imageData(f,900,.68),id=vf.dataset.targetId;if(id){const v=db.visionBoard.find(x=>String(x.id)===id);if(!v)return;const old=v.image;v.image=data;try{persist();renderVision()}catch(e){v.image=old;alert('فضای ذخیره‌سازی کافی نیست. عکس کوچک‌تری انتخاب کن.')}}else{pending=data;$('visionImagePreviewImg').src=data;$('visionImagePreview').style.display='block'}}catch(e){alert('خواندن عکس انجام نشد.')}finally{vf.value=''}});
+ pendingVisionImage='';const vf=$('visionImageFile');$('visionImageChoose').onclick=()=>{vf.dataset.targetId='';vf.click()};$('visionImageClear').onclick=()=>{pendingVisionImage='';vf.value='';$('visionImagePreview').style.display='none'};
+ vf.addEventListener('change',async()=>{const f=vf.files&&vf.files[0];if(!f)return;try{const data=await imageData(f,900,.68),id=vf.dataset.targetId;if(id){const v=db.visionBoard.find(x=>String(x.id)===id);if(!v)return;const old=v.image;v.image=data;try{persist();renderVision()}catch(e){v.image=old;alert('فضای ذخیره‌سازی کافی نیست. عکس کوچک‌تری انتخاب کن.')}}else{pendingVisionImage=data;$('visionImagePreviewImg').src=data;$('visionImagePreview').style.display='block'}}catch(e){alert('خواندن عکس انجام نشد.')}finally{vf.value=''}});
  window.chooseVisionImage=id=>{vf.dataset.targetId=String(id);vf.click()};
  window.removeVisionImage=id=>{const v=db.visionBoard.find(x=>x.id===id);if(!v)return;const old=v.image;v.image='';try{persist();renderVision()}catch(e){v.image=old;alert('حذف عکس ذخیره نشد.')}};
 })();
