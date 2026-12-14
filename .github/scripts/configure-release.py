@@ -16,7 +16,7 @@ if missing:
     raise SystemExit("Missing signing environment variables: " + ", ".join(missing))
 
 source = gradle.read_text(encoding="utf-8")
-if "signingConfigs {" in source and "signingConfig signingConfigs.release" in source:
+if "signingConfig signingConfigs.release" in source:
     raise SystemExit("Release signing is already configured; refusing to patch twice.")
 
 marker = "    buildTypes {"
@@ -35,7 +35,7 @@ signing = """    signingConfigs {
 """
 source = source.replace(marker, signing + marker, 1)
 
-build_types_pos = source.index(marker) + len(signing)
+build_types_pos = source.index(marker) + len(marker)
 release_pos = source.find("release {", build_types_pos)
 if release_pos == -1:
     raise SystemExit("Could not find release build type; no changes made.")
