@@ -186,7 +186,7 @@
 </nav>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
-const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n), today=()=>new Date().toISOString().slice(0,10), monthKey=d=>d.slice(0,7), pretty=d=>d?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'';
+const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n), today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, monthKey=d=>d.slice(0,7), pretty=d=>d?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'';
 function toPersianDate(iso){if(!iso)return '';let d=new Date(iso+'T12:00:00'),p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),v={};p.forEach(x=>v[x.type]=x.value);return fa(v.year)+'/'+fa(v.month)+'/'+fa(v.day)}
 function fromPersianDate(value){if(!value)return '';let s=String(value).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/-/g,'/').trim();let m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';let jy=+m[1],jm=+m[2],jd=+m[3];if(jm<1||jm>12||jd<1||jd>31)return '';let base=Date.UTC(jy+621,2,20);for(let i=-40;i<=40;i++){let d=new Date(base+i*86400000),p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d),v={};p.forEach(x=>v[x.type]=+x.value);if(v.year===jy&&v.month===jm&&v.day===jd)return d.toISOString().slice(0,10)}return ''}
 function todayFa(){return toPersianDate(today())}
@@ -196,7 +196,7 @@ const defaults={visionBoard:[],journalMeta:{},water:{},activities:[],habits:[{id
 let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1'))||defaults}catch(e){db=defaults}
 for(const k in defaults)if(db[k]===undefined)db[k]=defaults[k];
 if(!Array.isArray(db.visionBoard))db.visionBoard=[];if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
-let month=new Date().toISOString().slice(0,7),reportMonth=month,calendarMonth=month,calendarSelected=today(),selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
+const currentISO=today(),currentJalali=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit'}).formatToParts(new Date(currentISO+'T12:00:00')),currentJParts={};currentJalali.forEach(x=>currentJParts[x.type]=x.value);let month=currentISO.slice(0,7),reportMonth=month,calendarMonth=currentJParts.year+'-'+currentJParts.month,calendarSelected=currentISO,selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
 function persist(){localStorage.setItem('pink_planner_v1',JSON.stringify(db))}
 // جمله‌ی روز: انتخاب بر اساس روز تقویم شمسی؛ آفلاین و ثابت در تمام همان روز.
 const dailyLines=[
@@ -341,11 +341,14 @@ function calendarDayItems(date){
  return items;
 }
 function renderCalendar(){
- const [y,m]=calendarMonth.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
- $('calendarMonth').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(new Date(y,m-1,15));
+ const [jy,jm]=calendarMonth.split('-').map(Number),dates=[];
+ for(let d=1;d<=31;d++){const iso=fromPersianDate(jy+'/'+jm+'/'+d);if(!iso)break;dates.push({day:d,iso})}
+ if(!dates.length)return;
+ const first=new Date(dates[0].iso+'T12:00:00');
+ $('calendarMonth').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(first);
  const heads=['ش','ی','د','س','چ','پ','ج'];let html=heads.map(x=>'<div class="calendar-head">'+x+'</div>').join('');
  const offset=(first.getDay()+1)%7;for(let i=0;i<offset;i++)html+='<div class="calendar-empty"></div>';
- for(let d=1;d<=days;d++){const date=calendarMonth+'-'+String(d).padStart(2,'0'),has=calendarDayItems(date).length>0,selected=date===calendarSelected;html+='<button type="button" class="calendar-day '+(selected?'selected ':'')+(has?'has-activity':'')+'" onclick="calendarChoose(\''+date+'\')"><span>'+fa(d)+'</span>'+(has?'<i></i>':'')+'</button>'}
+ dates.forEach(({day,iso})=>{const has=calendarDayItems(iso).length>0,selected=iso===calendarSelected;html+='<button type="button" class="calendar-day '+(selected?'selected ':'')+(has?'has-activity':'')+'" onclick="calendarChoose(\''+iso+'\')"><span>'+fa(day)+'</span>'+(has?'<i></i>':'')+'</button>'});
  $('calendarGrid').innerHTML=html;$('calendarSelectedDate').textContent=pretty(calendarSelected);
  const date=calendarSelected,done=db.habits.filter(h=>db.checks[h.id+'_'+date]).length,tasks=db.tasks.filter(t=>t.date===date&&t.done).length;
  const acts=(db.activities||[]).filter(x=>x.date===date),minutes=acts.reduce((n,x)=>n+(+x.minutes||0),0),water=(db.water&&db.water[date]||[]).reduce((n,x)=>n+(+x.amount||0),0);
@@ -353,8 +356,8 @@ function renderCalendar(){
  const items=calendarDayItems(date);$('calendarTimeline').innerHTML=items.map(x=>'<div class="item"><div class="grow">'+esc(x)+'</div></div>').join('')||'<div class="empty">برای این روز هنوز فعالیتی ثبت نشده.</div>';
 }
 window.calendarChoose=date=>{calendarSelected=date;renderCalendar()};
-window.calendarSelectToday=()=>{calendarSelected=today();calendarMonth=calendarSelected.slice(0,7);renderCalendar()};
-window.changeCalendarMonth=n=>{const d=new Date(calendarMonth+'-15T12:00:00');d.setMonth(d.getMonth()+n);calendarMonth=d.toISOString().slice(0,7);renderCalendar()};
+window.calendarSelectToday=()=>{calendarSelected=today();const p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit'}).formatToParts(new Date(calendarSelected+'T12:00:00')),v={};p.forEach(x=>v[x.type]=x.value);calendarMonth=v.year+'-'+v.month;renderCalendar()};
+window.changeCalendarMonth=n=>{let [y,m]=calendarMonth.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}calendarMonth=y+'-'+String(m).padStart(2,'0');renderCalendar()};
 
 function addVision(){const title=$('visionTitle').value.trim(),description=$('visionDescription').value.trim(),rawDate=$('visionDate').value.trim(),date=rawDate?(fromPersianDate(rawDate)||''):'';if(!title)return alert('عنوان رویا رو بنویس.');if(rawDate&&!date)return alert('تاریخ رو به شکل درست وارد کن.');db.visionBoard.unshift({id:Date.now(),title,description,date,symbol:$('visionSymbol').value,color:$('visionColor').value,created:today()});persist();$('visionTitle').value='';$('visionDescription').value='';$('visionDate').value='';renderVision();alert('به تابلوی آرزوهات اضافه شد ✨')}
 function renderVision(){const colors={pink:'linear-gradient(135deg,#f9e1eb,#f5edf7)',lilac:'linear-gradient(135deg,#eee4f7,#f8edf5)',mint:'linear-gradient(135deg,#e1f0e8,#f2f7ef)',gold:'linear-gradient(135deg,#f7edda,#fbf5e9)'};$('visionCount').textContent=fa(db.visionBoard.length)+' رویا';$('visionList').innerHTML=db.visionBoard.map(v=>'<article class="vision-card" style="background:'+(colors[v.color]||colors.pink)+'"><div style="font-size:25px">'+esc(v.symbol||'☆')+'</div><h4>'+esc(v.title)+'</h4><p>'+esc(v.description||'این رویا منتظر قدم‌های کوچک توست.')+'</p>'+(v.date?'<small>زمان دلخواه: '+pretty(v.date)+'</small>':'')+'<div class="vision-actions"><button type="button" onclick="deleteVision('+v.id+')">حذف از تابلو</button></div></article>').join('')||'<div class="empty">هنوز چیزی به تابلوت اضافه نکردی. اولین رویات رو ثبت کن 🌷</div>'}
