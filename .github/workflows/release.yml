@@ -72,8 +72,8 @@ jobs:
                   }
               }
           """, 1)
-          pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
-          s, count = re.subn(pattern, r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
+          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
+          s, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", s, count=1)
           if count != 1 and "signingConfig signingConfigs.release" not in s:
               raise SystemExit("Could not locate Android release build type")
           p.write_text(s)
