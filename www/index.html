@@ -19,6 +19,9 @@
 .theme-choice{border:1px solid var(--line);border-radius:14px;padding:13px 8px;background:var(--pink2);color:var(--deep);font:inherit}
 .theme-choice.active{outline:2px solid var(--rose);font-weight:bold}
 .persian-date{direction:rtl}
+.vision-card{border-radius:20px;padding:17px;margin:0 0 11px;min-height:130px;position:relative;overflow:hidden;border:1px solid #fff9;box-shadow:0 7px 20px #9b617012}
+.vision-card:after{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:#ffffff55;left:-32px;bottom:-62px}
+.vision-card h4{margin:8px 0;font-size:16px;position:relative;z-index:1}.vision-card p{margin:0;font-size:12px;line-height:1.9;white-space:pre-wrap;position:relative;z-index:1}.vision-card small{display:block;margin-top:12px;opacity:.8;position:relative;z-index:1}.vision-actions{display:flex;gap:7px;margin-top:12px;position:relative;z-index:1}.vision-actions button{border:0;border-radius:11px;padding:7px 10px;background:#ffffffa8;color:var(--deep);font:inherit;font-size:11px}
 </style><link rel="manifest" href="manifest.webmanifest"></head>
 <body><main class="app">
 <header class="top"><div><small id="todayLabel">پلنر شخصی تو</small><h1 id="pageTitle">خانه‌ی من</h1></div><div class="avatar"><img src="pink_life_logo_icon.png" alt="Pink Life" /></div></header>
@@ -46,6 +49,18 @@
 </section>
 <section class="page" id="goals">
  <div class="section"><h3>هدف‌های من</h3><button class="btn" onclick="openModal('goal')">＋ هدف جدید</button></div><div class="list" id="goalList"></div>
+</section>
+<section class="page" id="vision">
+ <div class="section"><h3>تابلوی آرزوها ✨</h3><span class="pill">ویژه پریمیوم</span></div>
+ <div class="welcome"><small>چیزهایی که می‌خواهی به زندگی‌ات دعوت کنی</small><h2>آینده‌ات را جلوی چشم نگه دار ♡</h2><p>هدف‌ها، تجربه‌ها و رویاهایی را که برایشان قدم برمی‌داری اینجا ثبت کن.</p></div>
+ <div class="panel">
+  <label class="muted" for="visionTitle">عنوان رویا یا هدف</label><input id="visionTitle" maxlength="70" placeholder="مثلاً سفر به یک شهر تازه">
+  <label class="muted" for="visionDescription">چرا برات مهمه؟</label><textarea id="visionDescription" maxlength="350" placeholder="چند خط درباره چیزی که می‌خواهی تجربه کنی..."></textarea>
+  <div class="formrow"><div style="flex:1"><label class="muted" for="visionDate">تاریخ دلخواه</label><input id="visionDate" class="persian-date" inputmode="numeric" placeholder="۱۴۰۵/۰۶/۰۱"></div><div style="flex:1"><label class="muted" for="visionSymbol">نشانه</label><select id="visionSymbol"><option>✈️</option><option>🏡</option><option>🎓</option><option>💼</option><option>💗</option><option>🌿</option><option>📚</option><option>🌍</option><option>🎨</option><option>⭐</option></select></div></div>
+  <label class="muted" for="visionColor">رنگ کارت</label><select id="visionColor"><option value="pink">صورتی</option><option value="lilac">یاسی</option><option value="mint">سبز ملایم</option><option value="gold">کرم</option></select>
+  <button class="btn" type="button" style="width:100%;margin-top:10px" onclick="addVision()">＋ افزودن به تابلوی من</button>
+ </div>
+ <div class="section"><h3>تابلوی من</h3><span class="muted" id="visionCount">۰ رویا</span></div><div id="visionList"></div>
 </section>
 <section class="page" id="journal">
  <div class="section"><h3>دفتر روزانه</h3><span class="pill">برای خودت بنویس</span></div>
@@ -167,7 +182,7 @@
 </section>
 
 <nav class="nav" id="nav">
- <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
+ <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="vision"><span>☆</span>آرزوها</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
 </nav>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
@@ -177,10 +192,10 @@ function fromPersianDate(value){if(!value)return '';let s=String(value).replace(
 function todayFa(){return toPersianDate(today())}
 function bindPersianDates(root=document){root.querySelectorAll('input.persian-date').forEach(el=>{if(el.dataset.boundJalali)return;el.dataset.boundJalali='1';if(/^\d{4}-\d{2}-\d{2}$/.test(el.value))el.value=toPersianDate(el.value);el.addEventListener('blur',()=>{let iso=fromPersianDate(el.value);if(iso)el.value=toPersianDate(iso)})})}
 function normalizeFormDates(f){['date','deadline'].forEach(k=>{if(f[k])f[k]=fromPersianDate(f[k])||f[k]})}
-const defaults={journalMeta:{},water:{},activities:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
+const defaults={visionBoard:[],journalMeta:{},water:{},activities:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
 let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1'))||defaults}catch(e){db=defaults}
 for(const k in defaults)if(db[k]===undefined)db[k]=defaults[k];
-if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
+if(!Array.isArray(db.visionBoard))db.visionBoard=[];if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
 let month=new Date().toISOString().slice(0,7),reportMonth=month,calendarMonth=month,calendarSelected=today(),selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
 function persist(){localStorage.setItem('pink_planner_v1',JSON.stringify(db))}
 // جمله‌ی روز: انتخاب بر اساس روز تقویم شمسی؛ آفلاین و ثابت در تمام همان روز.
@@ -263,7 +278,7 @@ const dailyLines=[
 const dailyOpeners=['برای امروز این را با خودت داشته باش:','یک یادآوری کوچک برای تو:','اگر امروز به یک جمله نیاز داشتی:','امروز این جمله را به خودت هدیه بده:','این هم پیام امروزت:'];
 function renderDailyQuote(){const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date());const part=k=>Number(parts.find(x=>x.type===k)?.value||1);const m=part('month'),d=part('day');const dayOfYear=(m<=6?(m-1)*31:186+(m-7)*30)+(d-1);const index=((dayOfYear%365)+365)%365;const opener=dailyOpeners[Math.floor(index/dailyLines.length)%dailyOpeners.length];$('dailyQuote').textContent=opener+' '+dailyLines[index%dailyLines.length]}
 
-function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها'};$('pageTitle').textContent=titles[p]||'پلنر من';renderAll()}
+function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',vision:'تابلوی آرزوها',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها'};$('pageTitle').textContent=titles[p]||'پلنر من';renderAll()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function openModal(type,id=null){$('modal').dataset.type=type;$('modal').dataset.id=id||'';let fields='',titles={habit:'عادت جدید',task:'کار جدید',goal:'هدف جدید',reading:'ثبت مطالعه',expense:'ثبت هزینه'};$('modalTitle').textContent=titles[type];
 if(type==='habit')fields='<input name="name" required placeholder="نام عادت">';
@@ -340,7 +355,10 @@ function renderCalendar(){
 window.calendarChoose=date=>{calendarSelected=date;renderCalendar()};
 window.calendarSelectToday=()=>{calendarSelected=today();calendarMonth=calendarSelected.slice(0,7);renderCalendar()};
 window.changeCalendarMonth=n=>{const d=new Date(calendarMonth+'-15T12:00:00');d.setMonth(d.getMonth()+n);calendarMonth=d.toISOString().slice(0,7);renderCalendar()};
-\nfunction renderAll(){renderHome();renderHabits();renderTasks();renderGoals();renderJournal();renderMood();renderReading();renderExpenses();renderReport();renderWellness();renderCalendar()}
+\nfunction addVision(){const title=$('visionTitle').value.trim(),description=$('visionDescription').value.trim(),rawDate=$('visionDate').value.trim(),date=rawDate?(fromPersianDate(rawDate)||''):'';if(!title)return alert('عنوان رویا رو بنویس.');if(rawDate&&!date)return alert('تاریخ رو به شکل درست وارد کن.');db.visionBoard.unshift({id:Date.now(),title,description,date,symbol:$('visionSymbol').value,color:$('visionColor').value,created:today()});persist();$('visionTitle').value='';$('visionDescription').value='';$('visionDate').value='';renderVision();alert('به تابلوی آرزوهات اضافه شد ✨')}
+function renderVision(){const colors={pink:'linear-gradient(135deg,#f9e1eb,#f5edf7)',lilac:'linear-gradient(135deg,#eee4f7,#f8edf5)',mint:'linear-gradient(135deg,#e1f0e8,#f2f7ef)',gold:'linear-gradient(135deg,#f7edda,#fbf5e9)'};$('visionCount').textContent=fa(db.visionBoard.length)+' رویا';$('visionList').innerHTML=db.visionBoard.map(v=>'<article class="vision-card" style="background:'+(colors[v.color]||colors.pink)+'"><div style="font-size:25px">'+esc(v.symbol||'☆')+'</div><h4>'+esc(v.title)+'</h4><p>'+esc(v.description||'این رویا منتظر قدم‌های کوچک توست.')+'</p>'+(v.date?'<small>زمان دلخواه: '+pretty(v.date)+'</small>':'')+'<div class="vision-actions"><button type="button" onclick="deleteVision('+v.id+')">حذف از تابلو</button></div></article>').join('')||'<div class="empty">هنوز چیزی به تابلوت اضافه نکردی. اولین رویات رو ثبت کن 🌷</div>'}
+window.deleteVision=id=>{if(!confirm('این مورد از تابلوی آرزوها حذف بشه؟'))return;db.visionBoard=db.visionBoard.filter(v=>v.id!==id);persist();renderVision()};
+function renderAll(){renderHome();renderHabits();renderTasks();renderGoals();renderJournal();renderMood();renderReading();renderExpenses();renderReport();renderWellness();renderCalendar();renderVision()}
 function waterToday(){return db.water[today()]||[]}
 function renderWellness(){
  const entries=waterToday(),total=entries.reduce((n,x)=>n+(+x.amount||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
