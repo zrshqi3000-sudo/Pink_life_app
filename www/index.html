@@ -151,7 +151,7 @@
    <button class="theme-choice" data-theme="midnight">🌙 شبانه</button>
   </div>
   <div class="panel" style="margin-top:12px;background:var(--bg)">
-   <b>ساخت تم اختصاصی 🎨</b><p class="muted" style="line-height:1.9">رنگ پس‌زمینه، کارت‌ها، رنگ اصلی و نوشته‌ها رو خودت انتخاب کن.</p>
+   <div class="section"><b>ساخت تم اختصاصی 🎨</b><span class="pill">ویژه پلنر پریمیوم</span></div><p class="muted" style="line-height:1.9">رنگ پس‌زمینه، کارت‌ها، رنگ اصلی و نوشته‌ها رو خودت انتخاب کن. تم اختصاصی یکی از امکانات پلنر پریمیومه و روی همین گوشی ذخیره می‌شه.</p>
    <div class="formrow"><label class="muted">پس‌زمینه<input id="plThemeBg" type="color" value="#fff7fa" style="height:46px;padding:4px;margin-top:5px"></label><label class="muted">کارت‌ها<input id="plThemePaper" type="color" value="#ffffff" style="height:46px;padding:4px;margin-top:5px"></label></div>
    <div class="formrow"><label class="muted">رنگ اصلی<input id="plThemePrimary" type="color" value="#bd718f" style="height:46px;padding:4px;margin-top:5px"></label><label class="muted">رنگ نوشته<input id="plThemeText" type="color" value="#46343d" style="height:46px;padding:4px;margin-top:5px"></label></div>
    <button class="btn" id="plThemeSave" type="button" style="width:100%">ذخیره و اعمال تم اختصاصی</button><button class="btn soft" id="plThemeReset" type="button" style="width:100%;margin-top:7px">بازگشت به تم‌های آماده</button><div class="muted" id="plThemeStatus" role="status" style="margin-top:8px">تم اختصاصی روی همین گوشی ذخیره می‌شود.</div>
@@ -615,12 +615,23 @@ new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:tr
  const getPedometer=()=>window.PinkLifeNotifications&&window.PinkLifeNotifications.CapacitorPedometer;
  const countEl=document.getElementById('stepCount'),bar=document.getElementById('stepProgress'),status=document.getElementById('stepStatus'),start=document.getElementById('stepStart'),stop=document.getElementById('stepStop');
  if(!countEl||!bar||!status||!start||!stop)return;
- const KEY='pink_life_steps_daily_v1',GOAL=6000;let listener=null;
+ const KEY='pink_life_steps_daily_v1',RAW_KEY='pink_life_steps_sensor_raw_v1',GOAL=6000;let listener=null;
  const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
  const current=()=>Number(read()[dayKey()]||0);
  function render(){const n=current();countEl.textContent=new Intl.NumberFormat('fa-IR').format(n);bar.style.width=Math.min(100,n/GOAL*100)+'%';document.getElementById('stepGoalText').textContent='هدف روزانه: '+new Intl.NumberFormat('fa-IR').format(GOAL)+' قدم · '+new Intl.NumberFormat('fa-IR').format(Math.max(0,GOAL-n))+' قدم باقی‌مانده'}
- function save(n){const all=read();all[dayKey()]=Math.max(0,Math.floor(Number(n)||0));localStorage.setItem(KEY,JSON.stringify(all));render()}
+ function saveSensorReading(rawValue){
+  const raw=Math.max(0,Math.floor(Number(rawValue)||0));if(!Number.isFinite(raw))return;
+  const all=read(),today=dayKey();let prev=null;
+  try{const x=JSON.parse(localStorage.getItem(RAW_KEY)||'null');if(x&&typeof x==='object'&&Number.isFinite(Number(x.raw)))prev={raw:Number(x.raw),day:x.day}}catch(e){}
+  let delta=0;
+  if(prev){delta=raw>=prev.raw?raw-prev.raw:raw}
+  else delta=raw;
+  all[today]=Math.max(0,Number(all[today])||0)+delta;
+  localStorage.setItem(KEY,JSON.stringify(all));
+  localStorage.setItem(RAW_KEY,JSON.stringify({raw,day:today}));
+  render();
+ }
  async function begin(){
   const bridge=window.PinkLifeNotifications,p=getPedometer();
   if(!bridge||!bridge.Capacitor||!bridge.Capacitor.isNativePlatform()){status.textContent='قدم‌شمار فقط در نسخه نصب‌شده اندروید کار می‌کند.';return}
@@ -631,8 +642,9 @@ new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:tr
    let permission=await p.checkPermissions();if(!permission||permission.activityRecognition!=='granted')permission=await p.requestPermissions();
    if(!permission||permission.activityRecognition!=='granted'){status.textContent='مجوز فعالیت بدنی داده نشد. از تنظیمات گوشی آن را فعال کن.';return}
    if(listener){try{await listener.remove()}catch(e){}listener=null}
-   listener=await p.addListener('measurement',data=>{if(data&&Number.isFinite(Number(data.numberOfSteps)))save(data.numberOfSteps)});
-   await p.startMeasurementUpdates();status.textContent='قدم‌شمار فعاله. شمارش در پس‌زمینه متوقف می‌شود.';
+   await p.startMeasurementUpdates();
+   listener=await p.addListener('measurement',data=>{if(data&&Number.isFinite(Number(data.numberOfSteps)))saveSensorReading(data.numberOfSteps)});
+   status.textContent='قدم‌شمار فعاله. شمارش هنگام باز بودن برنامه انجام می‌شود.';
   }catch(e){status.textContent='قدم‌شمار شروع نشد. مجوز فعالیت بدنی و حسگر گوشی را بررسی کن.';if(listener){try{await listener.remove()}catch(x){}listener=null}}
   finally{start.disabled=false}
  }
