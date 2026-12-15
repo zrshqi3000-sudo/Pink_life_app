@@ -640,7 +640,16 @@ const dailyLines=[
 const dailyOpeners=['برای امروز این را با خودت داشته باش:','یک یادآوری کوچک برای تو:','اگر امروز به یک جمله نیاز داشتی:','امروز این جمله را به خودت هدیه بده:','این هم پیام امروزت:'];
 function renderDailyQuote(){const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date());const part=k=>Number(parts.find(x=>x.type===k)?.value||1);const m=part('month'),d=part('day');const dayOfYear=(m<=6?(m-1)*31:186+(m-7)*30)+(d-1);const index=((dayOfYear%365)+365)%365;const opener=dailyOpeners[Math.floor(index/dailyLines.length)%dailyOpeners.length];$('dailyQuote').textContent=opener+' '+dailyLines[index%dailyLines.length]}
 
-async function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',vision:'تابلوی آرزوها',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها',routines:'روتین‌های من',profile:'پروفایل من'};$('pageTitle').textContent=titles[p]||'پلنر من';renderPage(p)}
+async function go(p){
+ const target=document.getElementById(p);
+ if(!target||!target.classList.contains('page')){console.warn('Pink Life: page not found',p);return}
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x===target));
+ document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ const titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',vision:'تابلوی آرزوها',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها',routines:'روتین‌های من',profile:'پروفایل من',selfcare:'مراقبت از خود',focus:'زمان تمرکز',letters:'نامه‌های آینده',achievements:'دستاوردها',search:'جست‌وجو',settings:'تنظیمات'};
+ $('pageTitle').textContent=titles[p]||'پلنر من';
+ try{renderPage(p)}catch(err){console.error('Pink Life page render failed:',p,err);const box=target.querySelector('.page-error')||document.createElement('div');box.className='page-error';box.style.cssText='margin:16px;padding:14px;border-radius:14px;background:#fff0f3;color:#8b2947;direction:rtl';box.textContent='این بخش به‌درستی بارگذاری نشد. لطفاً دوباره وارد شو.';if(!box.parentNode)target.prepend(box)}
+}
+window.go=go;
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 document.getElementById('topProfileButton').addEventListener('click',()=>go('profile'));
 function openModal(type,id=null){$('modal').dataset.type=type;$('modal').dataset.id=id||'';let fields='',titles={habit:'عادت جدید',task:'کار جدید',goal:'هدف جدید',reading:'ثبت مطالعه',expense:'ثبت هزینه'};$('modalTitle').textContent=titles[type];
@@ -756,7 +765,7 @@ const pinkWeeklyTemplates={"balanced":"شنبه: برنامه‌ریزی و کا
 function renderRoutines(){$('routine-content').style.display='block';let d={};try{d=JSON.parse(localStorage.getItem('pink_life_routines_v1')||'{}')}catch(e){}$('morningRoutine').value=d.morning||'';$('eveningRoutine').value=d.evening||'';$('weeklyTemplate').value=d.template||'balanced';$('weeklyRoutine').value=d.weekly||pinkWeeklyTemplates[$('weeklyTemplate').value]}
 window.saveRoutines=()=>{localStorage.setItem('pink_life_routines_v1',JSON.stringify({morning:$('morningRoutine').value.trim(),evening:$('eveningRoutine').value.trim(),template:$('weeklyTemplate').value,weekly:$('weeklyRoutine').value.trim()}));$('routineStatus').textContent='روتین‌ها و برنامه هفتگی ذخیره شدند. 🌷'};
 $('weeklyTemplate').addEventListener('change',()=>{$('weeklyRoutine').value=pinkWeeklyTemplates[$('weeklyTemplate').value]||''});
-function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:renderTasks,goals:renderGoals,journal:renderJournal,mood:renderMood,reading:renderReading,expenses:renderExpenses,reports:renderReport,wellness:renderWellness,calendar:renderCalendar,vision:renderVision,routines:renderRoutines};if(pages[p])pages[p]()}
+function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:renderTasks,goals:renderGoals,journal:renderJournal,mood:renderMood,reading:renderReading,expenses:renderExpenses,reports:renderReport,wellness:renderWellness,calendar:renderCalendar,vision:renderVision,routines:renderRoutines,selfcare:()=>window.PinkLifeRenderers?.selfcare?.(),focus:()=>window.PinkLifeRenderers?.focus?.(),letters:()=>window.PinkLifeRenderers?.letters?.(),achievements:()=>window.PinkLifeRenderers?.achievements?.(),search:()=>window.PinkLifeRenderers?.search?.()};if(pages[p])pages[p]()}
 function renderAll(){const p=document.querySelector('.page.active')?.id||'home';if(p==='home')renderHome();else{renderHome();renderPage(p)}}
 function waterToday(){return db.water[today()]||[]}
 function renderWellness(){
