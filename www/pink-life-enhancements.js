@@ -92,6 +92,7 @@ document.querySelectorAll('.theme-choice[data-theme]').forEach(b=>b.addEventList
 const active=localStorage.getItem('pink_life_theme')||'signature';applyTheme(active);
 document.getElementById('nav')?.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const p=b.dataset.page;if(p==='selfcare')renderSelfcare();if(p==='focus'){renderFocus();focusHistory()}if(p==='letters')renderLetters();if(p==='achievements')renderAchievements();if(p==='search')renderSearch();if(p==='reports')weeklyReport();if(p==='calendar')updateSpecialDayList()});
 if(window.renderPremiumInsights)window.renderPremiumInsights();if(window.renderCalendar)window.renderCalendar();if(window.renderRoutines)window.renderRoutines();
+window.PinkLifeRenderers={selfcare:renderSelfcare,focus:()=>{renderFocus();focusHistory()},letters:renderLetters,achievements:renderAchievements,search:renderSearch};
 renderMission();weeklyReport();showBirthday();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){showBirthday();renderMission()}});
 })();
