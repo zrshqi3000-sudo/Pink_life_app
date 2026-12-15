@@ -161,6 +161,48 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
 :root[data-theme="gotham"]{--bg:#181c27;--paper:#242a38;--pink:#d6b64c;--pink2:#34394a;--rose:#d6b64c;--deep:#f3e7b5;--ink:#f2f1e9;--muted:#b2b4bc;--line:#3a4050}
 :root[data-theme="gotham"] .nav{background:#242a38f2}:root[data-theme="gotham"] input,:root[data-theme="gotham"] textarea,:root[data-theme="gotham"] select{background:#2c3343;color:var(--ink)}:root[data-theme="gotham"] .ring:before{background:var(--paper)}
 :root[data-theme="wizarding"] .welcome{background:linear-gradient(135deg,#e8d8b8,#f7f0df)}:root[data-theme="disney"] .welcome{background:linear-gradient(135deg,#fbe7b6,#f8e9f4)}:root[data-theme="football"] .welcome{background:linear-gradient(135deg,#d9eed9,#eff8e9)}:root[data-theme="spider-hero"] .welcome{background:linear-gradient(135deg,#e7eafa,#f9e3e5)}
+/* Pink Life signature skins and unified picker */
+.theme-gallery .theme-choice{min-height:132px;padding:13px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;text-align:right;position:relative;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px #3a20300b;background:var(--paper)}
+.theme-gallery .theme-choice:after{content:"";position:absolute;inset:auto -15px -34px auto;width:105px;height:105px;border-radius:50%;background:var(--theme-accent,#f2c4d5);opacity:.2}
+.theme-gallery .theme-choice strong{font-size:13px;position:relative;z-index:1}.theme-gallery .theme-choice small{font-size:10px;line-height:1.7;color:var(--muted);position:relative;z-index:1}
+.theme-swatch{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--pink2);color:var(--rose);box-shadow:inset 0 0 0 1px var(--line)}
+.theme-gallery .theme-choice.active{outline:2px solid var(--rose);outline-offset:1px;transform:translateY(-2px)}
+.theme-gallery [data-theme="signature"]{--theme-accent:#eaa4bf;background:radial-gradient(circle at 90% 8%,#fbe1eb 0 24%,transparent 25%),linear-gradient(145deg,#fff,#fff5f9)}
+.theme-gallery [data-theme="lavender-dream"]{--theme-accent:#b9a2e8;background:radial-gradient(circle at 90% 12%,#e9e0fb 0 24%,transparent 25%),linear-gradient(145deg,#fff,#f6f1ff)}
+.theme-gallery [data-theme="disney"]{--theme-accent:#e9c27b;background:radial-gradient(circle at 90% 10%,#fbe7b6 0 25%,transparent 26%),linear-gradient(145deg,#fffdf7,#fff1f4)}
+.theme-gallery [data-theme="football"]{--theme-accent:#438454;background:repeating-linear-gradient(145deg,#f4fbf2 0 13px,#eaf5e8 13px 26px)}
+.theme-gallery [data-theme="wizarding"]{--theme-accent:#9b7547;background:radial-gradient(circle at 90% 12%,#e9d8b8 0 23%,transparent 24%),linear-gradient(145deg,#fffaf0,#f1e7d4)}
+.theme-gallery [data-theme="spider-hero"]{--theme-accent:#c83e4b;background:linear-gradient(135deg,#fff 0 48%,#f9e3e5 48% 72%,#e7eafa 72%)}
+.theme-gallery [data-theme="gotham"]{--theme-accent:#d6b64c;background:radial-gradient(circle at 90% 12%,#d6b64c22 0 24%,transparent 25%),linear-gradient(145deg,#252b3b,#171c28);border-color:#51586b}
+.theme-gallery [data-theme="gotham"] strong{color:#f5edcf}.theme-gallery [data-theme="gotham"] small{color:#c3c6d0}
+:root[data-theme="signature"] body{background-image:radial-gradient(ellipse at 8% 0%,#ffe4ee 0,transparent 36%),radial-gradient(ellipse at 95% 70%,#f7eafa 0,transparent 34%)}
+:root[data-theme="signature"] .welcome{background:linear-gradient(125deg,#f8dce7,#fcecf3 55%,#eee5fa);border:1px solid #f1d4e0}
+:root[data-theme="signature"] .welcome:after{content:"♡  ✧";font-size:52px;color:#c875982b}
+:root[data-theme="lavender-dream"] body{background-image:radial-gradient(ellipse at 10% 0%,#eee6ff 0,transparent 38%),linear-gradient(160deg,#faf8ff,#f3effb)}
+:root[data-theme="lavender-dream"] .welcome{background:linear-gradient(125deg,#ded2f6,#f3eaff);border:1px solid #d6c7f0}
+:root[data-theme="lavender-dream"] .welcome:after{content:"✦  ✧";color:#8065ad30}
+:root[data-theme="disney"] body{background-image:radial-gradient(circle at 90% 5%,#f8e1a966 0 3px,transparent 4px),radial-gradient(circle at 15% 28%,#e8c9ec66 0 4px,transparent 5px),linear-gradient(145deg,#fff9ee,#fff4f8)}
+:root[data-theme="disney"] .welcome{background:linear-gradient(120deg,#fbe7b6,#f8e9f4);border:1px solid #ecd7bd;border-radius:28px 28px 12px 28px}
+:root[data-theme="disney"] .welcome:after{content:"✧  ♕";color:#b9854d30}
+:root[data-theme="football"] body{background-image:repeating-linear-gradient(110deg,#e8f4e8 0 22px,#f2f8f0 22px 44px)}
+:root[data-theme="football"] .welcome{background:linear-gradient(120deg,#cfe7ce,#edf7e9);border:1px solid #bdd8bd;border-radius:18px}
+:root[data-theme="football"] .welcome:after{content:"⚽";font-size:76px;color:#43845422}
+:root[data-theme="wizarding"] body{background-image:radial-gradient(circle at 85% 4%,#d0b16a33 0 2px,transparent 3px),linear-gradient(145deg,#f6f0e3,#eee3d1)}
+:root[data-theme="wizarding"] .welcome{background:linear-gradient(125deg,#e7d6b4,#fbf4e6);border:1px solid #c9ad7e;border-radius:8px}
+:root[data-theme="wizarding"] .welcome:after{content:"✧  ✦";color:#8b673f30}
+:root[data-theme="spider-hero"] body{background-image:linear-gradient(135deg,#f8f9fd 0 48%,#f3e9eb 48% 50%,#edf0fa 50%)}
+:root[data-theme="spider-hero"] .welcome{background:linear-gradient(120deg,#dfe5f7,#f8dfe2);border:1px solid #cdd5e9;border-radius:9px 24px}
+:root[data-theme="spider-hero"] .welcome:after{content:"✳";font-size:88px;color:#c83e4b25}
+:root[data-theme="gotham"] body{background-image:radial-gradient(ellipse at 90% 0%,#d6b64c1c,transparent 34%),linear-gradient(145deg,#171c28,#222a39)}
+:root[data-theme="gotham"] .welcome{background:linear-gradient(125deg,#343b4e,#1c2230);border:1px solid #9a8347;border-radius:7px}
+:root[data-theme="gotham"] .welcome h2,:root[data-theme="gotham"] .welcome p,:root[data-theme="gotham"] .welcome small{color:#f3e7b5}
+:root[data-theme="gotham"] .card,:root[data-theme="gotham"] .panel,:root[data-theme="gotham"] .item{border-color:#3c4558}
+.theme-note{font-size:10px;color:var(--muted);line-height:1.9;margin:12px 2px 2px}
+.pl-select-wrap{position:relative;width:100%;min-width:0}.pl-select-native{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.pl-select-trigger{min-height:44px;gap:12px;cursor:pointer}.pl-select-trigger:focus-visible,.pl-picker-option:focus-visible,.pl-picker-close:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.pl-picker-backdrop{padding:16px;align-items:center}.pl-picker-sheet{border:1px solid var(--line);border-radius:24px;max-height:min(72vh,620px);padding:19px 16px;box-shadow:0 22px 70px #21132255}
+.pl-picker-title{font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.pl-picker-option{min-height:50px;border-radius:12px;margin:3px 0}.pl-picker-close{min-height:46px;font-weight:700}
+@media(max-width:420px){.theme-gallery{gap:8px}.theme-gallery .theme-choice{min-height:126px;padding:11px 9px}.theme-gallery .theme-choice strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body{background:#fff!important;padding:0}.nav,.btn,.top button{display:none!important}.page{display:none!important}#reports{display:block!important}.panel,.card{box-shadow:none;break-inside:avoid}}</style><link rel="manifest" href="manifest.webmanifest"></head>
 <body><main class="app">
@@ -193,7 +235,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
  <div class="section"><h3>هدف‌های من</h3><button class="btn" onclick="openModal('goal')">＋ هدف جدید</button></div><div class="list" id="goalList"></div>
 </section>
 <section class="page" id="vision">
- <div class="section"><h3>تابلوی آرزوها ✨</h3><span class="pill">ویژه رایگان</span></div>
+ <div class="section"><h3>تابلوی آرزوها ✨</h3><span class="pill"></span></div>
  <div class="welcome"><small>چیزهایی که می‌خواهی به زندگی‌ات دعوت کنی</small><h2>آینده‌ات را جلوی چشم نگه دار ♡</h2><p>هدف‌ها، تجربه‌ها و رویاهایی را که برایشان قدم برمی‌داری اینجا ثبت کن.</p></div>
  <div class="panel">
   <label class="muted" for="visionTitle">عنوان رویا یا هدف</label><input id="visionTitle" maxlength="70" placeholder="مثلاً سفر به یک شهر تازه">
@@ -214,7 +256,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
   <label class="muted">دسته‌بندی</label><select id="journalCategory"><option value="روزمره">روزمره</option><option value="شخصی">شخصی</option><option value="خاطره">خاطره</option><option value="ایده">ایده</option><option value="قدردانی">قدردانی</option><option value="کار و تحصیل">کار و تحصیل</option></select>
   <label class="muted">امروز چه چیزی در ذهنت مانده؟</label><textarea id="journalText" placeholder="هر چیزی که دوست داری اینجا بنویس..."></textarea>
   <input id="journalPhotoFile" type="file" accept="image/*" hidden>
-  <button class="btn soft" type="button" style="width:100%;margin-top:9px" onclick="chooseJournalPhoto()">＋ افزودن عکس به یادداشت · رایگان</button>
+  <button class="btn soft" type="button" style="width:100%;margin-top:9px" onclick="chooseJournalPhoto()">＋ افزودن عکس به یادداشت</button>
   <div id="journalPhotoPreview" class="muted" style="display:none;margin-top:8px"></div>
   <button class="btn" style="width:100%;margin-top:9px" onclick="saveJournal()">ذخیره یادداشت</button>
  </div>
@@ -237,7 +279,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
 <section class="page" id="expenses">
  <div class="section"><h3>مدیریت هزینه‌ها</h3><button class="btn" onclick="openModal('expense')">＋ ثبت هزینه</button></div>
  <div class="grid"><div class="card"><small>مجموع هزینه‌های این ماه</small><h2 id="expenseTotal">۰ تومان</h2></div><div class="card"><small>تعداد تراکنش‌ها</small><h2 id="expenseCount">۰</h2></div></div>
- <div class="panel" style="margin-top:12px"><div class="section"><b>بودجه ماهانه · رایگان</b><span class="pill">مدیریت مالی پیشرفته</span></div>
+ <div class="panel" style="margin-top:12px"><div class="section"><b>بودجه ماهانه</b><span class="pill">مدیریت مالی پیشرفته</span></div>
  <div class="formrow"><input id="monthlyBudgetInput" type="number" min="1" inputmode="numeric" placeholder="بودجه این ماه به تومان"><button class="btn" type="button" onclick="saveMonthlyBudget()">ثبت بودجه</button></div>
  <div id="monthlyBudgetStatus" class="muted" style="margin-top:8px">با تعیین سقف هزینه، مخارج ماهانه‌ات را کنترل کن.</div><div class="progress" style="margin-top:9px"><i id="monthlyBudgetProgress" style="width:0%"></i></div></div>
  <div class="section"><h3>ریز هزینه‌ها</h3></div><div class="list" id="expenseList"></div>
@@ -247,7 +289,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
  <div class="panel" id="weeklyLifeReport" style="margin-bottom:12px"><b>گزارش هفتگی زندگی</b><div id="weeklyLifeReportContent" class="muted" style="margin-top:8px"></div></div><div class="panel"><div class="monthbar"><button onclick="changeReport(-1)">ماه قبل</button><b id="reportMonth"></b><button onclick="changeReport(1)">ماه بعد</button></div><div class="stat"><div class="ring" id="reportRing"><b id="reportPct">۰٪</b></div><div><b>پیشرفت عادت‌ها</b><small style="display:block;margin-top:5px" id="reportTicks">۰ تیک ثبت شده</small></div></div><div class="section"><h3>عملکرد هفتگی عادت‌ها</h3></div><div class="chart" id="weekChart"></div></div>
  <div class="section"><h3>جمع‌بندی ماه</h3></div><div class="grid"><div class="card"><small>کارهای تکمیل‌شده</small><h2 id="reportTasks">۰</h2></div><div class="card"><small>صفحات مطالعه</small><h2 id="reportPages">۰</h2></div><div class="card"><small>روزهای ثبت حال</small><h2 id="reportMoods">۰</h2></div><div class="card"><small>هزینه ثبت‌شده</small><h2 id="reportExpenses">۰</h2></div></div>
  <div class="panel" id="premium-insights" style="margin-top:12px">
-  <div class="section"><b>تحلیل پیشرفته عادت‌ها ✨</b><span class="pill">رایگان</span></div>
+  <div class="section"><b>تحلیل پیشرفته عادت‌ها ✨</b><span class="pill"></span></div>
   <div id="premium-insights-content" class="muted">روند عادت‌ها، درصد پایبندی و نشان‌های پیشرفتت را اینجا ببین.</div>
  </div>
 </section>
@@ -258,7 +300,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
 <section class="page" id="search"><div class="section"><h3>جست‌وجوی همه‌چیز</h3></div><div class="panel"><input id="globalSearchInput" type="search" placeholder="عادت، کار، هدف، یادداشت، مناسبت"><div id="globalSearchResults" class="list"></div></div></section></main>
 
 <section class="page" id="calendar">
- <div class="section"><h3>تقویم و تاریخچه فعالیت‌ها 🗓️</h3><span class="pill">تقویم پایه رایگان</span></div>
+ <div class="section"><h3>تقویم و تاریخچه فعالیت‌ها 🗓️</h3><span class="pill">تقویم </span></div>
  <div class="panel"><div class="monthbar"><button type="button" onclick="changeCalendarMonth(-1)">ماه قبل</button><b id="calendarMonth"></b><button type="button" onclick="changeCalendarMonth(1)">ماه بعد</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="muted" style="font-size:12px;margin-top:12px">نقطه‌های صورتی یعنی در آن روز فعالیتی ثبت کرده‌ای. یک روز را انتخاب کن تا جزئیاتش را ببینی.</div></div>
  <div class="panel" id="calendar-advanced-panel" style="margin-top:12px"><div class="section"><b id="calendarSelectedDate">خلاصه روز</b><button class="btn soft" type="button" onclick="calendarSelectToday()">امروز</button></div>
   <div class="grid"><div class="card"><small>عادت‌های انجام‌شده</small><h2 id="calHabits">۰</h2></div><div class="card"><small>کارهای تکمیل‌شده</small><h2 id="calTasks">۰</h2></div><div class="card"><small>فعالیت ورزشی</small><h2 id="calActivity">۰ دقیقه</h2></div><div class="card"><small>آب نوشیده‌شده</small><h2 id="calWater">۰ ml</h2></div></div>
@@ -304,36 +346,20 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
  <div class="panel">
   <b>تم دلخواهت رو انتخاب کن 🌈</b>
   <p class="muted">با انتخاب هر تم، رنگ تمام بخش‌های برنامه تغییر می‌کنه.</p>
-  <div class="theme-grid">
-   <button class="theme-choice" data-theme="signature">🌸 صورتی امضای پینک لایف</button>
-   <button class="theme-choice" data-theme="lavender-dream">💜 رؤیای یاسی</button>
-   <button class="theme-choice" data-theme="disney">🏰 قصه‌های جادویی</button>
-   <button class="theme-choice" data-theme="football">⚽ استادیوم</button>
-   <button class="theme-choice" data-theme="wizarding">🪄 دنیای جادو</button>
-   <button class="theme-choice" data-theme="spider-hero">🕸️ قهرمان تارها</button>
-   <button class="theme-choice" data-theme="gotham">🦇 شهر گاتهام</button>
+  <div class="theme-grid theme-gallery">
+   <button class="theme-choice" data-theme="signature"><span class="theme-swatch">♡</span><strong>امضای صورتی</strong><small>لطیف، درخشان و مخصوص پینک لایف</small></button>
+   <button class="theme-choice" data-theme="lavender-dream"><span class="theme-swatch">✦</span><strong>رؤیای یاسی</strong><small>آرام، خیال‌انگیز و آسمانی</small></button>
+   <button class="theme-choice" data-theme="disney"><span class="theme-swatch">✧</span><strong>قصه‌ی جادویی</strong><small>افسانه‌ای، درخشان و لطیف</small></button>
+   <button class="theme-choice" data-theme="football"><span class="theme-swatch">⚽</span><strong>شب استادیوم</strong><small>سبز چمنی، پرانرژی و ورزشی</small></button>
+   <button class="theme-choice" data-theme="wizarding"><span class="theme-swatch">✧</span><strong>کتابخانه‌ی جادو</strong><small>کلاسیک، رازآلود و گرم</small></button>
+   <button class="theme-choice" data-theme="spider-hero"><span class="theme-swatch">✳</span><strong>قهرمان تارها</strong><small>گرافیکی، جسور و پرتحرک</small></button>
+   <button class="theme-choice" data-theme="gotham"><span class="theme-swatch">♜</span><strong>شب‌های گاتهام</strong><small>تیره، سینمایی و طلایی</small></button>
   </div>
-  <div class="panel" style="margin-top:12px">
-   <div class="section"><b>تم‌های ویژه و رایگان ✨</b><span class="pill">همه آزاد</span></div>
-   <p class="muted" style="line-height:1.9">تمام تم‌های قبلی ویژه هم رایگان باقی می‌مانند.</p>
-   <div class="theme-grid">
-    <button class="theme-choice" data-theme="premium-desert">🏜️ کویر طلایی</button>
-    <button class="theme-choice" data-theme="premium-forest">🌲 جنگل مخملی</button>
-    <button class="theme-choice" data-theme="premium-noir">🖤 نوآر لوکس</button>
-    <button class="theme-choice" data-theme="premium-cyber">💜 سایبر نئون</button>
-    <button class="theme-choice" data-theme="premium-ice">🧊 یخ قطبی</button>
-    <button class="theme-choice" data-theme="premium-academia">📚 دارک آکادمیا</button>
-    <button class="theme-choice" data-theme="premium-terracotta">🧱 سفال و مس</button>
-    <button class="theme-choice" data-theme="premium-citrus">🍋 مرکبات</button>
-    <button class="theme-choice" data-theme="premium-orchid">🪻 ارکیده</button>
-    <button class="theme-choice" data-theme="premium-oceanic">🌌 اعماق اقیانوس</button>
-   </div>
-   <div class="muted" id="premiumThemeStatus" role="status" style="margin-top:9px">همه تم‌ها برای همه کاربران باز هستند.</div>
-  </div>
+  <p class="theme-note">هر تم با پس‌زمینه، جزئیات تزئینی، کارت‌ها و دکمه‌های هماهنگ طراحی شده است.</p>
 
  </div>
   <div class="panel" style="margin-top:12px">
-  <b>قفل برنامه با رمز عبور 🔐 · رایگان</b><p class="muted">رمز ۴ تا ۸ رقمی تنظیم کن. هنگام بازگشت به برنامه پس از خروج، رمز خواسته می‌شود.</p><input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ۴ تا ۸ رقمی" style="width:100%;margin:8px 0"><button class="btn" id="appPinSave" type="button" style="width:100%">فعال‌کردن یا تغییر رمز</button><button class="btn soft" id="appPinRemove" type="button" style="width:100%;margin-top:8px">غیرفعال‌کردن قفل</button><div id="appPinStatus" class="muted" role="status" style="margin-top:8px"></div>
+  <b>قفل برنامه با رمز عبور 🔐 · </b><p class="muted">رمز ۴ تا ۸ رقمی تنظیم کن. هنگام بازگشت به برنامه پس از خروج، رمز خواسته می‌شود.</p><input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ۴ تا ۸ رقمی" style="width:100%;margin:8px 0"><button class="btn" id="appPinSave" type="button" style="width:100%">فعال‌کردن یا تغییر رمز</button><button class="btn soft" id="appPinRemove" type="button" style="width:100%;margin-top:8px">غیرفعال‌کردن قفل</button><div id="appPinStatus" class="muted" role="status" style="margin-top:8px"></div>
  </div>
  <div class="panel" style="margin-top:12px">
   <b>یادآوری‌های روزانه 🔔</b>
@@ -360,7 +386,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
  </div>
  <div class="panel" style="margin-top:12px">
   <b>پشتیبان‌گیری و بازیابی اطلاعات 💾</b>
-  <p class="muted" style="line-height:2">یک نسخه از اطلاعاتت روی گوشی ذخیره کن تا اگر گوشی عوض شد یا برنامه پاک شد، بتوانی اطلاعاتت را برگردانی. این قابلیت همیشه رایگان است.</p>
+  <p class="muted" style="line-height:2">یک نسخه از اطلاعاتت روی گوشی ذخیره کن تا اگر گوشی عوض شد یا برنامه پاک شد، بتوانی اطلاعاتت را برگردانی. اطلاعاتت همیشه در اختیار خودت می‌ماند.</p>
   <button class="btn" id="pl-backup-export" style="width:100%;margin-top:8px">دریافت فایل پشتیبان</button>
   <button class="btn soft" id="pl-backup-import" style="width:100%;margin-top:8px">بازیابی از فایل پشتیبان</button>
   <input id="pl-backup-file" type="file" accept=".json,application/json" style="display:none">
@@ -370,12 +396,12 @@ body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var
 </section>
 
 <section class="page" id="routines">
- <div class="section"><h3>روتین‌های شخصی 🌅</h3><span class="pill">رایگان</span></div>
+ <div class="section"><h3>روتین‌های شخصی 🌅</h3><span class="pill"></span></div>
  <div id="routine-content"><div class="panel"><b>☀️ روتین صبح</b><p class="muted">هر کار را در یک خط بنویس.</p><textarea id="morningRoutine" rows="5"></textarea><b style="display:block;margin-top:12px">🌙 روتین شب</b><textarea id="eveningRoutine" rows="5"></textarea><button class="btn" type="button" style="width:100%;margin-top:10px" onclick="saveRoutines()">ذخیره روتین‌ها</button></div><div class="panel" style="margin-top:12px"><b>📅 قالب برنامه هفتگی</b><select id="weeklyTemplate" style="width:100%;margin:8px 0"><option value="balanced">هفته متعادل</option><option value="study">هفته مطالعه و یادگیری</option><option value="wellness">هفته مراقبت از خود</option></select><textarea id="weeklyRoutine" rows="7"></textarea><button class="btn" type="button" style="width:100%;margin-top:10px" onclick="saveRoutines()">ذخیره برنامه هفتگی</button><div id="routineStatus" class="muted" role="status" style="margin-top:8px"></div></div></div>
 </section>
 <section class="page" id="profile">
  <div class="section"><h3>پروفایل من 💗</h3><span class="pill">شخصی و روی همین گوشی</span></div>
- <div class="panel"><b>پروفایل‌های این دستگاه · رایگان</b><p class="muted">هر پروفایل دفتر، عادت‌ها، هدف‌ها و تنظیمات جداگانه دارد و اطلاعاتش روی همین گوشی ذخیره می‌شود.</p><div id="profileSwitcher" class="list"></div><div class="formrow"><input id="newProfileName" maxlength="28" placeholder="نام پروفایل جدید"><button class="btn" type="button" onclick="createPinkProfile()">افزودن</button></div><div id="multiProfileStatus" class="muted" role="status" style="margin-top:8px"></div></div>
+ <div class="panel"><b>پروفایل‌های این دستگاه</b><p class="muted">هر پروفایل دفتر، عادت‌ها، هدف‌ها و تنظیمات جداگانه دارد و اطلاعاتش روی همین گوشی ذخیره می‌شود.</p><div id="profileSwitcher" class="list"></div><div class="formrow"><input id="newProfileName" maxlength="28" placeholder="نام پروفایل جدید"><button class="btn" type="button" onclick="createPinkProfile()">افزودن</button></div><div id="multiProfileStatus" class="muted" role="status" style="margin-top:8px"></div></div>
  <div class="panel" style="text-align:center">
   <img id="profileAvatarPreview" src="pink_life_logo_icon.png" alt="تصویر پروفایل" style="width:104px;height:104px;border-radius:32px;object-fit:cover;background:var(--pink2);padding:3px">
   <div style="margin-top:12px"><input id="profilePhotoFile" type="file" accept="image/*" style="display:none"><button class="btn soft" id="profilePhotoChoose" type="button">انتخاب عکس پروفایل</button><button class="btn soft" id="profilePhotoRemove" type="button" style="margin-right:6px">حذف عکس</button></div>
@@ -839,18 +865,21 @@ bindPersianDates();
  window.switchPinkProfile=id=>{const a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]'),old=a.find(p=>p.id===localStorage.getItem(PINK_PROFILE_ACTIVE)),next=a.find(p=>p.id===id);if(!old||!next)return;old.snapshot=pinkCaptureProfile();localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,id);pinkRestoreProfile(next.snapshot||{});location.reload()};
  window.createPinkProfile=()=>{const n=$('newProfileName').value.trim(),a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]');if(!n){$('multiProfileStatus').textContent='نام پروفایل را وارد کن.';return}if(a.length>=5){$('multiProfileStatus').textContent='حداکثر ۵ پروفایل می‌توانی بسازی.';return}const old=a.find(p=>p.id===localStorage.getItem(PINK_PROFILE_ACTIVE));if(old)old.snapshot=pinkCaptureProfile();const id='profile_'+Date.now(),blank={'pink_planner_v1':'{}','pink_life_user_name_v2':n};a.push({id,name:n,snapshot:blank});localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,id);pinkRestoreProfile(blank);location.reload()};
  renderPinkProfiles();
+ const allowedThemes=['signature','lavender-dream','disney','football','wizarding','spider-hero','gotham'];
  const savedTheme=localStorage.getItem('pink_life_theme')||'signature';
- if(['pink','nature','ocean','lavender','vanilla','midnight'].includes(savedTheme))localStorage.setItem('pink_life_theme','signature');
- if(savedTheme.startsWith('premium:'))localStorage.setItem('pink_life_theme','premium-'+savedTheme.slice(8));
- const activeTheme=localStorage.getItem('pink_life_theme')||'signature';document.documentElement.dataset.theme=activeTheme;
+ const activeTheme=allowedThemes.includes(savedTheme)?savedTheme:'signature';
+ localStorage.setItem('pink_life_theme',activeTheme);document.documentElement.dataset.theme=activeTheme;
  document.querySelectorAll('.theme-choice[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===activeTheme));
- // Custom select bottom sheet
- const backdrop=$('plPickerBackdrop'),head=$('plPickerTitle'),list=$('plPickerOptions');
- function close(){backdrop.classList.remove('open')}
- function refresh(){document.querySelectorAll('.pl-select-wrap').forEach(w=>{const a=w.querySelector('select'),b=w.querySelector('.pl-select-trigger');if(a&&b)b.textContent=a.options[a.selectedIndex]?.textContent||'انتخاب'})}
- function open(sel){head.textContent=sel.id==='visionSymbol'?'انتخاب نشانه':sel.id==='visionColor'?'انتخاب رنگ کارت':sel.id==='journalCategory'?'دسته‌بندی یادداشت':'نوع فعالیت';list.innerHTML='';Array.from(sel.options).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pl-picker-option'+(o.value===sel.value?' selected':'');b.textContent=o.textContent;b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));refresh();close()};list.appendChild(b)});backdrop.classList.add('open')}
- ['visionSymbol','visionColor','journalCategory','activityType'].forEach(id=>{const el=$(id);if(!el||el.dataset.customPicker)return;el.dataset.customPicker='1';const w=document.createElement('div');w.className='pl-select-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);el.classList.add('pl-select-native');const b=document.createElement('button');b.type='button';b.className='pl-select-trigger';b.onclick=()=>open(el);w.appendChild(b)});refresh();
- $('plPickerClose').onclick=close;backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+ // Branded picker for every native select, including dynamically created fields.
+ const backdrop=$('plPickerBackdrop'),head=$('plPickerTitle'),list=$('plPickerOptions');let activeSelect=null;
+ function closePicker(){backdrop.classList.remove('open');if(activeSelect){activeSelect.focus({preventScroll:true});activeSelect=null}}
+ function pickerLabel(sel){const label=sel.labels&&sel.labels[0]?.textContent?.trim();if(label)return label;return ({visionSymbol:'نشانه‌ی تابلو',visionColor:'رنگ کارت',journalCategory:'دسته‌بندی یادداشت',journalFilter:'فیلتر نوشته‌ها',taskFilter:'نمایش کارها',activityType:'نوع فعالیت',weeklyTemplate:'قالب برنامه'})[sel.id]||'انتخاب گزینه'}
+ function refreshPicker(sel){const b=sel.closest('.pl-select-wrap')?.querySelector('.pl-select-trigger');if(b){b.textContent=sel.options[sel.selectedIndex]?.textContent?.trim()||'انتخاب';b.setAttribute('aria-label',pickerLabel(sel)+'، '+b.textContent)}}
+ function openPicker(sel){activeSelect=sel;head.textContent=pickerLabel(sel);list.innerHTML='';Array.from(sel.options).forEach(o=>{if(o.hidden)return;const b=document.createElement('button');b.type='button';b.className='pl-picker-option'+(o.value===sel.value?' selected':'');b.textContent=o.textContent.trim();b.disabled=o.disabled;b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));closePicker()};list.appendChild(b)});backdrop.classList.add('open');(list.querySelector('.selected')||list.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+ function enhanceSelect(sel){if(!(sel instanceof HTMLSelectElement)||sel.dataset.customPicker==='1'||sel.multiple||!sel.parentNode)return;sel.dataset.customPicker='1';const w=document.createElement('div');w.className='pl-select-wrap';sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.classList.add('pl-select-native');const btn=document.createElement('button');btn.type='button';btn.className='pl-select-trigger';btn.setAttribute('aria-haspopup','dialog');btn.onclick=()=>openPicker(sel);w.appendChild(btn);refreshPicker(sel);sel.addEventListener('change',()=>refreshPicker(sel))}
+ function scanSelects(root){if(root.matches?.('select'))enhanceSelect(root);root.querySelectorAll?.('select').forEach(enhanceSelect)}
+ scanSelects(document);new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(n=>{if(n.nodeType===1)scanSelects(n)}))).observe(document.body,{childList:true,subtree:true});
+ $('plPickerClose').onclick=closePicker;backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePicker()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open')){e.preventDefault();closePicker()}});
  // Vision photos
  pendingVisionImage='';const vf=$('visionImageFile');$('visionImageChoose').onclick=()=>{vf.dataset.targetId='';vf.click()};$('visionImageClear').onclick=()=>{pendingVisionImage='';vf.value='';$('visionImagePreview').style.display='none'};
  vf.addEventListener('change',async()=>{const f=vf.files&&vf.files[0];if(!f)return;try{const data=await imageData(f,900,.68),id=vf.dataset.targetId;if(id){const v=db.visionBoard.find(x=>String(x.id)===id);if(!v)return;const old=v.image;v.image=data;try{persist();renderVision()}catch(e){v.image=old;alert('فضای ذخیره‌سازی کافی نیست. عکس کوچک‌تری انتخاب کن.')}}else{pendingVisionImage=data;$('visionImagePreviewImg').src=data;$('visionImagePreview').style.display='block'}}catch(e){alert('خواندن عکس انجام نشد.')}finally{vf.value=''}});
