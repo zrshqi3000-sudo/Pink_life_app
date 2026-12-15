@@ -53,7 +53,7 @@ class BazaarBillingPlugin : Plugin() {
     fun connect(call: PluginCall) {
         connectIfNeeded(
             onReady = { call.resolve(JSObject().put("connected", true)) },
-            onError = { call.reject("اتصال به پرداخت بازار برقرار نشد: ${it.message}", it) }
+            onError = { call.reject("اتصال به پرداخت بازار برقرار نشد: ${it.message}", it.message ?: "خطای نامشخص") }
         )
     }
 
@@ -83,17 +83,17 @@ class BazaarBillingPlugin : Plugin() {
                             call.reject("خرید توسط کاربر لغو شد.")
                         }
                         purchaseFailed { error ->
-                            call.reject("خرید اشتراک ناموفق بود: ${error.message}", error)
+                            call.reject("خرید اشتراک ناموفق بود: ${error.message}", error.message ?: "خطای نامشخص")
                         }
                         failedToBeginFlow { error ->
-                            call.reject("باز کردن درگاه بازار ناموفق بود: ${error.message}", error)
+                            call.reject("باز کردن درگاه بازار ناموفق بود: ${error.message}", error.message ?: "خطای نامشخص")
                         }
                     }
                 } catch (error: Throwable) {
-                    call.reject("شروع خرید اشتراک ممکن نشد: ${error.message}", error)
+                    call.reject("شروع خرید اشتراک ممکن نشد: ${error.message}", error.message ?: "خطای نامشخص")
                 }
             },
-            onError = { call.reject("اتصال به بازار برقرار نشد: ${it.message}", it) }
+            onError = { call.reject("اتصال به بازار برقرار نشد: ${it.message}", it.message ?: "خطای نامشخص") }
         )
     }
 
@@ -115,14 +115,14 @@ class BazaarBillingPlugin : Plugin() {
                             )
                         }
                         queryFailed { error ->
-                            call.reject("بررسی وضعیت اشتراک از بازار ناموفق بود: ${error.message}", error)
+                            call.reject("بررسی وضعیت اشتراک از بازار ناموفق بود: ${error.message}", error.message ?: "خطای نامشخص")
                         }
                     }
                 } catch (error: Throwable) {
-                    call.reject("بررسی اشتراک ممکن نشد: ${error.message}", error)
+                    call.reject("بررسی اشتراک ممکن نشد: ${error.message}", error.message ?: "خطای نامشخص")
                 }
             },
-            onError = { call.reject("اتصال برای بازیابی اشتراک برقرار نشد: ${it.message}", it) }
+            onError = { call.reject("اتصال برای بازیابی اشتراک برقرار نشد: ${it.message}", it.message ?: "خطای نامشخص") }
         )
     }
 
