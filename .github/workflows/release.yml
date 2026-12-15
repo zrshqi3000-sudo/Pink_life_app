@@ -1,4 +1,4 @@
-name: Build Pink Life release APK
+name: Build Pink Life unsigned release APK
 
 on:
   workflow_dispatch:
@@ -12,83 +12,34 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install
-
       - name: Build offline notification bridge
         run: npm run build
-
       - name: Add Android platform
         run: npx cap add android
-
       - name: Generate Android app icon
         run: npm run android:assets
-
       - name: Sync web app
         run: npx cap sync android
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Configure release signing
-        env:
-          KEYSTORE_BASE64: ${{ secrets.PINKLIFE_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.PINKLIFE_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.PINKLIFE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.PINKLIFE_KEY_PASSWORD }}
-          PINKLIFE_KEYSTORE_PATH: ${{ runner.temp }}/pinklife-release.jks
-        run: |
-          set -euo pipefail
-          test -n "$KEYSTORE_BASE64" || (echo "Missing PINKLIFE_KEYSTORE_BASE64 secret" && exit 1)
-          test -n "$KEYSTORE_PASSWORD" || (echo "Missing PINKLIFE_KEYSTORE_PASSWORD secret" && exit 1)
-          test -n "$KEY_ALIAS" || (echo "Missing PINKLIFE_KEY_ALIAS secret" && exit 1)
-          test -n "$KEY_PASSWORD" || (echo "Missing PINKLIFE_KEY_PASSWORD secret" && exit 1)
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$PINKLIFE_KEYSTORE_PATH"
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p = Path("android/app/build.gradle")
-          s = p.read_text()
-          if "signingConfigs {" not in s:
-              s = s.replace("android {", """android {
-              signingConfigs {
-                  release {
-                      storeFile file(System.getenv("PINKLIFE_KEYSTORE_PATH"))
-                      storePassword System.getenv("KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("KEY_ALIAS")
-                      keyPassword System.getenv("KEY_PASSWORD")
-                  }
-              }
-          """, 1)
-          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
-          s, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", s, count=1)
-          if count != 1 and "signingConfig signingConfigs.release" not in s:
-              raise SystemExit("Could not locate Android release build type")
-          p.write_text(s)
-          PY
-
-      - name: Build signed release APK
+      - name: Build unsigned release APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
-
-      - name: Upload signed APK
+      - name: Upload unsigned APK
         uses: actions/upload-artifact@v4
         with:
-          name: Pink-Life-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Pink-Life-release-unsigned-apk
+          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
