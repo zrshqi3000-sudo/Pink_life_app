@@ -40,9 +40,12 @@ async function scheduleBirthday(b){
  const bp=jalali(new Date(b+'T12:00:00'));let next=null;
  for(let i=0;i<370;i++){const d=new Date();d.setHours(9,0,0,0);d.setDate(d.getDate()+i);const p=jalali(d);if(p.month===bp.month&&p.day===bp.day&&d.getTime()>Date.now()){next=d;break}}
  if(!next)return;
- const permission=await plugin.checkPermissions();
+ let permission=await plugin.checkPermissions();
+ if(permission.display!=='granted')permission=await plugin.requestPermissions();
  if(permission.display!=='granted')return;
  await plugin.cancel({notifications:[{id:880101}]});
+ const now=new Date();
+ if(next.toDateString()===now.toDateString()&&next.getTime()<=now.getTime())next=new Date(now.getTime()+15000);
  await plugin.schedule({notifications:[{id:880101,title:'تولدت مبارک 🎂',body:'پینک لایف برات یک سال پر از اتفاق‌های قشنگ آرزو می‌کنه، '+name()+' عزیز 💗',schedule:{at:next,allowWhileIdle:true}}]});
 }
 if($('profileSave')){const oldSave=$('profileSave').onclick;$('profileSave').onclick=()=>{oldSave?.();setTimeout(showBirthday,100)}}
