@@ -6,11 +6,11 @@ app_gradle = root / "app" / "build.gradle"
 main_java = root / "app" / "src" / "main" / "java" / "com" / "zahra" / "pinklife" / "MainActivity.java"
 plugin_src = Path("native-android/BazaarBillingPlugin.kt")
 plugin_dst = root / "app" / "src" / "main" / "java" / "com" / "zahra" / "pinklife" / "BazaarBillingPlugin.kt"
-key = os.environ.get("BAZAAR_RSA_PUBLIC_KEY", "").strip()
+key = "".join(os.environ.get("BAZAAR_RSA_PUBLIC_KEY", "").split())
 if not key:
     raise SystemExit("Missing BAZAAR_RSA_PUBLIC_KEY repository secret")
 if not re.fullmatch(r"[A-Za-z0-9+/=]+", key):
-    raise SystemExit("BAZAAR_RSA_PUBLIC_KEY must be a single-line Base64 RSA public key")
+    raise SystemExit("BAZAAR_RSA_PUBLIC_KEY must contain only the Base64 public-key characters (spaces and line breaks are ignored)")
 
 # Register the Kotlin Gradle plugin and JitPack repository.
 root_gradle = root / "build.gradle"
