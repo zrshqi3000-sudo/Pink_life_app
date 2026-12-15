@@ -42,6 +42,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Integrate Cafe Bazaar subscription billing
+        env:
+          BAZAAR_RSA_PUBLIC_KEY: ${{ secrets.BAZAAR_RSA_PUBLIC_KEY }}
+        run: python3 native-android/integrate-bazaar-billing.py
+
       - name: Configure release signing
         env:
           KEYSTORE_BASE64: ${{ secrets.PINKLIFE_KEYSTORE_BASE64 }}
