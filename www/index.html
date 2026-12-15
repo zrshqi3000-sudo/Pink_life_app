@@ -292,7 +292,7 @@
  </div>
  <div class="panel" id="premium-subscription-panel" style="margin-top:12px">
   <div class="section"><b>اشتراک پینک لایف پریمیوم ✨</b><span class="pill">۴۹٬۰۰۰ تومان / ماه</span></div>
-  <p class="muted" style="line-height:1.9">با اشتراک ماهانه به ۱۰ تم ویژه، تقویم و تاریخچه پیشرفته و تابلوی آرزوها دسترسی پیدا می‌کنی. امکانات پایه و قابلیت‌هایی که از قبل رایگان بوده‌اند، رایگان می‌مانند.</p>
+  <p class="muted" style="line-height:1.9">با اشتراک ماهانه به ۱۰ تم ویژه دسترسی پیدا می‌کنی. امکانات پایه و قابلیت‌هایی که از قبل رایگان بوده‌اند، رایگان می‌مانند. قابلیت‌های پیشرفتهٔ دیگر تا زمان تکمیل و فعال‌سازی، به‌عنوان مزیت قابل‌خرید نمایش داده نمی‌شوند.</p>
   <button class="btn" id="premium-buy-button" type="button" style="width:100%">خرید اشتراک ماهانه</button>
   <button class="btn soft" id="premium-restore-button" type="button" style="width:100%;margin-top:8px">بازیابی / بررسی اشتراک</button>
   <div class="muted" id="premium-subscription-status" role="status" aria-live="polite" style="margin-top:10px">برای بررسی وضعیت اشتراک، به بازار متصل شو.</div>
@@ -766,17 +766,35 @@ bindPersianDates();
  const premiumStatus=$('premium-subscription-status'),buyPremium=$('premium-buy-button'),restorePremium=$('premium-restore-button');
  function billingPlugin(){return window.Capacitor?.Plugins?.BazaarBilling||null}
  function setPremiumStatus(message){if(premiumStatus)premiumStatus.textContent=message}
+ function updatePremiumThemeLocks(){
+  document.querySelectorAll('[data-premium-theme]').forEach(b=>{
+   b.disabled=!premiumActive;
+   b.style.opacity=premiumActive?'1':'.72';
+   b.setAttribute('aria-disabled',String(!premiumActive));
+   b.title=premiumActive?'تم پریمیوم':'برای استفاده، اشتراک پریمیوم لازم است';
+  });
+ }
+ // قفل‌ها از همان لحظه ورود فعال‌اند، حتی اگر افزونه پرداخت در دسترس نباشد.
+ updatePremiumThemeLocks();
  async function refreshPremiumStatus(){
   const api=billingPlugin();
-  if(!api){setPremiumStatus('خرید اشتراک فقط در نسخه اندروید منتشرشده در بازار فعال است.');return false}
+  if(!api){
+   premiumActive=false;updatePremiumThemeLocks();
+   setPremiumStatus('برای فعال‌سازی تم‌های ویژه، نسخه اندروید بازار و اتصال پرداخت لازم است.');
+   return false;
+  }
   try{
    const result=await api.subscriptionStatus();
    premiumActive=!!result.active;
-   setPremiumStatus(premiumActive?'اشتراک پریمیوم فعاله 💗':'اشتراک فعالی برای این حساب پیدا نشد. برای دسترسی، اشتراک ماهانه رو تهیه کن.');
-   document.querySelectorAll('[data-premium-theme]').forEach(b=>{b.disabled=!premiumActive;b.style.opacity=premiumActive?'1':'.72'});
+   updatePremiumThemeLocks();
+   setPremiumStatus(premiumActive?'اشتراک پریمیوم فعاله 💗':'اشتراک فعالی پیدا نشد. برای بازکردن تم‌های ویژه، اشتراک ماهانه رو تهیه کن.');
    if(premiumActive){const saved=localStorage.getItem('pink_life_theme')||'';if(saved.startsWith('premium:'))applyPremiumTheme(saved.slice(8))}
    return premiumActive;
-  }catch(error){premiumActive=false;setPremiumStatus('اتصال یا بررسی اشتراک ناموفق بود. اینترنت و ورود به حساب بازار رو بررسی کن و دوباره بزن.');return false}
+  }catch(error){
+   premiumActive=false;updatePremiumThemeLocks();
+   setPremiumStatus('بررسی اشتراک ناموفق بود. تم‌های ویژه تا تأیید خرید قفل می‌مانند.');
+   return false;
+  }
  }
  if(buyPremium)buyPremium.addEventListener('click',async()=>{
   const api=billingPlugin();if(!api){setPremiumStatus('برای خرید، نسخه اندروید برنامه از بازار رو باز کن.');return}
