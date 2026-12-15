@@ -31,7 +31,8 @@ if "buildFeatures {" not in a:
     a = a.replace("android {", "android {\n    buildFeatures { buildConfig true }", 1)
 if "BAZAAR_RSA_PUBLIC_KEY" not in a:
     escaped = key.replace("\\\\", "\\\\\\\\").replace('"', '\\"')
-    a = a.replace("defaultConfig {", "defaultConfig {\n        buildConfigField 'String', 'BAZAAR_RSA_PUBLIC_KEY', '\\"' + escaped + '\\"'", 1)
+    field = """        buildConfigField 'String', 'BAZAAR_RSA_PUBLIC_KEY', '\"{}\"'""".format(escaped)
+    a = a.replace("defaultConfig {", "defaultConfig {\n" + field, 1)
 app_gradle.write_text(a)
 
 # Install the native bridge and register it in Capacitor 7's generated MainActivity.
