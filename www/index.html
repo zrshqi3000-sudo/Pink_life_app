@@ -329,6 +329,30 @@ dialog h3{font-size:17px;font-weight:800;color:var(--deep);margin:0 0 16px}
 .nav{justify-content:space-around;overflow:visible}
 .nav button{flex:1 1 0;min-width:0;max-width:90px}
 @media(min-width:600px){#pl-more-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Signature symbols give each themed skin its own visual language. */
+body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em;top:24vh;font-size:clamp(150px,42vw,330px);line-height:1;opacity:.07;filter:drop-shadow(0 10px 24px #0002)}
+.app,.nav{position:relative;z-index:1}
+:root[data-theme="disney"] body:before{content:"🏰";opacity:.10}
+:root[data-theme="football"] body:before{content:"⚽";opacity:.08}
+:root[data-theme="wizarding"] body:before{content:"⚡";opacity:.09}
+:root[data-theme="spider-hero"] body:before{content:"🕸";opacity:.10}
+:root[data-theme="gotham"] body:before{content:"🦇";opacity:.14;color:#d6b64c}
+:root[data-theme="disney"] .welcome:after{content:"🏰  ✨  ♕";font-size:54px;color:#b9854d55}
+:root[data-theme="wizarding"] .welcome:after{content:"⚡  🪄  ✉";font-size:50px;color:#8b673f55}
+:root[data-theme="spider-hero"] .welcome:after{content:"🕸  🕷";font-size:58px;color:#c83e4b55}
+:root[data-theme="gotham"] .welcome:after{content:"🦇";font-size:72px;color:#d6b64c66}
+:root[data-theme="football"] .welcome:after{content:"⚽  🏟";font-size:56px;color:#43845444}
+:root[data-theme="disney"] .card,:root[data-theme="disney"] .panel{border-radius:24px 24px 12px 24px;border-color:#ecd7bd}
+:root[data-theme="wizarding"] .card,:root[data-theme="wizarding"] .panel{border:1px solid #c9ad7e;border-radius:8px;box-shadow:inset 0 0 0 2px #c9ad7e22,0 9px 22px #59432a12}
+:root[data-theme="spider-hero"] .card,:root[data-theme="spider-hero"] .panel{border:1px solid #cbd3e6;border-radius:10px 22px 10px 22px;box-shadow:5px 5px 0 #c83e4b0d}
+:root[data-theme="gotham"] .card,:root[data-theme="gotham"] .panel{border:1px solid #827044;border-radius:7px;box-shadow:0 12px 28px #0005,inset 0 0 0 1px #d6b64c12}
+.theme-gallery [data-theme="disney"] .theme-swatch{background:#fbefd8;color:#9d6b32}
+.theme-gallery [data-theme="football"] .theme-swatch{background:#dcefdc;color:#286b3d}
+.theme-gallery [data-theme="wizarding"] .theme-swatch{background:#eee4cf;color:#76532f}
+.theme-gallery [data-theme="spider-hero"] .theme-swatch{background:#e5eafa;color:#b62d3a}
+.theme-gallery [data-theme="gotham"] .theme-swatch{background:#34394a;color:#e5c85f}
+
 </style><link rel="manifest" href="manifest.webmanifest"></head>
 <body><main class="app">
 <header class="top"><div><small id="todayLabel">پلنر شخصی تو</small><h1 id="pageTitle">خانه‌ی من</h1></div><button class="btn soft" type="button" onclick="go('search')">⌕</button><button class="avatar" id="topProfileButton" type="button" aria-label="پروفایل من" style="border:0;padding:0;cursor:pointer"><img id="topProfileAvatar" src="pink_life_logo_icon.png" alt="تصویر پروفایل" /></button></header>
@@ -474,11 +498,11 @@ dialog h3{font-size:17px;font-weight:800;color:var(--deep);margin:0 0 16px}
   <div class="theme-grid theme-gallery">
    <button class="theme-choice" data-theme="signature"><span class="theme-swatch">♡</span><strong>امضای صورتی</strong><small>لطیف، درخشان و مخصوص پینک لایف</small></button>
    <button class="theme-choice" data-theme="lavender-dream"><span class="theme-swatch">✦</span><strong>رؤیای یاسی</strong><small>آرام، خیال‌انگیز و آسمانی</small></button>
-   <button class="theme-choice" data-theme="disney"><span class="theme-swatch">✧</span><strong>قصه‌ی جادویی</strong><small>افسانه‌ای، درخشان و لطیف</small></button>
+   <button class="theme-choice" data-theme="disney"><span class="theme-swatch">🏰</span><strong>دیزنی | قلعه‌ی جادویی</strong><small>قصر افسانه‌ای، ستاره‌ها و درخشش جادویی</small></button>
    <button class="theme-choice" data-theme="football"><span class="theme-swatch">⚽</span><strong>شب استادیوم</strong><small>سبز چمنی، پرانرژی و ورزشی</small></button>
-   <button class="theme-choice" data-theme="wizarding"><span class="theme-swatch">✧</span><strong>کتابخانه‌ی جادو</strong><small>کلاسیک، رازآلود و گرم</small></button>
-   <button class="theme-choice" data-theme="spider-hero"><span class="theme-swatch">✳</span><strong>قهرمان تارها</strong><small>گرافیکی، جسور و پرتحرک</small></button>
-   <button class="theme-choice" data-theme="gotham"><span class="theme-swatch">♜</span><strong>شب‌های گاتهام</strong><small>تیره، سینمایی و طلایی</small></button>
+   <button class="theme-choice" data-theme="wizarding"><span class="theme-swatch">⚡</span><strong>هری پاتر | هاگوارتز</strong><small>قلعه، شمع‌های شناور، نامه و جادوی کهن</small></button>
+   <button class="theme-choice" data-theme="spider-hero"><span class="theme-swatch">🕸️</span><strong>مرد عنکبوتی | شهر تارها</strong><small>تارهای شهری، نماد عنکبوت و حال‌وهوای نیویورک</small></button>
+   <button class="theme-choice" data-theme="gotham"><span class="theme-swatch">🦇</span><strong>بتمن | شوالیه‌ی گاتهام</strong><small>نماد خفاش، نورافکن آسمان و شهر تاریک</small></button>
   </div>
   <div class="section" style="margin-top:22px"><b>۱۰ تم ویژه‌ی قبلی ✨</b><span class="pill">همه قابل استفاده</span></div>
   <div class="theme-grid theme-gallery">
