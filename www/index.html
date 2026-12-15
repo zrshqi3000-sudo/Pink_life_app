@@ -57,7 +57,45 @@
 .vision-card:after{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:#ffffff55;left:-32px;bottom:-62px}
 .vision-card h4{margin:8px 0;font-size:16px;position:relative;z-index:1}.vision-card p{margin:0;font-size:12px;line-height:1.9;white-space:pre-wrap;position:relative;z-index:1}.vision-card small{display:block;margin-top:12px;opacity:.8;position:relative;z-index:1}.vision-actions{display:flex;gap:7px;margin-top:12px;position:relative;z-index:1}.vision-actions button{border:0;border-radius:11px;padding:7px 10px;background:#ffffffa8;color:var(--deep);font:inherit;font-size:11px}
 
-.pl-select-wrap{margin:5px 0 8px}.pl-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.pl-select-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;text-align:right}.pl-select-trigger:after{content:'⌄';color:var(--rose);font-size:18px}.pl-picker-backdrop{position:fixed;inset:0;background:#24162277;z-index:10000;display:none;align-items:flex-end;justify-content:center}.pl-picker-backdrop.open{display:flex}.pl-picker-sheet{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 35px #49263a22}.pl-picker-title{font-weight:800;margin:0 0 12px;color:var(--deep)}.pl-picker-option{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 12px;text-align:right;font:inherit;color:var(--ink);border-radius:10px}.pl-picker-option.selected{background:var(--pink2);color:var(--deep);font-weight:800}.pl-picker-close{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--pink2);padding:12px;color:var(--deep);font:inherit}</style><link rel="manifest" href="manifest.webmanifest"></head>
+.pl-select-wrap{margin:5px 0 8px}.pl-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.pl-select-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;text-align:right}.pl-select-trigger:after{content:'⌄';color:var(--rose);font-size:18px}.pl-picker-backdrop{position:fixed;inset:0;background:#24162277;z-index:10000;display:none;align-items:flex-end;justify-content:center}.pl-picker-backdrop.open{display:flex}.pl-picker-sheet{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 35px #49263a22}.pl-picker-title{font-weight:800;margin:0 0 12px;color:var(--deep)}.pl-picker-option{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 12px;text-align:right;font:inherit;color:var(--ink);border-radius:10px}.pl-picker-option.selected{background:var(--pink2);color:var(--deep);font-weight:800}.pl-picker-close{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--pink2);padding:12px;color:var(--deep);font:inherit}
+/* Premium theme readability and gentle decorative details */
+:root[data-theme^="premium-"] body{color:var(--ink);background-color:var(--bg)}
+:root[data-theme^="premium-"] .top h1,:root[data-theme^="premium-"] .section h3,:root[data-theme^="premium-"] .panel,:root[data-theme^="premium-"] .card{color:var(--ink)}
+:root[data-theme^="premium-"] .card,:root[data-theme^="premium-"] .panel,:root[data-theme^="premium-"] .item{background-color:var(--paper);color:var(--ink)}
+:root[data-theme^="premium-"] .item{border-color:var(--line)}
+:root[data-theme^="premium-"] .item small,:root[data-theme^="premium-"] .stat small,:root[data-theme^="premium-"] .muted,:root[data-theme^="premium-"] .top small{color:var(--muted)}
+:root[data-theme^="premium-"] input,:root[data-theme^="premium-"] textarea,:root[data-theme^="premium-"] select,:root[data-theme^="premium-"] .pl-select-trigger{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme^="premium-"] input::placeholder,:root[data-theme^="premium-"] textarea::placeholder{color:var(--muted);opacity:1}
+:root[data-theme^="premium-"] .nav{background:color-mix(in srgb,var(--paper) 94%,transparent);border-color:var(--line)}
+:root[data-theme^="premium-"] .nav button{color:var(--muted)}
+:root[data-theme^="premium-"] .nav button.active{color:var(--rose)}
+:root[data-theme^="premium-"] .tracker td,:root[data-theme^="premium-"] .tracker td:first-child,:root[data-theme^="premium-"] .tracker th:first-child{background:var(--paper);color:var(--ink)}
+:root[data-theme^="premium-"] .mood,:root[data-theme^="premium-"] .tabs button,:root[data-theme^="premium-"] .actions button,:root[data-theme^="premium-"] .monthbar button{background:var(--pink2);color:var(--deep);border-color:var(--line)}
+:root[data-theme^="premium-"] .ring:before{background:var(--paper)}
+:root[data-theme^="premium-"] dialog,:root[data-theme^="premium-"] .pl-picker-sheet{background:var(--paper);color:var(--ink)}
+:root[data-theme^="premium-"] .pl-picker-option{color:var(--ink);border-color:var(--line)}
+:root[data-theme^="premium-"] .welcome small,:root[data-theme^="premium-"] .welcome p{color:var(--deep)}
+:root[data-theme^="premium-"] .welcome h2{color:var(--deep)}
+:root[data-theme^="premium-"] .section{gap:8px}
+:root[data-theme^="premium-"] .section h3:after{content:"  ✦";font-size:11px;color:var(--rose);opacity:.8}
+:root[data-theme^="premium-"] .welcome h2:after{content:"  ✿";font-size:15px;color:var(--rose);opacity:.85}
+:root[data-theme^="premium-"] .card{position:relative;overflow:hidden}
+:root[data-theme^="premium-"] .card:after{content:"✧";position:absolute;left:10px;top:7px;font-size:15px;color:var(--rose);opacity:.22;pointer-events:none}
+:root[data-theme^="premium-"] .ico{background:var(--pink2);color:var(--deep)}
+:root[data-theme^="premium-"] .progress{background:var(--line)}
+:root[data-theme^="premium-"] .progress i,:root[data-theme^="premium-"] .chartcol i{background:linear-gradient(90deg,var(--rose),var(--deep))}
+:root[data-theme="premium-forest"] .welcome small,:root[data-theme="premium-forest"] .welcome p,:root[data-theme="premium-noir"] .welcome small,:root[data-theme="premium-noir"] .welcome p,:root[data-theme="premium-cyber"] .welcome small,:root[data-theme="premium-cyber"] .welcome p,:root[data-theme="premium-academia"] .welcome small,:root[data-theme="premium-academia"] .welcome p,:root[data-theme="premium-oceanic"] .welcome small,:root[data-theme="premium-oceanic"] .welcome p{color:var(--ink);opacity:.9}
+:root[data-theme="premium-desert"] .welcome h2:after{content:"  ☼"}
+:root[data-theme="premium-forest"] .welcome h2:after{content:"  ♧"}
+:root[data-theme="premium-noir"] .welcome h2:after{content:"  ✦"}
+:root[data-theme="premium-cyber"] .welcome h2:after{content:"  ♡"}
+:root[data-theme="premium-ice"] .welcome h2:after{content:"  ❄"}
+:root[data-theme="premium-academia"] .welcome h2:after{content:"  ❧"}
+:root[data-theme="premium-terracotta"] .welcome h2:after{content:"  ❀"}
+:root[data-theme="premium-citrus"] .welcome h2:after{content:"  ☼"}
+:root[data-theme="premium-orchid"] .welcome h2:after{content:"  ❋"}
+:root[data-theme="premium-oceanic"] .welcome h2:after{content:"  ✧"}
+</style><link rel="manifest" href="manifest.webmanifest"></head>
 <body><main class="app">
 <header class="top"><div><small id="todayLabel">پلنر شخصی تو</small><h1 id="pageTitle">خانه‌ی من</h1></div><button class="avatar" id="topProfileButton" type="button" aria-label="پروفایل من" style="border:0;padding:0;cursor:pointer"><img id="topProfileAvatar" src="pink_life_logo_icon.png" alt="تصویر پروفایل" /></button></header>
 <section class="page active" id="home">
@@ -668,7 +706,7 @@ new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:tr
   orchid:{bg:'#eee5f2',paper:'#fff9ff',primary:'#9864a9',text:'#392b40',deep:'#684477'},
   oceanic:{bg:'#101f32',paper:'#1a3048',primary:'#54b8c5',text:'#e4f4f7',deep:'#9be2e8'}
  };
- function applyPremiumTheme(id){const t=premiumThemes[id];if(!t)return;const r=document.documentElement;r.dataset.theme='premium-'+id;r.style.setProperty('--bg',t.bg);r.style.setProperty('--paper',t.paper);r.style.setProperty('--rose',t.primary);r.style.setProperty('--pink',t.primary);r.style.setProperty('--deep',t.deep);r.style.setProperty('--ink',t.text);r.style.setProperty('--pink2',t.primary+'22');r.style.setProperty('--line',t.primary+'44');r.style.setProperty('--lilac',t.primary+'18');r.style.setProperty('--mint',t.primary+'18');r.style.setProperty('--gold',t.primary+'18');r.style.setProperty('--shadow','0 12px 30px #0002');localStorage.setItem('pink_life_theme','premium:'+id);document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('active',b.dataset.premiumTheme===id));$('premiumThemeStatus').textContent='تم «'+document.querySelector('[data-premium-theme="'+id+'"]').textContent.trim()+'» فعال شد.'}
+ function applyPremiumTheme(id){const t=premiumThemes[id];if(!t)return;const r=document.documentElement;r.dataset.theme='premium-'+id;r.style.setProperty('--bg',t.bg);r.style.setProperty('--paper',t.paper);r.style.setProperty('--rose',t.primary);r.style.setProperty('--pink',t.primary);r.style.setProperty('--deep',t.deep);r.style.setProperty('--ink',t.text);r.style.setProperty('--muted',(['forest','noir','cyber','academia','oceanic'].includes(id)?'#c2c0c8':'#777078'));r.style.setProperty('--pink2',t.primary+'22');r.style.setProperty('--line',t.primary+'44');r.style.setProperty('--lilac',t.primary+'18');r.style.setProperty('--mint',t.primary+'18');r.style.setProperty('--gold',t.primary+'18');r.style.setProperty('--shadow','0 12px 30px #0002');localStorage.setItem('pink_life_theme','premium:'+id);document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('active',b.dataset.premiumTheme===id));$('premiumThemeStatus').textContent='تم «'+document.querySelector('[data-premium-theme="'+id+'"]').textContent.trim()+'» فعال شد.'}
  document.querySelectorAll('[data-premium-theme]').forEach(b=>b.addEventListener('click',()=>applyPremiumTheme(b.dataset.premiumTheme)));
  const savedTheme=localStorage.getItem('pink_life_theme')||'pink';
  if(savedTheme.startsWith('premium:')){const id=savedTheme.slice(8);if(premiumThemes[id])applyPremiumTheme(id);else localStorage.setItem('pink_life_theme','pink')}
