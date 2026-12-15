@@ -29,7 +29,8 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'      - name: Build debug APK
+          java-version: '21'
+      - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
@@ -42,7 +43,6 @@ jobs:
           if-no-files-found: error
 
   release-unsigned:
-    # Build the unsigned release on pushes as well, so each source update can produce an installable release artifact.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -65,7 +65,8 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'      - name: Build unsigned Release APK
+          java-version: '21'
+      - name: Build unsigned Release APK
         working-directory: android
         run: |
           chmod +x gradlew
