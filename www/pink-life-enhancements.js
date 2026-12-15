@@ -45,8 +45,7 @@ async function scheduleBirthday(b){
  await plugin.cancel({notifications:[{id:880101}]});
  await plugin.schedule({notifications:[{id:880101,title:'تولدت مبارک 🎂',body:'پینک لایف برات یک سال پر از اتفاق‌های قشنگ آرزو می‌کنه، '+name()+' عزیز 💗',schedule:{at:next,allowWhileIdle:true}}]});
 }
-const oldProfileSave=$('profileSave')?.onclick;
-if($('profileSave'))$('profileSave').addEventListener('click',()=>setTimeout(showBirthday,100));
+if($('profileSave')){const oldSave=$('profileSave').onclick;$('profileSave').onclick=()=>{oldSave?.();setTimeout(showBirthday,100)}}
 showBirthday();
 const missions=['ده دقیقه به خودت و آرامشت اختصاص بده.','یک کار کوچک عقب‌افتاده را تمام کن.','به کسی که دوستش داری پیام بده.','یک لیوان آب بنوش و کمی کش‌وقوس بیا.','پنج دقیقه محیط اطرافت را مرتب کن.','یک قدم کوچک برای یکی از هدف‌هایت بردار.','سه چیزی را که بابتشان قدردانی می‌کنی بنویس.'];
 function renderMission(){const d=todayISO(),i=[...d].reduce((n,c)=>n+c.charCodeAt(0),0)%missions.length,done=localStorage.getItem('pink_life_mission_done')===d;if($('dailyMissionText'))$('dailyMissionText').textContent=missions[i];if($('dailyMissionDone')){$('dailyMissionDone').textContent=done?'امروز انجامش دادی 💗':'انجام شد 💗';$('dailyMissionDone').disabled=done}}
