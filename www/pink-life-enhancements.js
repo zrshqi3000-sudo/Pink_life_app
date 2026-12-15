@@ -1,6 +1,8 @@
 /* Pink Life free enhancements: birthday, calendar events, self-care, focus, letters, achievements, search and weekly review. */
 (function(){
 'use strict';
+window.PinkLifePremiumActive=true;
+window.requirePinkPremium=()=>true;
 const $=id=>document.getElementById(id);
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch(e){return f}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -87,6 +89,7 @@ function applyTheme(name){
 document.querySelectorAll('.theme-choice[data-theme]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.theme)));
 const active=localStorage.getItem('pink_life_theme')||'signature';applyTheme(active);
 document.getElementById('nav')?.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const p=b.dataset.page;if(p==='selfcare')renderSelfcare();if(p==='focus'){renderFocus();focusHistory()}if(p==='letters')renderLetters();if(p==='achievements')renderAchievements();if(p==='search')renderSearch();if(p==='reports')weeklyReport();if(p==='calendar')updateSpecialDayList()});
+if(window.renderPremiumInsights)window.renderPremiumInsights();if(window.renderCalendar)window.renderCalendar();if(window.renderRoutines)window.renderRoutines();
 renderMission();weeklyReport();showBirthday();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){showBirthday();renderMission()}});
 })();
