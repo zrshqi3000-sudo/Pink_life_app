@@ -193,6 +193,9 @@
   <label class="muted">تاریخ یادداشت</label><input type="text" inputmode="numeric" class="persian-date" placeholder="۱۴۰۵/۰۱/۰۱" id="journalDate">
   <label class="muted">دسته‌بندی</label><select id="journalCategory"><option value="روزمره">روزمره</option><option value="شخصی">شخصی</option><option value="خاطره">خاطره</option><option value="ایده">ایده</option><option value="قدردانی">قدردانی</option><option value="کار و تحصیل">کار و تحصیل</option></select>
   <label class="muted">امروز چه چیزی در ذهنت مانده؟</label><textarea id="journalText" placeholder="هر چیزی که دوست داری اینجا بنویس..."></textarea>
+  <input id="journalPhotoFile" type="file" accept="image/*" hidden>
+  <button class="btn soft" type="button" style="width:100%;margin-top:9px" onclick="chooseJournalPhoto()">＋ افزودن عکس به یادداشت · پریمیوم 🔒</button>
+  <div id="journalPhotoPreview" class="muted" style="display:none;margin-top:8px"></div>
   <button class="btn" style="width:100%;margin-top:9px" onclick="saveJournal()">ذخیره یادداشت</button>
  </div>
  <div class="panel" style="margin-top:12px">
@@ -471,13 +474,16 @@ function renderTasks(){let date=fromPersianDate($('taskDate').value)||today(),fi
 window.taskToggle=(id,v)=>{db.tasks.find(x=>x.id===id).done=v;persist();renderAll()};window.deleteTask=id=>{db.tasks=db.tasks.filter(x=>x.id!==id);persist();renderAll()};
 function renderGoals(){$('goalList').innerHTML=db.goals.map(g=>{let pct=g.target?Math.min(100,Math.round(g.progress/g.target*100)):g.progress,money=g.goalType==='money';return '<div class="card"><div class="barrow"><b>'+(money?'💰 ':'🎯 ')+esc(g.name)+'</b><span>'+fa(pct)+'٪</span></div><small class="muted">'+(money?'جمع‌شده: '+fa(g.progress)+' تومان از '+fa(g.target)+' تومان':'پیشرفت: '+fa(g.progress)+(g.unit?' '+esc(g.unit):''))+' · '+(g.deadline?'تا '+pretty(g.deadline):'بدون مهلت')+'</small><div class="progress"><i style="width:'+pct+'%"></i></div><div class="formrow"><input id="gp'+g.id+'" type="number" min="0" placeholder="'+(money?'مبلغ پس‌اندازشده به تومان':'مقدار پیشرفت')+'" value="'+g.progress+'"><button class="btn soft" onclick="goalUpdate('+g.id+')">ثبت پیشرفت</button><button class="btn soft" onclick="goalDelete('+g.id+')">حذف</button></div></div>'}).join('')||'<div class="empty">هنوز هدفی ثبت نکردی. اولین هدفت رو بنویس ✨</div>'}
 window.goalUpdate=id=>{let g=db.goals.find(x=>x.id===id);g.progress=+$('gp'+id).value||0;persist();renderAll()};window.goalDelete=id=>{db.goals=db.goals.filter(x=>x.id!==id);persist();renderAll()};
-function saveJournal(){let d=fromPersianDate($('journalDate').value)||today(),v=$('journalText').value.trim(),category=$('journalCategory').value;if(!v)return alert('اول یادداشتت رو بنویس.');db.journals[d]=v;db.journalMeta[d]={...(db.journalMeta[d]||{}),category,archived:false};persist();renderJournal();alert('یادداشتت ذخیره شد 🌷')}
+let pendingJournalPhoto='';
+window.chooseJournalPhoto=()=>{if(!window.requirePinkPremium||!window.requirePinkPremium('عکس دفتر روزانه'))return;$('journalPhotoFile').click()};
+$('journalPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('لطفاً یک عکس انتخاب کن.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,900/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);pendingJournalPhoto=canvas.toDataURL('image/jpeg',.65);$('journalPhotoPreview').innerHTML='<img src="'+pendingJournalPhoto+'" alt="عکس یادداشت" style="max-width:100%;max-height:160px;border-radius:12px">';$('journalPhotoPreview').style.display='block'};img.src=reader.result};reader.readAsDataURL(file);e.target.value=''});
+function saveJournal(){let d=fromPersianDate($('journalDate').value)||today(),v=$('journalText').value.trim(),category=$('journalCategory').value;if(!v)return alert('اول یادداشتت رو بنویس.');const old=db.journalMeta[d]||{};db.journals[d]=v;db.journalMeta[d]={...old,category,archived:false,photo:pendingJournalPhoto||old.photo||''};pendingJournalPhoto='';$('journalPhotoPreview').style.display='none';persist();renderJournal();alert('یادداشتت ذخیره شد 🌷')}),category,archived:false};persist();renderJournal();alert('یادداشتت ذخیره شد 🌷')}
 function renderJournal(){
  const q=($('journalSearch').value||'').trim().toLowerCase(),filter=$('journalFilter').value;
  const dates=Object.keys(db.journals).sort().reverse().filter(d=>{const meta=db.journalMeta[d]||{},arch=!!meta.archived;if(filter==='active'&&arch)return false;if(filter==='archived'&&!arch)return false;return !q||(String(db.journals[d]).toLowerCase().includes(q)||String(meta.category||'').toLowerCase().includes(q))});
- $('journalList').innerHTML=dates.map(d=>{const meta=db.journalMeta[d]||{},arch=!!meta.archived;return '<div class="item"><div class="grow"><b>'+pretty(d)+' · '+esc(meta.category||'روزمره')+(arch?' · آرشیو':'')+'</b><small>'+esc(String(db.journals[d]).slice(0,95))+'</small></div><button class="btn soft" onclick="loadJournal(\''+d+'\')">بازکردن</button><button class="actions" onclick="toggleJournalArchive(\''+d+'\')">'+(arch?'بازگردانی':'آرشیو')+'</button></div>'}).join('')||'<div class="empty">نوشته‌ای با این شرایط پیدا نشد.</div>';
+ $('journalList').innerHTML=dates.map(d=>{const meta=db.journalMeta[d]||{},arch=!!meta.archived;return '<div class="item">'+(meta.photo?'<img src="'+esc(meta.photo)+'" alt="عکس یادداشت" style="width:64px;height:64px;object-fit:cover;border-radius:10px">':'')+'<div class="grow"><b>'+pretty(d)+' · '+esc(meta.category||'روزمره')+(arch?' · آرشیو':'')+'</b><small>'+esc(String(db.journals[d]).slice(0,95))+'</small></div><button class="btn soft" onclick="loadJournal(\''+d+'\')">بازکردن</button><button class="actions" onclick="toggleJournalArchive(\''+d+'\')">'+(arch?'بازگردانی':'آرشیو')+'</button></div>'}).join('')||'<div class="empty">نوشته‌ای با این شرایط پیدا نشد.</div>';
 }
-window.loadJournal=d=>{$('journalDate').value=toPersianDate(d);$('journalText').value=db.journals[d];$('journalCategory').value=(db.journalMeta[d]||{}).category||'روزمره';window.scrollTo(0,0)};
+window.loadJournal=d=>{$('journalDate').value=toPersianDate(d);$('journalText').value=db.journals[d];const meta=db.journalMeta[d]||{};$('journalCategory').value=meta.category||'روزمره';pendingJournalPhoto='';if(meta.photo){$('journalPhotoPreview').innerHTML='<img src="'+esc(meta.photo)+'" alt="عکس یادداشت" style="max-width:100%;max-height:160px;border-radius:12px">';$('journalPhotoPreview').style.display='block'}else{$('journalPhotoPreview').innerHTML='';$('journalPhotoPreview').style.display='none'}window.scrollTo(0,0)};
 window.toggleJournalArchive=d=>{db.journalMeta[d]={...(db.journalMeta[d]||{}),archived:!(db.journalMeta[d]||{}).archived};persist();renderJournal()};
 function renderMood(){$('moodChoices').innerHTML=moodSet.map(([e,n])=>'<button class="mood '+(selectedMood===n?'selected':'')+'" onclick="chooseMood(\''+n+'\')">'+e+'<small>'+n+'</small></button>').join('');$('moodHistory').innerHTML=Object.keys(db.moods).sort().reverse().slice(0,15).map(d=>'<div class="item"><div class="grow"><b>'+pretty(d)+'</b><small>'+db.moods[d].mood+(db.moods[d].note?' · '+esc(db.moods[d].note):'')+'</small></div></div>').join('')||'<div class="empty">هنوز حالی ثبت نشده.</div>'}
 window.chooseMood=n=>{selectedMood=n;renderMood()};function saveMood(){if(!selectedMood)return alert('یکی از حالت‌ها رو انتخاب کن.');db.moods[today()]={mood:selectedMood,note:$('moodNote').value};persist();$('moodNote').value='';renderAll();alert('حالت ثبت شد 💗')}
@@ -587,7 +593,7 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
     !Array.isArray(d.habits)||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!Array.isArray(d.readings)||!Array.isArray(d.expenses)||
     !d.checks||typeof d.checks!=='object'||!d.journals||typeof d.journals!=='object'||!d.moods||typeof d.moods!=='object')throw new Error('invalid backup');
    if(!confirm('بازیابی، اطلاعات فعلی این برنامه را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی هم نسخه پشتیبان بگیر. ادامه می‌دهی؟'))return;
-   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,journalMeta:d.journalMeta&&typeof d.journalMeta==='object'?d.journalMeta:{},moods:d.moods,readings:d.readings,expenses:d.expenses,water:d.water&&typeof d.water==='object'?d.water:{},activities:Array.isArray(d.activities)?d.activities:[]};
+   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,journalMeta:d.journalMeta&&typeof d.journalMeta==='object'?d.journalMeta:{},moods:d.moods,readings:d.readings,expenses:d.expenses,visionBoard:Array.isArray(d.visionBoard)?d.visionBoard:[],water:d.water&&typeof d.water==='object'?d.water:{},activities:Array.isArray(d.activities)?d.activities:[]};
    localStorage.setItem('pink_planner_v1',JSON.stringify(clean));
    const settings=payload.settings||{};
    if(typeof settings.theme==='string'&&['pink','nature','ocean','lavender','vanilla','midnight','custom'].includes(settings.theme))localStorage.setItem('pink_life_theme',settings.theme);
@@ -713,7 +719,7 @@ bindPersianDates();
  const api=()=>window.PinkLifeNotifications;
  const read=()=>{try{return JSON.parse(localStorage.getItem(TIME_KEY)||'null')}catch(e){return null}};
  const save=x=>localStorage.setItem(TIME_KEY,JSON.stringify(x));
- const todayKey=()=>new Date().toISOString().slice(0,10);
+ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  function pendingNames(){let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1')||'{}')}catch(e){return []}
   const date=todayKey(),habits=Array.isArray(db.habits)?db.habits:[],checks=db.checks||{};
   return habits.filter(h=>!checks[h.id+'_'+date]).map(h=>h.name).filter(Boolean);
@@ -763,10 +769,13 @@ bindPersianDates();
   oceanic:{bg:'#101f32',paper:'#1a3048',primary:'#54b8c5',text:'#e4f4f7',deep:'#9be2e8'}
  };
  let premiumActive=false;
+ window.PinkLifePremiumActive=false;
+ window.requirePinkPremium=(feature)=>{if(window.PinkLifePremiumActive)return true;setTimeout(()=>document.getElementById('premium-subscription-panel')?.scrollIntoView({behavior:'smooth',block:'center'}),0);setPremiumStatus('برای استفاده از «'+feature+'»، اشتراک پریمیوم لازم است.');return false};
  const premiumStatus=$('premium-subscription-status'),buyPremium=$('premium-buy-button'),restorePremium=$('premium-restore-button');
  function billingPlugin(){return window.Capacitor?.Plugins?.BazaarBilling||null}
  function setPremiumStatus(message){if(premiumStatus)premiumStatus.textContent=message}
  function updatePremiumThemeLocks(){
+  window.PinkLifePremiumActive=premiumActive;
   document.querySelectorAll('[data-premium-theme]').forEach(b=>{
    b.disabled=!premiumActive;
    b.style.opacity=premiumActive?'1':'.72';
