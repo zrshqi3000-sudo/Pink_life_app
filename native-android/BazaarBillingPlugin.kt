@@ -1,5 +1,6 @@
 package com.zahra.pinklife
 
+import androidx.activity.ComponentActivity
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
@@ -63,7 +64,8 @@ class BazaarBillingPlugin : Plugin() {
             onReady = {
                 try {
                     getPayment().subscribeProduct(
-                        registry = activity.activityResultRegistry,
+                        registry = (activity as? ComponentActivity)?.activityResultRegistry
+                            ?: throw IllegalStateException("ActivityResultRegistry در دسترس نیست."),
                         request = PurchaseRequest(
                             productId = productId,
                             payload = "pinklife-premium-monthly"
