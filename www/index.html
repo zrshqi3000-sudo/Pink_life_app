@@ -555,7 +555,7 @@ $('taskDate').value=todayFa();$('taskDate').onchange=renderTasks;$('journalDate'
 renderAll();
 const currentTheme=localStorage.getItem('pink_life_theme')||'pink';
 document.documentElement.dataset.theme=currentTheme;
-document.querySelectorAll('.theme-choice').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===currentTheme);btn.addEventListener('click',()=>{document.documentElement.removeAttribute('style');document.documentElement.dataset.theme=btn.dataset.theme;localStorage.setItem('pink_life_theme',btn.dataset.theme);document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('active',x===btn))})});
+document.querySelectorAll('.theme-choice[data-theme]').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===currentTheme);btn.addEventListener('click',()=>{document.documentElement.removeAttribute('style');document.documentElement.dataset.theme=btn.dataset.theme;localStorage.setItem('pink_life_theme',btn.dataset.theme);document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('active',x===btn))})});
 $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.trim();if(!n)return alert('اول اسمت رو وارد کن.');localStorage.setItem('pink_life_user_name_v2',n);$('pageTitle').textContent='سلام '+n+' عزیز 💗';alert('اسمت ذخیره شد 🌷')});
 
 (function(){
