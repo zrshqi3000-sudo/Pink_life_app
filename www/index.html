@@ -144,11 +144,31 @@
 :root[data-theme^="premium-"] .welcome:after{pointer-events:none;position:absolute;line-height:1}
 :root[data-theme^="premium-"] .btn{box-shadow:0 3px 9px #00000012}
 :root[data-theme^="premium-"] .btn.soft{background:var(--pink2);color:var(--deep)}
-</style><link rel="manifest" href="manifest.webmanifest"></head>
+</style>/* Modern Pink Life */
+:root{--bg:#fff8fb;--paper:#fff;--pink:#f3bfd1;--pink2:#fbe8ef;--rose:#c87598;--deep:#74475c;--ink:#46343d;--muted:#927f88;--line:#f1e2e9;--shadow:0 12px 32px #70485a10}
+body{background:radial-gradient(ellipse at 10% 0%,#ffe8f1 0,transparent 36%),var(--bg)}.app{max-width:820px;padding:18px 15px 108px}.top{position:sticky;top:0;z-index:4;padding:10px 4px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}
+.card,.panel,.item{border-radius:22px;box-shadow:var(--shadow);border-color:var(--line)}.welcome{border-radius:28px;padding:23px;background:linear-gradient(135deg,#f9dce7,#eee4fa)}
+.btn{border-radius:15px;min-height:40px;font-weight:700;transition:transform .16s ease}.btn:active{transform:scale(.97)}
+.nav{gap:4px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#fffdfef2;box-shadow:0 -8px 30px #71465a0c}.nav button{flex-basis:68px;min-width:68px;font-size:10px}.nav button span{font-size:21px}
+.ring{background:conic-gradient(var(--rose) var(--deg),var(--pink2) 0)}.progress{height:10px;border-radius:20px}.progress i{border-radius:20px;background:linear-gradient(90deg,#f0b5ca,#a87bbd)}
+.theme-choice{min-height:62px;border-radius:17px;font-size:12px;font-weight:700}.calendar-day{min-height:48px;border-radius:15px}.page{animation:pageIn .22s ease both}@keyframes pageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+:root[data-theme="signature"]{--bg:#fff7fa;--paper:#fff;--pink:#f3bfd1;--pink2:#fbe8ef;--rose:#c87598;--deep:#74475c;--ink:#46343d;--muted:#927f88;--line:#f1e2e9}
+:root[data-theme="lavender-dream"]{--bg:#f8f5ff;--paper:#fff;--pink:#c9b8ed;--pink2:#eee8fb;--rose:#9275c3;--deep:#594675;--ink:#413650;--muted:#91859f;--line:#e9e1f4}
+:root[data-theme="disney"]{--bg:#fff8ed;--paper:#fffefa;--pink:#e9c27b;--pink2:#fbefd8;--rose:#b9854d;--deep:#674a32;--ink:#493b32;--muted:#9c8979;--line:#f0e2ca}
+:root[data-theme="football"]{--bg:#f1f8f1;--paper:#fff;--pink:#9cc89c;--pink2:#e1f0e1;--rose:#438454;--deep:#28533b;--ink:#2f4437;--muted:#829487;--line:#dcebdd}
+:root[data-theme="wizarding"]{--bg:#f4f0e8;--paper:#fffaf0;--pink:#b69a69;--pink2:#eee4cf;--rose:#8b673f;--deep:#4b3828;--ink:#392f27;--muted:#8d8174;--line:#e8ddc8}
+:root[data-theme="spider-hero"]{--bg:#f5f6fb;--paper:#fff;--pink:#d65b65;--pink2:#e5eafa;--rose:#c83e4b;--deep:#233e70;--ink:#26364d;--muted:#7e899a;--line:#e1e5ef}
+:root[data-theme="gotham"]{--bg:#181c27;--paper:#242a38;--pink:#d6b64c;--pink2:#34394a;--rose:#d6b64c;--deep:#f3e7b5;--ink:#f2f1e9;--muted:#b2b4bc;--line:#3a4050}
+:root[data-theme="gotham"] .nav{background:#242a38f2}:root[data-theme="gotham"] input,:root[data-theme="gotham"] textarea,:root[data-theme="gotham"] select{background:#2c3343;color:var(--ink)}:root[data-theme="gotham"] .ring:before{background:var(--paper)}
+:root[data-theme="wizarding"] .welcome{background:linear-gradient(135deg,#e8d8b8,#f7f0df)}:root[data-theme="disney"] .welcome{background:linear-gradient(135deg,#fbe7b6,#f8e9f4)}:root[data-theme="football"] .welcome{background:linear-gradient(135deg,#d9eed9,#eff8e9)}:root[data-theme="spider-hero"] .welcome{background:linear-gradient(135deg,#e7eafa,#f9e3e5)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff!important;padding:0}.nav,.btn,.top button{display:none!important}.page{display:none!important}#reports{display:block!important}.panel,.card{box-shadow:none;break-inside:avoid}}<link rel="manifest" href="manifest.webmanifest"></head>
 <body><main class="app">
-<header class="top"><div><small id="todayLabel">پلنر شخصی تو</small><h1 id="pageTitle">خانه‌ی من</h1></div><button class="avatar" id="topProfileButton" type="button" aria-label="پروفایل من" style="border:0;padding:0;cursor:pointer"><img id="topProfileAvatar" src="pink_life_logo_icon.png" alt="تصویر پروفایل" /></button></header>
+<header class="top"><div><small id="todayLabel">پلنر شخصی تو</small><h1 id="pageTitle">خانه‌ی من</h1></div><button class="btn soft" type="button" onclick="go('search')">⌕</button><button class="avatar" id="topProfileButton" type="button" aria-label="پروفایل من" style="border:0;padding:0;cursor:pointer"><img id="topProfileAvatar" src="pink_life_logo_icon.png" alt="تصویر پروفایل" /></button></header>
 <section class="page active" id="home">
  <div class="welcome"><small id="welcomeDate">امروز، یک شروع تازه</small><h2 id="dailyQuote">قرار نیست کامل باشی؛ فقط ادامه بده ♡</h2><p>جمله‌ی امروز تو، برای یک شروع تازه 🌷</p></div>
+ <div class="panel" id="dailyMissionCard" style="margin-bottom:14px"><div class="section"><b>مأموریت کوچک امروز ✨</b><span class="pill">یک قدم برای خودت</span></div><p id="dailyMissionText" style="line-height:1.9;margin:6px 0 12px"></p><button class="btn soft" id="dailyMissionDone" type="button">انجام شد 💗</button></div>
+ <div class="panel" id="birthdayGreetingCard" style="display:none;margin-bottom:14px;text-align:center;background:linear-gradient(135deg,#fff0f6,#f3eaff)"></div>
  <div class="grid four">
   <div class="card stat"><div class="ico">🌸</div><div><strong id="homePct">۰٪</strong><small>پیشرفت عادت‌ها</small></div></div>
   <div class="card stat"><div class="ico">☑️</div><div><strong id="homeTasks">۰</strong><small>کارهای امروز</small></div></div>
@@ -173,7 +193,7 @@
  <div class="section"><h3>هدف‌های من</h3><button class="btn" onclick="openModal('goal')">＋ هدف جدید</button></div><div class="list" id="goalList"></div>
 </section>
 <section class="page" id="vision">
- <div class="section"><h3>تابلوی آرزوها ✨</h3><span class="pill">ویژه پریمیوم</span></div>
+ <div class="section"><h3>تابلوی آرزوها ✨</h3><span class="pill">ویژه رایگان</span></div>
  <div class="welcome"><small>چیزهایی که می‌خواهی به زندگی‌ات دعوت کنی</small><h2>آینده‌ات را جلوی چشم نگه دار ♡</h2><p>هدف‌ها، تجربه‌ها و رویاهایی را که برایشان قدم برمی‌داری اینجا ثبت کن.</p></div>
  <div class="panel">
   <label class="muted" for="visionTitle">عنوان رویا یا هدف</label><input id="visionTitle" maxlength="70" placeholder="مثلاً سفر به یک شهر تازه">
@@ -194,7 +214,7 @@
   <label class="muted">دسته‌بندی</label><select id="journalCategory"><option value="روزمره">روزمره</option><option value="شخصی">شخصی</option><option value="خاطره">خاطره</option><option value="ایده">ایده</option><option value="قدردانی">قدردانی</option><option value="کار و تحصیل">کار و تحصیل</option></select>
   <label class="muted">امروز چه چیزی در ذهنت مانده؟</label><textarea id="journalText" placeholder="هر چیزی که دوست داری اینجا بنویس..."></textarea>
   <input id="journalPhotoFile" type="file" accept="image/*" hidden>
-  <button class="btn soft" type="button" style="width:100%;margin-top:9px" onclick="chooseJournalPhoto()">＋ افزودن عکس به یادداشت · پریمیوم 🔒</button>
+  <button class="btn soft" type="button" style="width:100%;margin-top:9px" onclick="chooseJournalPhoto()">＋ افزودن عکس به یادداشت · رایگان</button>
   <div id="journalPhotoPreview" class="muted" style="display:none;margin-top:8px"></div>
   <button class="btn" style="width:100%;margin-top:9px" onclick="saveJournal()">ذخیره یادداشت</button>
  </div>
@@ -217,20 +237,25 @@
 <section class="page" id="expenses">
  <div class="section"><h3>مدیریت هزینه‌ها</h3><button class="btn" onclick="openModal('expense')">＋ ثبت هزینه</button></div>
  <div class="grid"><div class="card"><small>مجموع هزینه‌های این ماه</small><h2 id="expenseTotal">۰ تومان</h2></div><div class="card"><small>تعداد تراکنش‌ها</small><h2 id="expenseCount">۰</h2></div></div>
- <div class="panel" style="margin-top:12px"><div class="section"><b>بودجه ماهانه · پریمیوم 🔒</b><span class="pill">مدیریت مالی پیشرفته</span></div>
+ <div class="panel" style="margin-top:12px"><div class="section"><b>بودجه ماهانه · رایگان</b><span class="pill">مدیریت مالی پیشرفته</span></div>
  <div class="formrow"><input id="monthlyBudgetInput" type="number" min="1" inputmode="numeric" placeholder="بودجه این ماه به تومان"><button class="btn" type="button" onclick="saveMonthlyBudget()">ثبت بودجه</button></div>
  <div id="monthlyBudgetStatus" class="muted" style="margin-top:8px">با تعیین سقف هزینه، مخارج ماهانه‌ات را کنترل کن.</div><div class="progress" style="margin-top:9px"><i id="monthlyBudgetProgress" style="width:0%"></i></div></div>
  <div class="section"><h3>ریز هزینه‌ها</h3></div><div class="list" id="expenseList"></div>
 </section>
 <section class="page" id="reports">
- <div class="section"><h3>گزارش و مرور ماه</h3></div><div class="panel"><div class="monthbar"><button onclick="changeReport(-1)">ماه قبل</button><b id="reportMonth"></b><button onclick="changeReport(1)">ماه بعد</button></div><div class="stat"><div class="ring" id="reportRing"><b id="reportPct">۰٪</b></div><div><b>پیشرفت عادت‌ها</b><small style="display:block;margin-top:5px" id="reportTicks">۰ تیک ثبت شده</small></div></div><div class="section"><h3>عملکرد هفتگی عادت‌ها</h3></div><div class="chart" id="weekChart"></div></div>
+ <div class="section"><h3>گزارش و مرور ماه</h3><button class="btn soft" type="button" onclick="window.print()">خروجی PDF</button></div>
+ <div class="panel" id="weeklyLifeReport" style="margin-bottom:12px"><b>گزارش هفتگی زندگی</b><div id="weeklyLifeReportContent" class="muted" style="margin-top:8px"></div></div><div class="panel"><div class="monthbar"><button onclick="changeReport(-1)">ماه قبل</button><b id="reportMonth"></b><button onclick="changeReport(1)">ماه بعد</button></div><div class="stat"><div class="ring" id="reportRing"><b id="reportPct">۰٪</b></div><div><b>پیشرفت عادت‌ها</b><small style="display:block;margin-top:5px" id="reportTicks">۰ تیک ثبت شده</small></div></div><div class="section"><h3>عملکرد هفتگی عادت‌ها</h3></div><div class="chart" id="weekChart"></div></div>
  <div class="section"><h3>جمع‌بندی ماه</h3></div><div class="grid"><div class="card"><small>کارهای تکمیل‌شده</small><h2 id="reportTasks">۰</h2></div><div class="card"><small>صفحات مطالعه</small><h2 id="reportPages">۰</h2></div><div class="card"><small>روزهای ثبت حال</small><h2 id="reportMoods">۰</h2></div><div class="card"><small>هزینه ثبت‌شده</small><h2 id="reportExpenses">۰</h2></div></div>
  <div class="panel" id="premium-insights" style="margin-top:12px">
-  <div class="section"><b>تحلیل پیشرفته عادت‌ها ✨</b><span class="pill">پریمیوم 🔒</span></div>
-  <div id="premium-insights-content" class="muted">برای مشاهده روند هر عادت و نشان‌های پیشرفت، اشتراک پریمیوم را فعال کن.</div>
+  <div class="section"><b>تحلیل پیشرفته عادت‌ها ✨</b><span class="pill">رایگان</span></div>
+  <div id="premium-insights-content" class="muted">برای مشاهده روند هر عادت و نشان‌های پیشرفت، اشتراک رایگان را فعال کن.</div>
  </div>
 </section>
-</main>
+<section class="page" id="selfcare"><div class="section"><h3>مراقبت از خود 🌿</h3></div><div class="panel"><div id="selfcareItems" class="list"></div><div id="selfcareProgress" class="muted"></div></div></section>
+<section class="page" id="focus"><div class="section"><h3>زمان تمرکز ⏱</h3></div><div class="panel" style="text-align:center"><div class="ring" id="focusRing" style="width:180px;height:180px;margin:12px auto"><b id="focusClock" style="font-size:30px">۲۵:۰۰</b></div><input id="focusMinutes" type="number" min="1" max="180" value="25"><div class="formrow"><button class="btn" id="focusStart">شروع</button><button class="btn soft" id="focusPause">مکث</button><button class="btn soft" id="focusReset">شروع دوباره</button></div><div id="focusStatus" class="muted"></div></div><div id="focusHistory" class="list"></div></section>
+<section class="page" id="letters"><div class="section"><h3>نامه‌ای برای آینده 💌</h3></div><div class="panel"><input id="futureLetterTitle" maxlength="70" placeholder="عنوان نامه"><textarea id="futureLetterText" placeholder="برای خود آینده‌ات بنویس"></textarea><label class="muted">تاریخ باز شدن</label><input id="futureLetterDate" class="persian-date" placeholder="۱۴۰۶/۰۱/۰۱"><button class="btn" id="futureLetterSave">مهر و موم نامه 💗</button></div><div id="futureLetterList" class="list"></div></section>
+<section class="page" id="achievements"><div class="section"><h3>دستاوردهای تو 🏅</h3></div><div id="achievementList" class="grid"></div></section>
+<section class="page" id="search"><div class="section"><h3>جست‌وجوی همه‌چیز</h3></div><div class="panel"><input id="globalSearchInput" type="search" placeholder="عادت، کار، هدف، یادداشت، مناسبت"><div id="globalSearchResults" class="list"></div></div></section></main>
 
 <section class="page" id="calendar">
  <div class="section"><h3>تقویم و تاریخچه فعالیت‌ها 🗓️</h3><span class="pill">تقویم پایه رایگان</span></div>
@@ -238,6 +263,12 @@
  <div class="panel" id="calendar-advanced-panel" style="margin-top:12px"><div class="section"><b id="calendarSelectedDate">خلاصه روز</b><button class="btn soft" type="button" onclick="calendarSelectToday()">امروز</button></div>
   <div class="grid"><div class="card"><small>عادت‌های انجام‌شده</small><h2 id="calHabits">۰</h2></div><div class="card"><small>کارهای تکمیل‌شده</small><h2 id="calTasks">۰</h2></div><div class="card"><small>فعالیت ورزشی</small><h2 id="calActivity">۰ دقیقه</h2></div><div class="card"><small>آب نوشیده‌شده</small><h2 id="calWater">۰ ml</h2></div></div>
   <div id="calendarTimeline" class="list" style="margin-top:10px"></div>
+  <div class="section"><b>ثبت روز خاص</b><span class="pill">مناسبت شخصی</span></div>
+  <input id="specialDayTitle" maxlength="60" placeholder="عنوان روز خاص">
+  <input id="specialDayDate" class="persian-date" inputmode="numeric" placeholder="تاریخ شمسی" style="margin-top:8px">
+  <input id="specialDayNote" maxlength="160" placeholder="توضیح کوتاه (اختیاری)" style="margin-top:8px">
+  <button class="btn" type="button" onclick="addPinkSpecialDay()" style="width:100%;margin-top:8px">افزودن به تقویم</button>
+  <div id="specialDayList" class="list" style="margin-top:10px"></div>
  </div>
 </section>
 <section class="page" id="wellness">
@@ -274,41 +305,35 @@
   <b>تم دلخواهت رو انتخاب کن 🌈</b>
   <p class="muted">با انتخاب هر تم، رنگ تمام بخش‌های برنامه تغییر می‌کنه.</p>
   <div class="theme-grid">
-   <button class="theme-choice" data-theme="pink">🌸 صورتی</button>
-   <button class="theme-choice" data-theme="nature">🌿 طبیعت</button>
-   <button class="theme-choice" data-theme="ocean">🌊 اقیانوسی</button>
-   <button class="theme-choice" data-theme="lavender">💜 یاسی</button>
-   <button class="theme-choice" data-theme="vanilla">🍦 وانیلی</button>
-   <button class="theme-choice" data-theme="midnight">🌙 شبانه</button>
+   <button class="theme-choice" data-theme="signature">🌸 صورتی امضای پینک لایف</button>
+   <button class="theme-choice" data-theme="lavender-dream">💜 رؤیای یاسی</button>
+   <button class="theme-choice" data-theme="disney">🏰 قصه‌های جادویی</button>
+   <button class="theme-choice" data-theme="football">⚽ استادیوم</button>
+   <button class="theme-choice" data-theme="wizarding">🪄 دنیای جادو</button>
+   <button class="theme-choice" data-theme="spider-hero">🕸️ قهرمان تارها</button>
+   <button class="theme-choice" data-theme="gotham">🦇 شهر گاتهام</button>
   </div>
   <div class="panel" style="margin-top:12px">
-   <div class="section"><b>۱۰ تم ویژه پریمیوم ✨</b><span class="pill">ویژه پلنر پریمیوم</span></div>
-   <p class="muted" style="line-height:1.9">ده فضای رنگی متفاوت با طراحی مستقل، از مینیمال لوکس تا دارک و هنری. این‌ها با تم‌های عادی برنامه فرق دارند.</p>
-   <div class="theme-grid premium-theme-grid">
-    <button class="theme-choice premium-theme-choice" data-premium-theme="desert">🏜️ کویر طلایی</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="forest">🌲 جنگل مخملی</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="noir">🖤 نوآر لوکس</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="cyber">💜 سایبر نئون</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="ice">🧊 یخ قطبی</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="academia">📚 دارک آکادمیا</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="terracotta">🧱 سفال و مس</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="citrus">🍋 مرکبات</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="orchid">🪻 ارکیده</button>
-    <button class="theme-choice premium-theme-choice" data-premium-theme="oceanic">🌌 اعماق اقیانوس</button>
+   <div class="section"><b>تم‌های ویژه و رایگان ✨</b><span class="pill">همه آزاد</span></div>
+   <p class="muted" style="line-height:1.9">تمام تم‌های قبلی ویژه هم رایگان باقی می‌مانند.</p>
+   <div class="theme-grid">
+    <button class="theme-choice" data-theme="premium-desert">🏜️ کویر طلایی</button>
+    <button class="theme-choice" data-theme="premium-forest">🌲 جنگل مخملی</button>
+    <button class="theme-choice" data-theme="premium-noir">🖤 نوآر لوکس</button>
+    <button class="theme-choice" data-theme="premium-cyber">💜 سایبر نئون</button>
+    <button class="theme-choice" data-theme="premium-ice">🧊 یخ قطبی</button>
+    <button class="theme-choice" data-theme="premium-academia">📚 دارک آکادمیا</button>
+    <button class="theme-choice" data-theme="premium-terracotta">🧱 سفال و مس</button>
+    <button class="theme-choice" data-theme="premium-citrus">🍋 مرکبات</button>
+    <button class="theme-choice" data-theme="premium-orchid">🪻 ارکیده</button>
+    <button class="theme-choice" data-theme="premium-oceanic">🌌 اعماق اقیانوس</button>
    </div>
-   <div class="muted" id="premiumThemeStatus" role="status" style="margin-top:9px">تم انتخابی روی همین گوشی ذخیره می‌شود.</div>
+   <div class="muted" id="premiumThemeStatus" role="status" style="margin-top:9px">همه تم‌ها برای همه کاربران باز هستند.</div>
   </div>
 
  </div>
- <div class="panel" id="premium-subscription-panel" style="margin-top:12px">
-  <div class="section"><b>اشتراک پینک لایف پریمیوم ✨</b><span class="pill">۴۹٬۰۰۰ تومان / ماه</span></div>
-  <p class="muted" style="line-height:1.9">با اشتراک ماهانه به ۱۰ تم ویژه دسترسی پیدا می‌کنی. امکانات پایه و قابلیت‌هایی که از قبل رایگان بوده‌اند، رایگان می‌مانند. قابلیت‌های پیشرفتهٔ دیگر تا زمان تکمیل و فعال‌سازی، به‌عنوان مزیت قابل‌خرید نمایش داده نمی‌شوند.</p>
-  <button class="btn" id="premium-buy-button" type="button" style="width:100%">خرید اشتراک ماهانه</button>
-  <button class="btn soft" id="premium-restore-button" type="button" style="width:100%;margin-top:8px">بازیابی / بررسی اشتراک</button>
-  <div class="muted" id="premium-subscription-status" role="status" aria-live="polite" style="margin-top:10px">برای بررسی وضعیت اشتراک، به بازار متصل شو.</div>
- </div>
- <div class="panel" style="margin-top:12px">
-  <b>قفل برنامه با رمز عبور 🔐 · پریمیوم</b><p class="muted">رمز ۴ تا ۸ رقمی تنظیم کن. هنگام بازگشت به برنامه پس از خروج، رمز خواسته می‌شود.</p><input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ۴ تا ۸ رقمی" style="width:100%;margin:8px 0"><button class="btn" id="appPinSave" type="button" style="width:100%">فعال‌کردن یا تغییر رمز</button><button class="btn soft" id="appPinRemove" type="button" style="width:100%;margin-top:8px">غیرفعال‌کردن قفل</button><div id="appPinStatus" class="muted" role="status" style="margin-top:8px"></div>
+  <div class="panel" style="margin-top:12px">
+  <b>قفل برنامه با رمز عبور 🔐 · رایگان</b><p class="muted">رمز ۴ تا ۸ رقمی تنظیم کن. هنگام بازگشت به برنامه پس از خروج، رمز خواسته می‌شود.</p><input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ۴ تا ۸ رقمی" style="width:100%;margin:8px 0"><button class="btn" id="appPinSave" type="button" style="width:100%">فعال‌کردن یا تغییر رمز</button><button class="btn soft" id="appPinRemove" type="button" style="width:100%;margin-top:8px">غیرفعال‌کردن قفل</button><div id="appPinStatus" class="muted" role="status" style="margin-top:8px"></div>
  </div>
  <div class="panel" style="margin-top:12px">
   <b>یادآوری‌های روزانه 🔔</b>
@@ -345,24 +370,25 @@
 </section>
 
 <section class="page" id="routines">
- <div class="section"><h3>روتین‌های شخصی 🌅</h3><span class="pill">پریمیوم 🔒</span></div>
- <div class="panel" id="routine-lock"><p class="muted">روتین صبح و شب و برنامه هفتگی اختصاصی با اشتراک پریمیوم فعال می‌شود.</p><button class="btn" type="button" onclick="document.getElementById('premium-subscription-panel').scrollIntoView({behavior:'smooth',block:'center'})">فعال‌سازی پریمیوم</button></div>
+ <div class="section"><h3>روتین‌های شخصی 🌅</h3><span class="pill">رایگان</span></div>
+ <div class="panel" id="routine-lock"><p class="muted">روتین صبح و شب و برنامه هفتگی اختصاصی با اشتراک رایگان فعال می‌شود.</p><button class="btn" type="button" onclick="document.getElementById('premium-subscription-panel').scrollIntoView({behavior:'smooth',block:'center'})">فعال‌سازی رایگان</button></div>
  <div id="routine-content" style="display:none"><div class="panel"><b>☀️ روتین صبح</b><p class="muted">هر کار را در یک خط بنویس.</p><textarea id="morningRoutine" rows="5"></textarea><b style="display:block;margin-top:12px">🌙 روتین شب</b><textarea id="eveningRoutine" rows="5"></textarea><button class="btn" type="button" style="width:100%;margin-top:10px" onclick="saveRoutines()">ذخیره روتین‌ها</button></div><div class="panel" style="margin-top:12px"><b>📅 قالب برنامه هفتگی</b><select id="weeklyTemplate" style="width:100%;margin:8px 0"><option value="balanced">هفته متعادل</option><option value="study">هفته مطالعه و یادگیری</option><option value="wellness">هفته مراقبت از خود</option></select><textarea id="weeklyRoutine" rows="7"></textarea><button class="btn" type="button" style="width:100%;margin-top:10px" onclick="saveRoutines()">ذخیره برنامه هفتگی</button><div id="routineStatus" class="muted" role="status" style="margin-top:8px"></div></div></div>
 </section>
 <section class="page" id="profile">
  <div class="section"><h3>پروفایل من 💗</h3><span class="pill">شخصی و روی همین گوشی</span></div>
- <div class="panel"><b>پروفایل‌های این دستگاه · پریمیوم 🔒</b><p class="muted">هر پروفایل دفتر، عادت‌ها، هدف‌ها و تنظیمات جداگانه دارد و اطلاعاتش روی همین گوشی ذخیره می‌شود.</p><div id="profileSwitcher" class="list"></div><div class="formrow"><input id="newProfileName" maxlength="28" placeholder="نام پروفایل جدید"><button class="btn" type="button" onclick="createPinkProfile()">افزودن</button></div><div id="multiProfileStatus" class="muted" role="status" style="margin-top:8px"></div></div>
+ <div class="panel"><b>پروفایل‌های این دستگاه · رایگان</b><p class="muted">هر پروفایل دفتر، عادت‌ها، هدف‌ها و تنظیمات جداگانه دارد و اطلاعاتش روی همین گوشی ذخیره می‌شود.</p><div id="profileSwitcher" class="list"></div><div class="formrow"><input id="newProfileName" maxlength="28" placeholder="نام پروفایل جدید"><button class="btn" type="button" onclick="createPinkProfile()">افزودن</button></div><div id="multiProfileStatus" class="muted" role="status" style="margin-top:8px"></div></div>
  <div class="panel" style="text-align:center">
   <img id="profileAvatarPreview" src="pink_life_logo_icon.png" alt="تصویر پروفایل" style="width:104px;height:104px;border-radius:32px;object-fit:cover;background:var(--pink2);padding:3px">
   <div style="margin-top:12px"><input id="profilePhotoFile" type="file" accept="image/*" style="display:none"><button class="btn soft" id="profilePhotoChoose" type="button">انتخاب عکس پروفایل</button><button class="btn soft" id="profilePhotoRemove" type="button" style="margin-right:6px">حذف عکس</button></div>
   <label class="muted" for="profileName" style="display:block;text-align:right;margin-top:18px">نام نمایشی</label><input id="profileName" maxlength="28" placeholder="نامت رو وارد کن">
   <label class="muted" for="profileBio" style="display:block;text-align:right;margin-top:12px">درباره من (اختیاری)</label><textarea id="profileBio" maxlength="160" placeholder="چند کلمه درباره خودت..." style="min-height:75px"></textarea>
+  <label class="muted" for="birthdayDate" style="display:block;text-align:right;margin-top:12px">تاریخ تولد شمسی</label><input id="birthdayDate" class="persian-date" inputmode="numeric" placeholder="مثلاً ۱۳۸۵/۰۵/۲۰">
   <button class="btn" id="profileSave" type="button" style="width:100%;margin-top:12px">ذخیره پروفایل</button><div class="muted" id="profileStatus" role="status" style="margin-top:10px">اطلاعات پروفایل فقط روی همین دستگاه ذخیره می‌شود.</div>
  </div>
 </section>
 
 <nav class="nav" id="nav">
- <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="vision"><span>☆</span>آرزوها</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="routines"><span>☀</span>روتین</button><button data-page="profile"><span>◉</span>پروفایل</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
+ <button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="vision"><span>☆</span>آرزوها</button><button data-page="journal"><span>♡</span>دفتر</button><button data-page="routines"><span>☀</span>روتین</button><button data-page="selfcare"><span>🌿</span>مراقبت</button><button data-page="focus"><span>⏱</span>تمرکز</button><button data-page="letters"><span>✉</span>نامه آینده</button><button data-page="achievements"><span>🏅</span>دستاورد</button><button data-page="search"><span>⌕</span>جست‌وجو</button><button data-page="profile"><span>◉</span>پروفایل</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
 </nav>
 <div id="pink-app-lock" style="display:none;position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#fff1f7,#eee6fb);padding:24px;align-items:center;justify-content:center"><div class="panel" style="width:min(390px,100%);padding:24px;text-align:center;background:#fff"><div style="font-size:38px">🔐</div><h2>پینک لایف قفل است</h2><p class="muted">برای ادامه، رمز برنامه را وارد کن.</p><input id="pinkUnlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز عبور" style="width:100%;text-align:center;letter-spacing:8px;margin:12px 0"><button class="btn" id="pinkUnlockButton" type="button" style="width:100%">باز کردن برنامه</button><div id="pinkUnlockStatus" class="muted" role="status" style="margin-top:10px"></div></div></div>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
@@ -380,10 +406,10 @@ const jalaliToIsoCache=new Map();function fromPersianDate(value){if(!value)retur
 function todayFa(){return toPersianDate(today())}
 function bindPersianDates(root=document){root.querySelectorAll('input.persian-date').forEach(el=>{if(el.dataset.boundJalali)return;el.dataset.boundJalali='1';if(/^\d{4}-\d{2}-\d{2}$/.test(el.value))el.value=toPersianDate(el.value);el.addEventListener('blur',()=>{let iso=fromPersianDate(el.value);if(iso)el.value=toPersianDate(iso)})})}
 function normalizeFormDates(f){['date','deadline'].forEach(k=>{if(f[k])f[k]=fromPersianDate(f[k])||f[k]})}
-const defaults={visionBoard:[],journalMeta:{},water:{},activities:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
+const defaults={visionBoard:[],journalMeta:{},water:{},activities:[],specialDays:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
 let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1'))||defaults}catch(e){db=defaults}
 for(const k in defaults)if(db[k]===undefined)db[k]=defaults[k];
-if(!Array.isArray(db.visionBoard))db.visionBoard=[];if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
+if(!Array.isArray(db.visionBoard))db.visionBoard=[];if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!Array.isArray(db.specialDays))db.specialDays=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
 const currentISO=today(),currentJalali=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit'}).formatToParts(new Date(currentISO+'T12:00:00')),currentJParts={};currentJalali.forEach(x=>currentJParts[x.type]=x.value);let month=currentISO.slice(0,7),habitMonth=currentJParts.year+'-'+currentJParts.month,reportMonth=month,calendarMonth=currentJParts.year+'-'+currentJParts.month,calendarSelected=currentISO,selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
 function persist(){localStorage.setItem('pink_planner_v1',JSON.stringify(db))}
 // جمله‌ی روز: انتخاب بر اساس روز تقویم شمسی؛ آفلاین و ثابت در تمام همان روز.
@@ -519,7 +545,7 @@ let weeks=[0,0,0,0,0];for(let a of db.habits)for(let d=1;d<=days;d++){let iso=fr
 $('reportTasks').textContent=fa(db.tasks.filter(t=>monthKey(t.date)===reportMonth&&t.done).length);$('reportPages').textContent=fa(db.readings.filter(r=>monthKey(r.date)===reportMonth).reduce((s,r)=>s+r.pages,0));$('reportMoods').textContent=fa(Object.keys(db.moods).filter(d=>monthKey(d)===reportMonth).length);$('reportExpenses').textContent=fa(db.expenses.filter(x=>monthKey(x.date)===reportMonth).reduce((s,x)=>s+x.amount,0))+' تومان';renderPremiumInsights()}
 function renderPremiumInsights(){
  const target=$('premium-insights-content');if(!target)return;
- if(!window.PinkLifePremiumActive){target.innerHTML='برای مشاهده روند هر عادت، درصد پایبندی و نشان‌های پیشرفت، اشتراک پریمیوم را فعال کن. 🔒';return}
+ if(!window.PinkLifePremiumActive){target.innerHTML='برای مشاهده روند هر عادت، درصد پایبندی و نشان‌های پیشرفت، اشتراک رایگان را فعال کن. 🔒';return}
  const [y,m]=habitMonth.split('-').map(Number),days=jalaliMonthDays(y,m);
  const rows=db.habits.map(h=>{let done=0;for(let d=1;d<=days;d++){const iso=fromPersianDate(y+'/'+m+'/'+d);if(db.checks[h.id+'_'+iso])done++}return {name:h.name,done,pct:days?Math.round(done/days*100):0}});
  const total=rows.reduce((n,x)=>n+x.done,0),marks=[{n:1,t:'اولین قدم',e:'🌱'},{n:7,t:'هفت ثبت عادت',e:'🌷'},{n:30,t:'سی روز تلاش',e:'🏅'},{n:100,t:'صد قدم پایدار',e:'👑'}].filter(x=>total>=x.n);
@@ -539,6 +565,7 @@ function calendarDayItems(date){
  db.readings.filter(x=>x.date===date).forEach(x=>items.push('مطالعه: '+(x.pages||0)+' صفحه'));
  db.expenses.filter(x=>x.date===date).forEach(x=>items.push('هزینه: '+fa(x.amount)+' تومان'));
  (db.activities||[]).filter(x=>x.date===date).forEach(x=>items.push('ورزش: '+x.type+'، '+fa(x.minutes)+' دقیقه'));
+ (db.specialDays||[]).filter(x=>x.date===date).forEach(x=>items.push('روز خاص: '+x.title));
  (db.water&&db.water[date]||[]).forEach(x=>items.push('آب: '+fa(x.amount)+' میلی‌لیتر'));
  return items;
 }
@@ -552,7 +579,7 @@ function renderCalendar(){
  const offset=(first.getDay()+1)%7;for(let i=0;i<offset;i++)html+='<div class="calendar-empty"></div>';
  dates.forEach(({day,iso})=>{const has=calendarDayItems(iso).length>0,selected=iso===calendarSelected;html+='<button type="button" class="calendar-day '+(selected?'selected ':'')+(has?'has-activity':'')+'" onclick="calendarChoose(\''+iso+'\')"><span>'+fa(day)+'</span>'+(has?'<i></i>':'')+'</button>'});
  $('calendarGrid').innerHTML=html;$('calendarSelectedDate').textContent=pretty(calendarSelected);
- const advanced=$('calendar-advanced-panel');if(advanced){let lock=$('calendar-premium-lock'),grid=advanced.querySelector('.grid'),timeline=$('calendarTimeline');if(!window.PinkLifePremiumActive){if(grid)grid.style.display='none';if(timeline)timeline.style.display='none';if(!lock){lock=document.createElement('div');lock.id='calendar-premium-lock';lock.className='muted';lock.innerHTML='جزئیات کامل تاریخچه، آمار روزانه و مرور فعالیت‌ها با اشتراک پریمیوم باز می‌شود. 🔒 <button class="btn" type="button" onclick="document.getElementById(\'premium-subscription-panel\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">فعال‌سازی پریمیوم</button>';advanced.appendChild(lock)}return}else{if(lock)lock.remove();if(grid)grid.style.display='';if(timeline)timeline.style.display=''}}
+ const advanced=$('calendar-advanced-panel');if(advanced){let lock=$('calendar-premium-lock'),grid=advanced.querySelector('.grid'),timeline=$('calendarTimeline');if(!window.PinkLifePremiumActive){if(grid)grid.style.display='none';if(timeline)timeline.style.display='none';if(!lock){lock=document.createElement('div');lock.id='calendar-premium-lock';lock.className='muted';lock.innerHTML='جزئیات کامل تاریخچه، آمار روزانه و مرور فعالیت‌ها با اشتراک رایگان باز می‌شود. 🔒 <button class="btn" type="button" onclick="document.getElementById(\'premium-subscription-panel\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">فعال‌سازی رایگان</button>';advanced.appendChild(lock)}return}else{if(lock)lock.remove();if(grid)grid.style.display='';if(timeline)timeline.style.display=''}}
  const date=calendarSelected,done=db.habits.filter(h=>db.checks[h.id+'_'+date]).length,tasks=db.tasks.filter(t=>t.date===date&&t.done).length;
  const acts=(db.activities||[]).filter(x=>x.date===date),minutes=acts.reduce((n,x)=>n+(+x.minutes||0),0),water=(db.water&&db.water[date]||[]).reduce((n,x)=>n+(+x.amount||0),0);
  $('calHabits').textContent=fa(done)+' از '+fa(db.habits.length);$('calTasks').textContent=fa(tasks);$('calActivity').textContent=fa(minutes)+' دقیقه';$('calWater').textContent=fa(water)+' ml';
@@ -611,7 +638,7 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
     data:JSON.parse(localStorage.getItem('pink_planner_v1')||'{}'),
     settings:{routines:JSON.parse(localStorage.getItem('pink_life_routines_v1')||'{}'),monthlyBudgets:JSON.parse(localStorage.getItem('pink_life_monthly_budget_v1')||'{}'),theme:localStorage.getItem('pink_life_theme')||'pink',
      userName:localStorage.getItem('pink_life_user_name_v2')||'',
-     dailyNotifications:JSON.parse(localStorage.getItem(notifyKey)||'null'),profilePhoto:localStorage.getItem('pink_life_profile_photo_v1')||'',profileBio:localStorage.getItem('pink_life_profile_bio_v1')||'',customTheme:JSON.parse(localStorage.getItem('pink_life_custom_theme_v1')||'null')}};
+     dailyNotifications:JSON.parse(localStorage.getItem(notifyKey)||'null'),birthday:localStorage.getItem('pink_life_birthday_v1')||'',profilePhoto:localStorage.getItem('pink_life_profile_photo_v1')||'',profileBio:localStorage.getItem('pink_life_profile_bio_v1')||'',customTheme:JSON.parse(localStorage.getItem('pink_life_custom_theme_v1')||'null')}};
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
    const url=URL.createObjectURL(blob),a=document.createElement('a');
    a.href=url;a.download='pink-life-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -629,11 +656,11 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
     !Array.isArray(d.habits)||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!Array.isArray(d.readings)||!Array.isArray(d.expenses)||
     !d.checks||typeof d.checks!=='object'||!d.journals||typeof d.journals!=='object'||!d.moods||typeof d.moods!=='object')throw new Error('invalid backup');
    if(!confirm('بازیابی، اطلاعات فعلی این برنامه را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی هم نسخه پشتیبان بگیر. ادامه می‌دهی؟'))return;
-   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,journalMeta:d.journalMeta&&typeof d.journalMeta==='object'?d.journalMeta:{},moods:d.moods,readings:d.readings,expenses:d.expenses,visionBoard:Array.isArray(d.visionBoard)?d.visionBoard:[],water:d.water&&typeof d.water==='object'?d.water:{},activities:Array.isArray(d.activities)?d.activities:[]};
+   const clean={habits:d.habits,checks:d.checks,tasks:d.tasks,goals:d.goals,journals:d.journals,journalMeta:d.journalMeta&&typeof d.journalMeta==='object'?d.journalMeta:{},moods:d.moods,readings:d.readings,expenses:d.expenses,visionBoard:Array.isArray(d.visionBoard)?d.visionBoard:[],water:d.water&&typeof d.water==='object'?d.water:{},activities:Array.isArray(d.activities)?d.activities:[],specialDays:Array.isArray(d.specialDays)?d.specialDays:[]};
    localStorage.setItem('pink_planner_v1',JSON.stringify(clean));
    const settings=payload.settings||{};
    if(typeof settings.theme==='string'&&['pink','nature','ocean','lavender','vanilla','midnight','custom'].includes(settings.theme))localStorage.setItem('pink_life_theme',settings.theme);
-   if(typeof settings.userName==='string')localStorage.setItem('pink_life_user_name_v2',settings.userName);if(typeof settings.profilePhoto==='string'&&settings.profilePhoto.startsWith('data:image/'))localStorage.setItem('pink_life_profile_photo_v1',settings.profilePhoto);if(typeof settings.profileBio==='string')localStorage.setItem('pink_life_profile_bio_v1',settings.profileBio);if(settings.customTheme&&typeof settings.customTheme==='object')localStorage.setItem('pink_life_custom_theme_v1',JSON.stringify(settings.customTheme));
+   if(typeof settings.userName==='string')localStorage.setItem('pink_life_user_name_v2',settings.userName);if(typeof settings.birthday==='string')localStorage.setItem('pink_life_birthday_v1',settings.birthday);if(typeof settings.profilePhoto==='string'&&settings.profilePhoto.startsWith('data:image/'))localStorage.setItem('pink_life_profile_photo_v1',settings.profilePhoto);if(typeof settings.profileBio==='string')localStorage.setItem('pink_life_profile_bio_v1',settings.profileBio);if(settings.customTheme&&typeof settings.customTheme==='object')localStorage.setItem('pink_life_custom_theme_v1',JSON.stringify(settings.customTheme));
    if(settings.dailyNotifications!==undefined)localStorage.setItem(notifyKey,JSON.stringify(settings.dailyNotifications));if(settings.monthlyBudgets&&typeof settings.monthlyBudgets==='object')localStorage.setItem('pink_life_monthly_budget_v1',JSON.stringify(settings.monthlyBudgets));if(settings.routines&&typeof settings.routines==='object')localStorage.setItem('pink_life_routines_v1',JSON.stringify(settings.routines));
    setStatus('اطلاعات بازیابی شد. برنامه در حال بارگذاری دوباره است…');
    setTimeout(()=>window.location.reload(),500);
@@ -791,7 +818,7 @@ bindPersianDates();
  function setAvatar(src){if($('profileAvatarPreview'))$('profileAvatarPreview').src=src||fallback;if($('topProfileAvatar'))$('topProfileAvatar').src=src||fallback}
  function imageData(file,max,quality){return new Promise((resolve,reject)=>{if(!file||!file.type||!file.type.startsWith('image/'))return reject();const fr=new FileReader();fr.onerror=reject;fr.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const z=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));const ctx=c.getContext('2d');if(!ctx)return reject();ctx.drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};im.src=fr.result};fr.readAsDataURL(file)})}
  // Profile setup
- const nm=$('profileName'),pf=$('profilePhotoFile');if(nm){nm.value=localStorage.getItem(NAME)||'';$('profileBio').value=localStorage.getItem(BIO)||'';setAvatar(localStorage.getItem(PHOTO));$('profilePhotoChoose').onclick=()=>pf.click();$('profilePhotoRemove').onclick=()=>{localStorage.removeItem(PHOTO);setAvatar('');$('profileStatus').textContent='عکس پروفایل حذف شد.'};pf.onchange=async()=>{try{const d=await imageData(pf.files[0],480,.72);localStorage.setItem(PHOTO,d);setAvatar(d);$('profileStatus').textContent='عکس پروفایل ذخیره شد.'}catch(e){$('profileStatus').textContent='این عکس قابل خواندن نیست.'}finally{pf.value=''}};$('profileSave').onclick=()=>{const n=nm.value.trim();if(!n){$('profileStatus').textContent='نام نمایشی را وارد کن.';return}localStorage.setItem(NAME,n);localStorage.setItem(BIO,$('profileBio').value.trim());$('pl-change-name').value=n;$('pageTitle').textContent='سلام '+n+' عزیز 💗';$('profileStatus').textContent='پروفایل ذخیره شد.'}}
+ const nm=$('profileName'),pf=$('profilePhotoFile');if(nm){nm.value=localStorage.getItem(NAME)||'';$('profileBio').value=localStorage.getItem(BIO)||'';$('birthdayDate').value=localStorage.getItem('pink_life_birthday_v1')?toPersianDate(localStorage.getItem('pink_life_birthday_v1')):'';setAvatar(localStorage.getItem(PHOTO));$('profilePhotoChoose').onclick=()=>pf.click();$('profilePhotoRemove').onclick=()=>{localStorage.removeItem(PHOTO);setAvatar('');$('profileStatus').textContent='عکس پروفایل حذف شد.'};pf.onchange=async()=>{try{const d=await imageData(pf.files[0],480,.72);localStorage.setItem(PHOTO,d);setAvatar(d);$('profileStatus').textContent='عکس پروفایل ذخیره شد.'}catch(e){$('profileStatus').textContent='این عکس قابل خواندن نیست.'}finally{pf.value=''}};$('profileSave').onclick=()=>{const n=nm.value.trim();if(!n){$('profileStatus').textContent='نام نمایشی را وارد کن.';return}localStorage.setItem(NAME,n);localStorage.setItem(BIO,$('profileBio').value.trim());const birth=fromPersianDate($('birthdayDate').value);if($('birthdayDate').value.trim()&&!birth){$('profileStatus').textContent='تاریخ تولد معتبر نیست؛ نمونه: ۱۳۸۵/۰۵/۲۰';return}if(birth)localStorage.setItem('pink_life_birthday_v1',birth);else localStorage.removeItem('pink_life_birthday_v1');$('pl-change-name').value=n;$('pageTitle').textContent='سلام '+n+' عزیز 💗';$('profileStatus').textContent='پروفایل ذخیره شد.'}}
  // Custom theme
  const premiumThemes={
   desert:{bg:'#f3e7d4',paper:'#fff8ed',primary:'#b77b3f',text:'#493322',deep:'#684322'},
@@ -807,7 +834,7 @@ bindPersianDates();
  };
  let premiumActive=false;
  window.PinkLifePremiumActive=false;
- window.requirePinkPremium=(feature)=>{if(window.PinkLifePremiumActive)return true;setTimeout(()=>document.getElementById('premium-subscription-panel')?.scrollIntoView({behavior:'smooth',block:'center'}),0);setPremiumStatus('برای استفاده از «'+feature+'»، اشتراک پریمیوم لازم است.');return false};
+ window.requirePinkPremium=(feature)=>{if(window.PinkLifePremiumActive)return true;setTimeout(()=>document.getElementById('premium-subscription-panel')?.scrollIntoView({behavior:'smooth',block:'center'}),0);setPremiumStatus('برای استفاده از «'+feature+'»، اشتراک رایگان لازم است.');return false};
  const premiumStatus=$('premium-subscription-status'),buyPremium=$('premium-buy-button'),restorePremium=$('premium-restore-button');
  function billingPlugin(){return window.Capacitor?.Plugins?.BazaarBilling||null}
  function setPremiumStatus(message){if(premiumStatus)premiumStatus.textContent=message}
@@ -817,7 +844,7 @@ bindPersianDates();
    b.disabled=!premiumActive;
    b.style.opacity=premiumActive?'1':'.72';
    b.setAttribute('aria-disabled',String(!premiumActive));
-   b.title=premiumActive?'تم پریمیوم':'برای استفاده، اشتراک پریمیوم لازم است';
+   b.title=premiumActive?'تم رایگان':'برای استفاده، اشتراک رایگان لازم است';
   });
  }
  // قفل‌ها از همان لحظه ورود فعال‌اند، حتی اگر افزونه پرداخت در دسترس نباشد.
@@ -835,12 +862,12 @@ bindPersianDates();
    updatePremiumThemeLocks();
    if(document.getElementById('premium-insights-content'))renderPremiumInsights();if(document.getElementById('routines').classList.contains('active'))renderRoutines();if(document.getElementById('profileSwitcher'))renderPinkProfiles();
    if(document.getElementById('calendar-advanced-panel')&&document.getElementById('calendar').classList.contains('active'))renderCalendar();
-   setPremiumStatus(premiumActive?'اشتراک پریمیوم فعاله 💗':'اشتراک فعالی پیدا نشد. برای بازکردن تم‌های ویژه، اشتراک ماهانه رو تهیه کن.');
+   setPremiumStatus(premiumActive?'اشتراک رایگان فعاله 💗':'اشتراک فعالی پیدا نشد. برای بازکردن تم‌های ویژه، اشتراک ماهانه رو تهیه کن.');
    if(premiumActive){const saved=localStorage.getItem('pink_life_theme')||'';if(saved.startsWith('premium:'))applyPremiumTheme(saved.slice(8))}
    return premiumActive;
   }catch(error){
    premiumActive=false;updatePremiumThemeLocks();
-   setPremiumStatus('بررسی اشتراک ناموفق بود. تم‌های ویژه تا تأیید خرید قفل می‌مانند.');
+   setPremiumStatus('بررسی اشتراک ناموفق بود. تم‌های ویژه تا تأیید خرید در دسترس هستند.');
    return false;
   }
  }
@@ -852,7 +879,7 @@ bindPersianDates();
   finally{buyPremium.disabled=false}
  });
  if(restorePremium)restorePremium.addEventListener('click',async()=>{restorePremium.disabled=true;setPremiumStatus('در حال بررسی خریدهای قبلی…');await refreshPremiumStatus();restorePremium.disabled=false});
- function applyPremiumTheme(id){if(!premiumActive){setPremiumStatus('برای استفاده از تم‌های ویژه، اشتراک پریمیوم رو فعال کن.');document.getElementById('premium-subscription-panel')?.scrollIntoView({behavior:'smooth',block:'center'});return}const t=premiumThemes[id];if(!t)return;const r=document.documentElement;r.dataset.theme='premium-'+id;r.style.setProperty('--bg',t.bg);r.style.setProperty('--paper',t.paper);r.style.setProperty('--rose',t.primary);r.style.setProperty('--pink',t.primary);r.style.setProperty('--deep',t.deep);r.style.setProperty('--ink',t.text);r.style.setProperty('--muted',(['forest','noir','cyber','academia','oceanic'].includes(id)?'#c2c0c8':'#777078'));r.style.setProperty('--pink2',t.primary+'22');r.style.setProperty('--line',t.primary+'44');r.style.setProperty('--lilac',t.primary+'18');r.style.setProperty('--mint',t.primary+'18');r.style.setProperty('--gold',t.primary+'18');r.style.setProperty('--shadow','0 12px 30px #0002');localStorage.setItem('pink_life_theme','premium:'+id);document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('active',b.dataset.premiumTheme===id));$('premiumThemeStatus').textContent='تم «'+document.querySelector('[data-premium-theme="'+id+'"]').textContent.trim()+'» فعال شد.'}
+ function applyPremiumTheme(id){if(!premiumActive){setPremiumStatus('برای استفاده از تم‌های ویژه، اشتراک رایگان رو فعال کن.');document.getElementById('premium-subscription-panel')?.scrollIntoView({behavior:'smooth',block:'center'});return}const t=premiumThemes[id];if(!t)return;const r=document.documentElement;r.dataset.theme='premium-'+id;r.style.setProperty('--bg',t.bg);r.style.setProperty('--paper',t.paper);r.style.setProperty('--rose',t.primary);r.style.setProperty('--pink',t.primary);r.style.setProperty('--deep',t.deep);r.style.setProperty('--ink',t.text);r.style.setProperty('--muted',(['forest','noir','cyber','academia','oceanic'].includes(id)?'#c2c0c8':'#777078'));r.style.setProperty('--pink2',t.primary+'22');r.style.setProperty('--line',t.primary+'44');r.style.setProperty('--lilac',t.primary+'18');r.style.setProperty('--mint',t.primary+'18');r.style.setProperty('--gold',t.primary+'18');r.style.setProperty('--shadow','0 12px 30px #0002');localStorage.setItem('pink_life_theme','premium:'+id);document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('active',b.dataset.premiumTheme===id));$('premiumThemeStatus').textContent='تم «'+document.querySelector('[data-premium-theme="'+id+'"]').textContent.trim()+'» فعال شد.'}
  document.querySelectorAll('[data-premium-theme]').forEach(b=>b.addEventListener('click',()=>applyPremiumTheme(b.dataset.premiumTheme)));
  function renderPinkProfiles(){const a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]'),id=localStorage.getItem(PINK_PROFILE_ACTIVE),w=$('profileSwitcher');if(!w)return;w.innerHTML='';a.forEach(p=>{const row=document.createElement('div');row.className='item';const label=document.createElement('div');label.className='grow';const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent=p.id===id?'پروفایل فعال':'ذخیره‌شده روی این دستگاه';label.append(b,small);row.append(label);if(p.id===id){const badge=document.createElement('span');badge.className='pill';badge.textContent='فعال';row.append(badge)}else{const btn=document.createElement('button');btn.className='btn soft';btn.type='button';btn.textContent='ورود';btn.onclick=()=>switchPinkProfile(p.id);row.append(btn)}w.append(row)})}
 window.switchPinkProfile=id=>{if(!window.requirePinkPremium||!window.requirePinkPremium('پروفایل‌های جداگانه'))return;const a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]'),old=a.find(p=>p.id===localStorage.getItem(PINK_PROFILE_ACTIVE)),next=a.find(p=>p.id===id);if(!old||!next)return;old.snapshot=pinkCaptureProfile();localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,id);pinkRestoreProfile(next.snapshot||{});location.reload()};
@@ -874,4 +901,4 @@ const savedTheme=localStorage.getItem('pink_life_theme')||'pink';
  window.chooseVisionImage=id=>{vf.dataset.targetId=String(id);vf.click()};
  window.removeVisionImage=id=>{const v=db.visionBoard.find(x=>x.id===id);if(!v)return;const old=v.image;v.image='';try{persist();renderVision()}catch(e){v.image=old;alert('حذف عکس ذخیره نشد.')}};
 })();
-</script></body></html>
+</script><script src="pink-life-enhancements.js"></script></body></html>
