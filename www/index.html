@@ -233,9 +233,9 @@
 </main>
 
 <section class="page" id="calendar">
- <div class="section"><h3>تقویم و تاریخچه فعالیت‌ها 🗓️</h3><span class="pill">ویژه پریمیوم</span></div>
+ <div class="section"><h3>تقویم و تاریخچه فعالیت‌ها 🗓️</h3><span class="pill">تقویم پایه رایگان</span></div>
  <div class="panel"><div class="monthbar"><button type="button" onclick="changeCalendarMonth(-1)">ماه قبل</button><b id="calendarMonth"></b><button type="button" onclick="changeCalendarMonth(1)">ماه بعد</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="muted" style="font-size:12px;margin-top:12px">نقطه‌های صورتی یعنی در آن روز فعالیتی ثبت کرده‌ای. یک روز را انتخاب کن تا جزئیاتش را ببینی.</div></div>
- <div class="panel" style="margin-top:12px"><div class="section"><b id="calendarSelectedDate">خلاصه روز</b><button class="btn soft" type="button" onclick="calendarSelectToday()">امروز</button></div>
+ <div class="panel" id="calendar-advanced-panel" style="margin-top:12px"><div class="section"><b id="calendarSelectedDate">خلاصه روز</b><button class="btn soft" type="button" onclick="calendarSelectToday()">امروز</button></div>
   <div class="grid"><div class="card"><small>عادت‌های انجام‌شده</small><h2 id="calHabits">۰</h2></div><div class="card"><small>کارهای تکمیل‌شده</small><h2 id="calTasks">۰</h2></div><div class="card"><small>فعالیت ورزشی</small><h2 id="calActivity">۰ دقیقه</h2></div><div class="card"><small>آب نوشیده‌شده</small><h2 id="calWater">۰ ml</h2></div></div>
   <div id="calendarTimeline" class="list" style="margin-top:10px"></div>
  </div>
@@ -537,6 +537,7 @@ function renderCalendar(){
  const offset=(first.getDay()+1)%7;for(let i=0;i<offset;i++)html+='<div class="calendar-empty"></div>';
  dates.forEach(({day,iso})=>{const has=calendarDayItems(iso).length>0,selected=iso===calendarSelected;html+='<button type="button" class="calendar-day '+(selected?'selected ':'')+(has?'has-activity':'')+'" onclick="calendarChoose(\''+iso+'\')"><span>'+fa(day)+'</span>'+(has?'<i></i>':'')+'</button>'});
  $('calendarGrid').innerHTML=html;$('calendarSelectedDate').textContent=pretty(calendarSelected);
+ const advanced=$('calendar-advanced-panel');if(advanced&&!window.PinkLifePremiumActive){advanced.innerHTML='<div class="muted">جزئیات کامل تاریخچه، آمار روزانه و مرور فعالیت‌ها با اشتراک پریمیوم باز می‌شود. 🔒</div><button class="btn" type="button" onclick="document.getElementById(\'premium-subscription-panel\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">فعال‌سازی پریمیوم</button>';return}
  const date=calendarSelected,done=db.habits.filter(h=>db.checks[h.id+'_'+date]).length,tasks=db.tasks.filter(t=>t.date===date&&t.done).length;
  const acts=(db.activities||[]).filter(x=>x.date===date),minutes=acts.reduce((n,x)=>n+(+x.minutes||0),0),water=(db.water&&db.water[date]||[]).reduce((n,x)=>n+(+x.amount||0),0);
  $('calHabits').textContent=fa(done)+' از '+fa(db.habits.length);$('calTasks').textContent=fa(tasks);$('calActivity').textContent=fa(minutes)+' دقیقه';$('calWater').textContent=fa(water)+' ml';
@@ -589,7 +590,7 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
   try{
    const payload={app:'Pink Life',backupVersion:1,createdAt:new Date().toISOString(),
     data:JSON.parse(localStorage.getItem('pink_planner_v1')||'{}'),
-    settings:{theme:localStorage.getItem('pink_life_theme')||'pink',
+    settings:{monthlyBudgets:JSON.parse(localStorage.getItem('pink_life_monthly_budget_v1')||'{}'),theme:localStorage.getItem('pink_life_theme')||'pink',
      userName:localStorage.getItem('pink_life_user_name_v2')||'',
      dailyNotifications:JSON.parse(localStorage.getItem(notifyKey)||'null'),profilePhoto:localStorage.getItem('pink_life_profile_photo_v1')||'',profileBio:localStorage.getItem('pink_life_profile_bio_v1')||'',customTheme:JSON.parse(localStorage.getItem('pink_life_custom_theme_v1')||'null')}};
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -614,7 +615,7 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
    const settings=payload.settings||{};
    if(typeof settings.theme==='string'&&['pink','nature','ocean','lavender','vanilla','midnight','custom'].includes(settings.theme))localStorage.setItem('pink_life_theme',settings.theme);
    if(typeof settings.userName==='string')localStorage.setItem('pink_life_user_name_v2',settings.userName);if(typeof settings.profilePhoto==='string'&&settings.profilePhoto.startsWith('data:image/'))localStorage.setItem('pink_life_profile_photo_v1',settings.profilePhoto);if(typeof settings.profileBio==='string')localStorage.setItem('pink_life_profile_bio_v1',settings.profileBio);if(settings.customTheme&&typeof settings.customTheme==='object')localStorage.setItem('pink_life_custom_theme_v1',JSON.stringify(settings.customTheme));
-   if(settings.dailyNotifications!==undefined)localStorage.setItem(notifyKey,JSON.stringify(settings.dailyNotifications));
+   if(settings.dailyNotifications!==undefined)localStorage.setItem(notifyKey,JSON.stringify(settings.dailyNotifications));if(settings.monthlyBudgets&&typeof settings.monthlyBudgets==='object')localStorage.setItem('pink_life_monthly_budget_v1',JSON.stringify(settings.monthlyBudgets));
    setStatus('اطلاعات بازیابی شد. برنامه در حال بارگذاری دوباره است…');
    setTimeout(()=>window.location.reload(),500);
   }catch(e){setStatus('این فایل پشتیبان معتبر نیست یا قابل خواندن نیست. اطلاعات فعلی تغییر نکرد.');}
@@ -812,6 +813,8 @@ bindPersianDates();
    const result=await api.subscriptionStatus();
    premiumActive=!!result.active;
    updatePremiumThemeLocks();
+   if(document.getElementById('premium-insights-content'))renderPremiumInsights();
+   if(document.getElementById('calendar-advanced-panel')&&document.getElementById('calendar').classList.contains('active'))renderCalendar();
    setPremiumStatus(premiumActive?'اشتراک پریمیوم فعاله 💗':'اشتراک فعالی پیدا نشد. برای بازکردن تم‌های ویژه، اشتراک ماهانه رو تهیه کن.');
    if(premiumActive){const saved=localStorage.getItem('pink_life_theme')||'';if(saved.startsWith('premium:'))applyPremiumTheme(saved.slice(8))}
    return premiumActive;
