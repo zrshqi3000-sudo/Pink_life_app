@@ -344,7 +344,7 @@ const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').fo
 const jalaliUTCFormatter=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
 function jalaliUTCParts(date){const v={};jalaliUTCFormatter.formatToParts(date).forEach(p=>{if(['year','month','day'].includes(p.type))v[p.type]=Number(p.value)});return v}
 function toPersianDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '';const v=jalaliUTCParts(new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)));return fa(v.year)+'/'+fa(v.month).padStart(2,'۰')+'/'+fa(v.day).padStart(2,'۰')}
-function fromPersianDate(value){if(!value)return '';const raw=String(value).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/-/g,'/').trim(),m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';const jy=+m[1],jm=+m[2],jd=+m[3];if(jy<1200||jy>1600||jm<1||jm>12||jd<1||jd>31)return '';const start=Date.UTC(jy+621,2,18,12);for(let i=0;i<370;i++){const d=new Date(start+i*86400000),v=jalaliUTCParts(d);if(v.year===jy&&v.month===jm&&v.day===jd)return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}return ''}
+const jalaliToIsoCache=new Map();function fromPersianDate(value){if(!value)return '';const raw=String(value).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/-/g,'/').trim();if(jalaliToIsoCache.has(raw))return jalaliToIsoCache.get(raw);const m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m){jalaliToIsoCache.set(raw,'');return ''}const jy=+m[1],jm=+m[2],jd=+m[3];if(jy<1200||jy>1600||jm<1||jm>12||jd<1||jd>31){jalaliToIsoCache.set(raw,'');return ''}const start=Date.UTC(jy+621,2,18,12);for(let i=0;i<370;i++){const d=new Date(start+i*86400000),v=jalaliUTCParts(d);if(v.year===jy&&v.month===jm&&v.day===jd){const iso=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');jalaliToIsoCache.set(raw,iso);return iso}}jalaliToIsoCache.set(raw,'');return ''}
 function todayFa(){return toPersianDate(today())}
 function bindPersianDates(root=document){root.querySelectorAll('input.persian-date').forEach(el=>{if(el.dataset.boundJalali)return;el.dataset.boundJalali='1';if(/^\d{4}-\d{2}-\d{2}$/.test(el.value))el.value=toPersianDate(el.value);el.addEventListener('blur',()=>{let iso=fromPersianDate(el.value);if(iso)el.value=toPersianDate(iso)})})}
 function normalizeFormDates(f){['date','deadline'].forEach(k=>{if(f[k])f[k]=fromPersianDate(f[k])||f[k]})}
@@ -434,7 +434,7 @@ const dailyLines=[
 const dailyOpeners=['برای امروز این را با خودت داشته باش:','یک یادآوری کوچک برای تو:','اگر امروز به یک جمله نیاز داشتی:','امروز این جمله را به خودت هدیه بده:','این هم پیام امروزت:'];
 function renderDailyQuote(){const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date());const part=k=>Number(parts.find(x=>x.type===k)?.value||1);const m=part('month'),d=part('day');const dayOfYear=(m<=6?(m-1)*31:186+(m-7)*30)+(d-1);const index=((dayOfYear%365)+365)%365;const opener=dailyOpeners[Math.floor(index/dailyLines.length)%dailyOpeners.length];$('dailyQuote').textContent=opener+' '+dailyLines[index%dailyLines.length]}
 
-function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',vision:'تابلوی آرزوها',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها',profile:'پروفایل من'};$('pageTitle').textContent=titles[p]||'پلنر من';renderAll()}
+function go(p){if(p==='more'){p='reports'}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p||(p==='reports'&&x.dataset.page==='more')));let titles={home:'خانه‌ی من',wellness:'سلامت روزانه',calendar:'تقویم و تاریخچه',habits:'عادت‌های من',tasks:'برنامه روزانه',goals:'هدف‌های من',vision:'تابلوی آرزوها',journal:'دفتر روزانه',mood:'حال‌و‌هوا',reading:'کتاب‌خوانی',expenses:'هزینه‌ها',reports:'گزارش‌ها',profile:'پروفایل من'};$('pageTitle').textContent=titles[p]||'پلنر من';renderPage(p)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 document.getElementById('topProfileButton').addEventListener('click',()=>go('profile'));
 function openModal(type,id=null){$('modal').dataset.type=type;$('modal').dataset.id=id||'';let fields='',titles={habit:'عادت جدید',task:'کار جدید',goal:'هدف جدید',reading:'ثبت مطالعه',expense:'ثبت هزینه'};$('modalTitle').textContent=titles[type];
@@ -443,7 +443,7 @@ if(type==='task')fields='<input name="name" required placeholder="عنوان ک�
 if(type==='goal')fields='<input name="name" required placeholder="عنوان هدف"><select name="goalType" id="goalType"><option value="normal">هدف معمولی</option><option value="money">💰 هدف پول جمع کردن</option></select><div class="formrow"><input name="deadline" type="text" inputmode="numeric" class="persian-date" placeholder="تاریخ پایان شمسی"><input name="target" type="number" min="1" placeholder="مقدار هدف"></div><input name="unit" id="goalUnit" placeholder="واحد، مثلاً صفحه یا جلسه">';
 if(type==='reading')fields='<input name="book" required placeholder="نام کتاب"><div class="formrow"><input name="pages" type="number" min="1" required placeholder="تعداد صفحه"><input name="date" type="text" inputmode="numeric" class="persian-date" placeholder="۱۴۰۵/۰۱/۰۱" value="'+todayFa()+'"></div>';
 if(type==='expense')fields='<input name="title" required placeholder="عنوان هزینه"><div class="formrow"><input name="amount" type="number" min="0" required placeholder="مبلغ به تومان"><input name="date" type="text" inputmode="numeric" class="persian-date" placeholder="۱۴۰۵/۰۱/۰۱" value="'+todayFa()+'"></div><input name="category" placeholder="دسته‌بندی، مثلاً خوراک">';
-$('modalFields').innerHTML=fields;$('modal').showModal()}
+$('modalFields').innerHTML=fields;bindPersianDates($('modalFields'));$('modal').showModal()}
 $('modalForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));normalizeFormDates(f);let type=$('modal').dataset.type,id=Date.now();
 if(type==='habit')db.habits.push({id,name:f.name.trim()});
 if(type==='task')db.tasks.push({id,name:f.name,date:f.date,time:f.time,priority:f.priority,done:false});
@@ -524,7 +524,8 @@ window.chooseVisionImage=id=>{const f=$('visionImageFile');f.dataset.targetId=St
 window.removeVisionImage=id=>{const v=db.visionBoard.find(x=>x.id===id);if(!v)return;const old=v.image;v.image='';try{persist();renderVision()}catch(e){v.image=old;alert('حذف عکس ذخیره نشد.')}};
 
 window.deleteVision=id=>{if(!confirm('این مورد از تابلوی آرزوها حذف بشه؟'))return;db.visionBoard=db.visionBoard.filter(v=>v.id!==id);persist();renderVision()};
-function renderAll(){renderHome();renderHabits();renderTasks();renderGoals();renderJournal();renderMood();renderReading();renderExpenses();renderReport();renderWellness();renderCalendar();renderVision()}
+function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:renderTasks,goals:renderGoals,journal:renderJournal,mood:renderMood,reading:renderReading,expenses:renderExpenses,reports:renderReport,wellness:renderWellness,calendar:renderCalendar,vision:renderVision};if(pages[p])pages[p]()}
+function renderAll(){const p=document.querySelector('.page.active')?.id||'home';if(p==='home')renderHome();else{renderHome();renderPage(p)}}
 function waterToday(){return db.water[today()]||[]}
 function renderWellness(){
  const entries=waterToday(),total=entries.reduce((n,x)=>n+(+x.amount||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
@@ -593,7 +594,6 @@ $('pl-save-name').addEventListener('click',()=>{let n=$('pl-change-name').value.
 })();
 
 bindPersianDates();
-new MutationObserver(()=>bindPersianDates()).observe(document.body,{childList:true,subtree:true});
 </script>
 <style>
 #pl-welcome{position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#fff3f8,#f1e8fb);display:none;align-items:center;justify-content:center;padding:22px}
