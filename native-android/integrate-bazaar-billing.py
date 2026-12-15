@@ -16,22 +16,22 @@ if not re.fullmatch(r"[A-Za-z0-9+/=]+", key):
 root_gradle = root / "build.gradle"
 g = root_gradle.read_text()
 if "org.jetbrains.kotlin:kotlin-gradle-plugin" not in g:
-    g = g.replace("dependencies {", "dependencies {\\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'", 1)
+    g = g.replace("dependencies {", "dependencies {\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'", 1)
 if "https://jitpack.io" not in g:
-    g = g.replace("mavenCentral()", "mavenCentral()\\n        maven { url 'https://jitpack.io' }")
+    g = g.replace("mavenCentral()", "mavenCentral()\n        maven { url 'https://jitpack.io' }")
 root_gradle.write_text(g)
 
 # Configure app Kotlin compilation, Poolakey and the RSA key as a generated build constant.
 a = app_gradle.read_text()
 if "kotlin-android" not in a:
-    a = a.replace("apply plugin: 'com.android.application'", "apply plugin: 'com.android.application'\\napply plugin: 'kotlin-android'")
+    a = a.replace("apply plugin: 'com.android.application'", "apply plugin: 'com.android.application'\napply plugin: 'kotlin-android'")
 if "implementation 'com.github.cafebazaar.Poolakey:poolakey:2.3.0'" not in a:
-    a = a.replace("dependencies {", "dependencies {\\n    implementation 'com.github.cafebazaar.Poolakey:poolakey:2.3.0'", 1)
+    a = a.replace("dependencies {", "dependencies {\n    implementation 'com.github.cafebazaar.Poolakey:poolakey:2.3.0'", 1)
 if "buildFeatures {" not in a:
-    a = a.replace("android {", "android {\\n    buildFeatures { buildConfig true }", 1)
+    a = a.replace("android {", "android {\n    buildFeatures { buildConfig true }", 1)
 if "BAZAAR_RSA_PUBLIC_KEY" not in a:
     escaped = key.replace("\\\\", "\\\\\\\\").replace('"', '\\"')
-    a = a.replace("defaultConfig {", "defaultConfig {\\n        buildConfigField 'String', 'BAZAAR_RSA_PUBLIC_KEY', '\\"' + escaped + '\\"'", 1)
+    a = a.replace("defaultConfig {", "defaultConfig {\n        buildConfigField 'String', 'BAZAAR_RSA_PUBLIC_KEY', '\\"' + escaped + '\\"'", 1)
 app_gradle.write_text(a)
 
 # Install the native bridge and register it in Capacitor 7's generated MainActivity.
