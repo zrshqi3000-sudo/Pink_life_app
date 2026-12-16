@@ -761,6 +761,8 @@ function renderTasks(){
  const list=$('taskList'),dateInput=$('taskDate'),filterInput=$('taskFilter');
  if(!list||!dateInput||!filterInput)return;
  if(!Array.isArray(db.tasks))db.tasks=[];
+ if(!dateInput.value)dateInput.value=todayFa();
+ if(!Array.isArray(db.tasks))db.tasks=[];
  const date=fromPersianDate(dateInput.value)||today(),filter=filterInput.value||'all';
  const arr=db.tasks.filter(t=>t&&typeof t==='object'&&String(t.date||'')===date&&(filter==='all'||(filter==='done'?!!t.done:!t.done))).sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
  list.innerHTML=arr.map(t=>'<div class="item"><input class="check" type="checkbox" '+(t.done?'checked':'')+' onchange="taskToggle('+Number(t.id)+',this.checked)"><div class="grow"><b style="'+(t.done?'text-decoration:line-through;color:#aa9ba2':'')+'">'+esc(t.name||'کار بدون عنوان')+'</b><small>'+[t.time,t.priority].filter(Boolean).map(esc).join(' · ')+'</small></div><button class="actions" onclick="deleteTask('+Number(t.id)+')">حذف</button></div>').join('')||'<div class="empty">برای این روز کاری ثبت نشده 🌷</div>';
@@ -855,6 +857,7 @@ function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:re
 function renderAll(){const p=document.querySelector('.page.active')?.id||'home';if(p==='home')renderHome();else{renderHome();renderPage(p)}}
 function waterToday(){const value=db.water&&db.water[today()];return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'):[]}
 function renderWellness(){
+ if(!Array.isArray(db.activities))db.activities=[];
  const entries=waterToday(),total=entries.reduce((n,x)=>n+(+x.amount||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
  $('waterTotal').textContent=fa(total);$('waterPct').textContent=fa(pct)+'٪';$('waterRing').style.setProperty('--deg',pct*3.6+'deg');$('waterProgress').style.width=pct+'%';
  $('waterRemaining').textContent=total>=target?'به هدف امروزت رسیدی 💗':'تا هدف روزانه '+fa(target-total)+' میلی‌لیتر باقی مونده';
