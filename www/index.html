@@ -594,7 +594,6 @@ body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em
 </section>
 <section class="page" id="profile">
  <div class="section"><h3>پروفایل من 💗</h3><span class="pill">شخصی و روی همین گوشی</span></div>
- <div class="panel"><b>پروفایل‌های این دستگاه</b><p class="muted">هر پروفایل دفتر، عادت‌ها، هدف‌ها و تنظیمات جداگانه دارد و اطلاعاتش روی همین گوشی ذخیره می‌شود.</p><div id="profileSwitcher" class="list"></div><div class="formrow"><input id="newProfileName" maxlength="28" placeholder="نام پروفایل جدید"><button class="btn" type="button" onclick="createPinkProfile()">افزودن</button></div><div id="multiProfileStatus" class="muted" role="status" style="margin-top:8px"></div></div>
  <div class="panel" style="text-align:center">
   <img id="profileAvatarPreview" src="pink_life_logo_icon.png" alt="تصویر پروفایل" style="width:104px;height:104px;border-radius:32px;object-fit:cover;background:var(--pink2);padding:3px">
   <div style="margin-top:12px"><input id="profilePhotoFile" type="file" accept="image/*" style="display:none"><button class="btn soft" id="profilePhotoChoose" type="button">انتخاب عکس پروفایل</button><button class="btn soft" id="profilePhotoRemove" type="button" style="margin-right:6px">حذف عکس</button></div>
@@ -612,11 +611,19 @@ body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n), today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, monthKey=d=>d.slice(0,7), pretty=d=>d?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'';
-const PINK_PROFILE_LIST='pink_life_profiles_v1',PINK_PROFILE_ACTIVE='pink_life_profile_active_v1';
-function pinkCaptureProfile(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!k.startsWith('pink_life_profiles_')&&k!==PINK_PROFILE_LIST&&k!==PINK_PROFILE_ACTIVE)d[k]=localStorage.getItem(k)}return d}
-function pinkRestoreProfile(d){for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==PINK_PROFILE_LIST&&k!==PINK_PROFILE_ACTIVE&&k!=='pink_life_pin_hash_v1')localStorage.removeItem(k)}Object.entries(d||{}).forEach(([k,v])=>localStorage.setItem(k,v))}
-function pinkInitProfiles(){let a;try{a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'null')}catch(e){}if(!Array.isArray(a)||!a.length){a=[{id:'default',name:localStorage.getItem('pink_life_user_name_v2')||'پروفایل من',snapshot:pinkCaptureProfile()}];localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,'default');return}const p=a.find(x=>x.id===localStorage.getItem(PINK_PROFILE_ACTIVE))||a[0];localStorage.setItem(PINK_PROFILE_ACTIVE,p.id);pinkRestoreProfile(p.snapshot||{})}
-pinkInitProfiles();
+// Single-user migration: never restore an old snapshot on launch, because it overwrites new data.
+(function pinkMigrateSingleProfile(){
+ const key='pink_life_user_name_v2';
+ if(!localStorage.getItem(key)){
+  try{
+   const list=JSON.parse(localStorage.getItem('pink_life_profiles_v1')||'[]');
+   const active=localStorage.getItem('pink_life_profile_active_v1');
+   const p=Array.isArray(list)?(list.find(x=>x&&x.id===active)||list[0]):null;
+   const saved=p?.snapshot?.[key];
+   if(typeof saved==='string'&&saved.trim())localStorage.setItem(key,saved.trim());
+  }catch(e){console.warn('Pink Life: name migration skipped',e)}
+ }
+})();
 const jalaliUTCFormatter=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
 function jalaliUTCParts(date){const v={};jalaliUTCFormatter.formatToParts(date).forEach(p=>{if(['year','month','day'].includes(p.type))v[p.type]=Number(p.value)});return v}
 function toPersianDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '';const v=jalaliUTCParts(new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)));return fa(v.year)+'/'+fa(v.month).padStart(2,'۰')+'/'+fa(v.day).padStart(2,'۰')}
@@ -1076,10 +1083,7 @@ bindPersianDates();
   oceanic:{bg:'#101f32',paper:'#1a3048',primary:'#54b8c5',text:'#e4f4f7',deep:'#9be2e8'}
  };
  function applyPremiumTheme(id){const t=premiumThemes[id];if(!t)return;const r=document.documentElement;r.dataset.theme='premium-'+id;r.style.setProperty('--bg',t.bg);r.style.setProperty('--paper',t.paper);r.style.setProperty('--rose',t.primary);r.style.setProperty('--pink',t.primary);r.style.setProperty('--deep',t.deep);r.style.setProperty('--ink',t.text);r.style.setProperty('--muted','#a9a2ad');r.style.setProperty('--pink2',t.primary+'22');r.style.setProperty('--line',t.primary+'44');r.style.setProperty('--shadow','0 12px 30px #0002');localStorage.setItem('pink_life_theme','premium-'+id)}
- function renderPinkProfiles(){const a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]'),id=localStorage.getItem(PINK_PROFILE_ACTIVE),w=$('profileSwitcher');if(!w)return;w.innerHTML='';a.forEach(p=>{const row=document.createElement('div');row.className='item';const label=document.createElement('div');label.className='grow';const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent=p.id===id?'پروفایل فعال':'ذخیره‌شده روی این دستگاه';label.append(b,small);row.append(label);if(p.id===id){const badge=document.createElement('span');badge.className='pill';badge.textContent='فعال';row.append(badge)}else{const btn=document.createElement('button');btn.className='btn soft';btn.type='button';btn.textContent='ورود';btn.onclick=()=>switchPinkProfile(p.id);row.append(btn)}w.append(row)})}
- window.switchPinkProfile=id=>{const a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]'),old=a.find(p=>p.id===localStorage.getItem(PINK_PROFILE_ACTIVE)),next=a.find(p=>p.id===id);if(!old||!next)return;old.snapshot=pinkCaptureProfile();localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,id);pinkRestoreProfile(next.snapshot||{});location.reload()};
- window.createPinkProfile=()=>{const n=$('newProfileName').value.trim(),a=JSON.parse(localStorage.getItem(PINK_PROFILE_LIST)||'[]');if(!n){$('multiProfileStatus').textContent='نام پروفایل را وارد کن.';return}if(a.length>=5){$('multiProfileStatus').textContent='حداکثر ۵ پروفایل می‌توانی بسازی.';return}const old=a.find(p=>p.id===localStorage.getItem(PINK_PROFILE_ACTIVE));if(old)old.snapshot=pinkCaptureProfile();const id='profile_'+Date.now(),blank={'pink_planner_v1':'{}','pink_life_user_name_v2':n};a.push({id,name:n,snapshot:blank});localStorage.setItem(PINK_PROFILE_LIST,JSON.stringify(a));localStorage.setItem(PINK_PROFILE_ACTIVE,id);pinkRestoreProfile(blank);location.reload()};
- renderPinkProfiles();
+ // Single profile only. Legacy snapshots are kept untouched as a safety copy.
  const allowedThemes=['signature','lavender-dream','disney','football','wizarding','spider-hero','gotham','premium-desert','premium-forest','premium-noir','premium-cyber','premium-ice','premium-academia','premium-terracotta','premium-citrus','premium-orchid','premium-oceanic'];
  const savedTheme=localStorage.getItem('pink_life_theme')||'signature';
  const activeTheme=allowedThemes.includes(savedTheme)?savedTheme:'signature';
