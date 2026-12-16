@@ -1117,6 +1117,6 @@ bindPersianDates();
  window.chooseVisionImage=id=>{vf.dataset.targetId=String(id);vf.click()};
  window.removeVisionImage=id=>{const v=db.visionBoard.find(x=>x.id===id);if(!v)return;const old=v.image;v.image='';try{persist();renderVision()}catch(e){v.image=old;alert('حذف عکس ذخیره نشد.')}};
 })();
-</script><script src="pink-life-enhancements.js"></script>
+</script><script src="pink-life-diagnostics.js"></script><script src="pink-life-enhancements.js"></script>
 
 </body></html>
