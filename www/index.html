@@ -610,7 +610,7 @@ body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em
 <div id="pink-app-lock" style="display:none;position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#fff1f7,#eee6fb);padding:24px;align-items:center;justify-content:center"><div class="panel" style="width:min(390px,100%);padding:24px;text-align:center;background:#fff"><div style="font-size:38px">🔐</div><h2>پینک لایف قفل است</h2><p class="muted">برای ادامه، رمز برنامه را وارد کن.</p><input id="pinkUnlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز عبور" style="width:100%;text-align:center;letter-spacing:8px;margin:12px 0"><button class="btn" id="pinkUnlockButton" type="button" style="width:100%">باز کردن برنامه</button><div id="pinkUnlockStatus" class="muted" role="status" style="margin-top:10px"></div></div></div>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
-const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n), today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, monthKey=d=>d.slice(0,7), pretty=d=>d?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'';
+const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n), today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, monthKey=d=>String(d??'').slice(0,7), pretty=d=>d?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'';
 // Single-user migration: never restore an old snapshot on launch, because it overwrites new data.
 (function pinkMigrateSingleProfile(){
  const key='pink_life_user_name_v2';
@@ -819,10 +819,11 @@ function calendarDayItems(date){
  db.expenses.filter(x=>x.date===date).forEach(x=>items.push('هزینه: '+fa(x.amount)+' تومان'));
  (db.activities||[]).filter(x=>x.date===date).forEach(x=>items.push('ورزش: '+x.type+'، '+fa(x.minutes)+' دقیقه'));
  (db.specialDays||[]).filter(x=>x.date===date).forEach(x=>items.push('روز خاص: '+x.title));
- (db.water&&db.water[date]||[]).forEach(x=>items.push('آب: '+fa(x.amount)+' میلی‌لیتر'));
+ (Array.isArray(db.water&&db.water[date])?db.water[date]:[]).forEach(x=>{if(x&&typeof x==='object')items.push('آب: '+fa(Number(x.amount)||0)+' میلی‌لیتر')});
  return items;
 }
 function renderCalendar(){
+ if(!Array.isArray(db.habits))db.habits=[];if(!Array.isArray(db.tasks))db.tasks=[];if(!Array.isArray(db.readings))db.readings=[];if(!Array.isArray(db.expenses))db.expenses=[];if(!Array.isArray(db.activities))db.activities=[];if(!Array.isArray(db.specialDays))db.specialDays=[];if(!db.water||typeof db.water!=='object'||Array.isArray(db.water))db.water={};
  const [jy,jm]=calendarMonth.split('-').map(Number),dates=[];
  for(let d=1;d<=31;d++){const iso=fromPersianDate(jy+'/'+jm+'/'+d);if(!iso)break;dates.push({day:d,iso})}
  if(!dates.length)return;
@@ -858,14 +859,16 @@ function renderAll(){const p=document.querySelector('.page.active')?.id||'home';
 function waterToday(){const value=db.water&&db.water[today()];return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'):[]}
 function renderWellness(){
  if(!Array.isArray(db.activities))db.activities=[];
- const entries=waterToday(),total=entries.reduce((n,x)=>n+(+x.amount||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
- $('waterTotal').textContent=fa(total);$('waterPct').textContent=fa(pct)+'٪';$('waterRing').style.setProperty('--deg',pct*3.6+'deg');$('waterProgress').style.width=pct+'%';
- $('waterRemaining').textContent=total>=target?'به هدف امروزت رسیدی 💗':'تا هدف روزانه '+fa(target-total)+' میلی‌لیتر باقی مونده';
- $('waterHistory').innerHTML=entries.slice().reverse().map(x=>'<div class="item"><div class="grow"><b>'+fa(x.amount)+' میلی‌لیتر</b><small>'+esc(x.time||'')+'</small></div><button class="actions" onclick="deleteWater('+x.id+')">حذف</button></div>').join('')||'<div class="empty">هنوز آبی برای امروز ثبت نکردی.</div>';
- const arr=db.activities.filter(x=>monthKey(x.date)===month).slice().reverse();
- $('activityMonthTotal').textContent=fa(arr.reduce((n,x)=>n+(+x.minutes||0),0));
- $('activityMonthCount').textContent=fa(arr.length);
- $('activityHistory').innerHTML=arr.slice(0,30).map(x=>'<div class="item"><div class="grow"><b>'+esc(x.type)+'</b><small>'+pretty(x.date)+' · '+fa(x.minutes)+' دقیقه</small></div><button class="actions" onclick="deleteActivity('+x.id+')">حذف</button></div>').join('')||'<div class="empty">هنوز فعالیتی ثبت نکردی.</div>';
+ db.activities=db.activities.filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+ const entries=waterToday(),total=entries.reduce((n,x)=>n+(Number(x.amount)||0),0),target=2000,pct=Math.min(100,Math.round(total/target*100));
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ set('waterTotal',fa(total));set('waterPct',fa(pct)+'٪');
+ const ring=$('waterRing'),progress=$('waterProgress');if(ring)ring.style.setProperty('--deg',pct*3.6+'deg');if(progress)progress.style.width=pct+'%';
+ set('waterRemaining',total>=target?'به هدف امروزت رسیدی 💗':'تا هدف روزانه '+fa(target-total)+' میلی‌لیتر باقی مونده');
+ const history=$('waterHistory');if(history)history.innerHTML=entries.slice().reverse().map(x=>'<div class="item"><div class="grow"><b>'+fa(Number(x.amount)||0)+' میلی‌لیتر</b><small>'+esc(x.time||'')+'</small></div><button class="actions" onclick="deleteWater('+Number(x.id||0)+')">حذف</button></div>').join('')||'<div class="empty">هنوز آبی برای امروز ثبت نکردی.</div>';
+ const arr=db.activities.filter(x=>typeof x.date==='string'&&monthKey(x.date)===month).slice().reverse();
+ set('activityMonthTotal',fa(arr.reduce((n,x)=>n+(Number(x.minutes)||0),0)));set('activityMonthCount',fa(arr.length));
+ const activityHistory=$('activityHistory');if(activityHistory)activityHistory.innerHTML=arr.slice(0,30).map(x=>'<div class="item"><div class="grow"><b>'+esc(x.type||'فعالیت')+'</b><small>'+pretty(x.date)+' · '+fa(Number(x.minutes)||0)+' دقیقه</small></div><button class="actions" onclick="deleteActivity('+Number(x.id||0)+')">حذف</button></div>').join('')||'<div class="empty">هنوز فعالیتی ثبت نکردی.</div>';
 }
 window.addWater=amount=>{if(!db.water[today()])db.water[today()]=[];db.water[today()].push({id:Date.now(),amount,time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})});persist();renderWellness();$('waterStatus').textContent='مقدار آب ثبت شد. آفرین که حواست به خودت هست 💗'};
 window.addCustomWater=()=>{const v=+$('waterCustom').value;if(!Number.isFinite(v)||v<1||v>5000){alert('مقدار باید بین ۱ تا ۵۰۰۰ میلی‌لیتر باشد.');return}addWater(Math.round(v));$('waterCustom').value=''};
