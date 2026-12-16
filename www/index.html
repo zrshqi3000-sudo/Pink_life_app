@@ -316,23 +316,13 @@ dialog h3{font-size:17px;font-weight:800;color:var(--deep);margin:0 0 16px}
 .theme-gallery .theme-choice:nth-child(5){--theme-accent:#c7a46d}
 .theme-gallery .theme-choice:nth-child(6){--theme-accent:#df5c6a}
 .theme-gallery .theme-choice:nth-child(7){--theme-accent:#d0ad60}
-#pl-more-overlay{position:fixed;inset:0;z-index:120;background:#24172270;backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;padding:12px}
-#pl-more-overlay.open{display:flex}
-#pl-more-sheet{width:min(100%,800px);max-height:min(78vh,700px);overflow:auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:28px 28px 22px 22px;background:var(--paper);box-shadow:0 -12px 55px #27152630;animation:plSheetIn .22s ease}
-@keyframes plSheetIn{from{transform:translateY(25px);opacity:.5}to{transform:translateY(0);opacity:1}}
-#pl-more-sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--deep);font-weight:800;font-size:16px}
-#pl-more-close{width:38px;height:38px;border:0;border-radius:13px;background:var(--pink2);color:var(--deep);font-size:20px}
-#pl-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-#pl-more-grid button{min-height:76px;padding:10px 5px;border:1px solid var(--line);border-radius:17px;background:color-mix(in srgb,var(--paper) 85%,var(--pink2));color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:10px}
-#pl-more-grid button span{font-size:20px}
-#pl-more-grid button:active{background:var(--pink2)}
-.nav{justify-content:space-around;overflow:visible}
-.nav button{flex:1 1 0;min-width:0;max-width:90px}
-@media(min-width:600px){#pl-more-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nav{position:fixed!important;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:100%;max-width:820px;display:flex;flex-wrap:nowrap;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;z-index:999;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 66px!important;min-width:66px!important;max-width:66px!important;min-height:54px;font-size:9px;white-space:nowrap;touch-action:pan-x}}
 
 /* Signature symbols give each themed skin its own visual language. */
 body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em;top:24vh;font-size:clamp(150px,42vw,330px);line-height:1;opacity:.07;filter:drop-shadow(0 10px 24px #0002)}
-.app,.nav{position:relative;z-index:1}
+.app{position:relative;z-index:1}.nav{position:fixed!important;z-index:999}
 :root[data-theme="disney"] body:before{content:"🏰";opacity:.10}
 :root[data-theme="football"] body:before{content:"⚽";opacity:.08}
 :root[data-theme="wizarding"] body:before{content:"⚡";opacity:.09}
@@ -574,7 +564,9 @@ body:before{content:"";position:fixed;z-index:0;pointer-events:none;right:-.08em
  </div>
 </section>
 
-<nav class="nav" id="nav" aria-label="ناوبری اصلی"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button type="button" id="pl-more-button"><span>•••</span>بیشتر</button></nav>
+<nav class="nav" id="nav" aria-label="ناوبری اصلی">
+<button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="calendar"><span>▦</span>تقویم</button><button data-page="habits"><span>☑</span>عادت‌ها</button><button data-page="tasks"><span>▤</span>کارها</button><button data-page="goals"><span>✧</span>اهداف</button><button data-page="wellness"><span>♡</span>سلامت</button><button data-page="vision"><span>☆</span>آرزوها</button><button data-page="journal"><span>📔</span>دفتر</button><button data-page="mood"><span>☁</span>حال‌وهوا</button><button data-page="reading"><span>📚</span>کتاب</button><button data-page="expenses"><span>💰</span>مالی</button><button data-page="reports"><span>◔</span>گزارش</button><button data-page="routines"><span>☀</span>روتین</button><button data-page="selfcare"><span>🌿</span>مراقبت</button><button data-page="focus"><span>⏱</span>تمرکز</button><button data-page="letters"><span>✉</span>نامه‌ها</button><button data-page="achievements"><span>🏅</span>دستاورد</button><button data-page="search"><span>⌕</span>جست‌وجو</button><button data-page="profile"><span>◉</span>پروفایل</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
+</nav>
 <div id="pink-app-lock" style="display:none;position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#fff1f7,#eee6fb);padding:24px;align-items:center;justify-content:center"><div class="panel" style="width:min(390px,100%);padding:24px;text-align:center;background:#fff"><div style="font-size:38px">🔐</div><h2>پینک لایف قفل است</h2><p class="muted">برای ادامه، رمز برنامه را وارد کن.</p><input id="pinkUnlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز عبور" style="width:100%;text-align:center;letter-spacing:8px;margin:12px 0"><button class="btn" id="pinkUnlockButton" type="button" style="width:100%">باز کردن برنامه</button><div id="pinkUnlockStatus" class="muted" role="status" style="margin-top:10px"></div></div></div>
 <dialog id="modal"><form id="modalForm"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn soft" onclick="modal.close()">انصراف</button><button class="btn" type="submit">ذخیره</button></div></form></dialog>
 <script>
@@ -1071,22 +1063,5 @@ bindPersianDates();
  window.removeVisionImage=id=>{const v=db.visionBoard.find(x=>x.id===id);if(!v)return;const old=v.image;v.image='';try{persist();renderVision()}catch(e){v.image=old;alert('حذف عکس ذخیره نشد.')}};
 })();
 </script><script src="pink-life-enhancements.js"></script>
-<script>
-(function(){
- const nav=document.getElementById('nav');if(!nav||document.getElementById('pl-more-overlay'))return;
- const all=[
- ['wellness','♡','سلامت'],['vision','☆','آرزوها'],['journal','♡','دفتر روزانه'],['mood','☁','حال‌و‌هوا'],['reading','📚','کتاب‌خوانی'],['expenses','💰','هزینه‌ها'],['reports','◔','گزارش‌ها'],['routines','☀','روتین‌ها'],['selfcare','🌿','مراقبت'],['focus','⏱','تمرکز'],['letters','✉','نامه آینده'],['achievements','🏅','دستاوردها'],['search','⌕','جست‌وجو'],['profile','◉','پروفایل'],['settings','⚙','تنظیمات']
- ];
- const overlay=document.createElement('div');overlay.id='pl-more-overlay';overlay.innerHTML='<section id="pl-more-sheet" role="dialog" aria-modal="true" aria-label="بخش‌های برنامه"><header><span>بخش‌های پینک لایف</span><button id="pl-more-close" type="button" aria-label="بستن">×</button></header><div id="pl-more-grid"></div></section>';document.body.appendChild(overlay);
- const grid=overlay.querySelector('#pl-more-grid');
- all.forEach(([page,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.page=page;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{overlay.classList.remove('open');if(typeof window.go==='function')window.go(page);});grid.appendChild(b)});
- const open=()=>{overlay.classList.add('open');overlay.querySelector('#pl-more-close').focus()};
- const close=()=>overlay.classList.remove('open');
- // Main navigation is bound once by the primary app script.
- nav.querySelector('#pl-more-button')?.addEventListener('click',open);
- overlay.querySelector('#pl-more-close').addEventListener('click',close);
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-})();
-</script>
+
 </body></html>
