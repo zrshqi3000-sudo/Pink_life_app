@@ -593,10 +593,15 @@ function bindPersianDates(root=document){root.querySelectorAll('input.persian-da
 function normalizeFormDates(f){['date','deadline'].forEach(k=>{if(f[k])f[k]=fromPersianDate(f[k])||f[k]})}
 const defaults={visionBoard:[],journalMeta:{},water:{},activities:[],specialDays:[],habits:[{id:1,name:'نوشیدن آب کافی'},{id:2,name:'مطالعه'},{id:3,name:'پیاده‌روی'},{id:4,name:'مرتب‌کردن اتاق'}],checks:{},tasks:[],goals:[],journals:{},moods:{},readings:[],expenses:[]};
 let db;try{db=JSON.parse(localStorage.getItem('pink_planner_v1'))||defaults}catch(e){db=defaults}
+if(!db||typeof db!=='object'||Array.isArray(db))db=defaults;
 for(const k in defaults)if(db[k]===undefined)db[k]=defaults[k];
-if(!Array.isArray(db.visionBoard))db.visionBoard=[];if(!db.water||typeof db.water!=='object')db.water={};if(!Array.isArray(db.activities))db.activities=[];if(!Array.isArray(db.specialDays))db.specialDays=[];if(!Array.isArray(db.specialDays))db.specialDays=[];if(!db.journalMeta||typeof db.journalMeta!=='object')db.journalMeta={};
+let pinkDbRepaired=false;
+['visionBoard','activities','specialDays','habits','tasks','goals','readings','expenses'].forEach(k=>{if(!Array.isArray(db[k])){db[k]=[];pinkDbRepaired=true}else{const clean=db[k].filter(x=>x&&typeof x==='object'&&!Array.isArray(x));if(clean.length!==db[k].length){db[k]=clean;pinkDbRepaired=true}}});
+['water','journalMeta','checks','journals','moods'].forEach(k=>{if(!db[k]||typeof db[k]!=='object'||Array.isArray(db[k])){db[k]={};pinkDbRepaired=true}});
+
 const currentISO=today(),currentJalali=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit'}).formatToParts(new Date(currentISO+'T12:00:00')),currentJParts={};currentJalali.forEach(x=>currentJParts[x.type]=x.value);let month=currentISO.slice(0,7),habitMonth=currentJParts.year+'-'+currentJParts.month,reportMonth=month,calendarMonth=currentJParts.year+'-'+currentJParts.month,calendarSelected=currentISO,selectedMood='';const moodSet=[['😄','عالی'],['🙂','خوب'],['😐','معمولی'],['😔','گرفته'],['😣','سخت']];
 function persist(){localStorage.setItem('pink_planner_v1',JSON.stringify(db))}
+if(pinkDbRepaired){try{persist()}catch(e){console.warn('Pink Life: repaired data could not be saved yet',e)}}
 // جمله‌ی روز: انتخاب بر اساس روز تقویم شمسی؛ آفلاین و ثابت در تمام همان روز.
 const dailyLines=[
 'قرار نیست همه‌چیز را امروز حل کنی؛ فقط قدم بعدی را بردار.',
@@ -802,7 +807,7 @@ const pinkWeeklyTemplates={"balanced":"شنبه: برنامه‌ریزی و کا
 function renderRoutines(){$('routine-content').style.display='block';let d={};try{d=JSON.parse(localStorage.getItem('pink_life_routines_v1')||'{}')}catch(e){}$('morningRoutine').value=d.morning||'';$('eveningRoutine').value=d.evening||'';$('weeklyTemplate').value=d.template||'balanced';$('weeklyRoutine').value=d.weekly||pinkWeeklyTemplates[$('weeklyTemplate').value]}
 window.saveRoutines=()=>{localStorage.setItem('pink_life_routines_v1',JSON.stringify({morning:$('morningRoutine').value.trim(),evening:$('eveningRoutine').value.trim(),template:$('weeklyTemplate').value,weekly:$('weeklyRoutine').value.trim()}));$('routineStatus').textContent='روتین‌ها و برنامه هفتگی ذخیره شدند. 🌷'};
 $('weeklyTemplate').addEventListener('change',()=>{$('weeklyRoutine').value=pinkWeeklyTemplates[$('weeklyTemplate').value]||''});
-function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:renderTasks,goals:renderGoals,journal:renderJournal,mood:renderMood,reading:renderReading,expenses:renderExpenses,reports:renderReport,wellness:renderWellness,calendar:renderCalendar,vision:renderVision,routines:renderRoutines,selfcare:()=>window.PinkLifeRenderers?.selfcare?.(),focus:()=>window.PinkLifeRenderers?.focus?.(),letters:()=>window.PinkLifeRenderers?.letters?.(),achievements:()=>window.PinkLifeRenderers?.achievements?.(),search:()=>window.PinkLifeRenderers?.search?.()};if(pages[p])pages[p]()}
+function renderPage(p){const pages={home:renderHome,habits:renderHabits,tasks:renderTasks,goals:renderGoals,journal:renderJournal,mood:renderMood,reading:renderReading,expenses:renderExpenses,reports:()=>{renderReport();window.PinkLifeRenderers?.reports?.()},wellness:renderWellness,calendar:renderCalendar,vision:renderVision,routines:renderRoutines,profile:()=>window.PinkLifeRenderers?.profile?.(),settings:()=>window.PinkLifeRenderers?.settings?.(),selfcare:()=>window.PinkLifeRenderers?.selfcare?.(),focus:()=>window.PinkLifeRenderers?.focus?.(),letters:()=>window.PinkLifeRenderers?.letters?.(),achievements:()=>window.PinkLifeRenderers?.achievements?.(),search:()=>window.PinkLifeRenderers?.search?.()};if(pages[p])pages[p]()}
 function renderAll(){const p=document.querySelector('.page.active')?.id||'home';if(p==='home')renderHome();else{renderHome();renderPage(p)}}
 function waterToday(){return db.water[today()]||[]}
 function renderWellness(){
@@ -1077,7 +1082,7 @@ bindPersianDates();
  all.forEach(([page,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.page=page;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{overlay.classList.remove('open');if(typeof window.go==='function')window.go(page);});grid.appendChild(b)});
  const open=()=>{overlay.classList.add('open');overlay.querySelector('#pl-more-close').focus()};
  const close=()=>overlay.classList.remove('open');
- nav.querySelectorAll('button[data-page]').forEach(b=>b.addEventListener('click',()=>{if(typeof window.go==='function')window.go(b.dataset.page)}));
+ // Main navigation is bound once by the primary app script.
  nav.querySelector('#pl-more-button')?.addEventListener('click',open);
  overlay.querySelector('#pl-more-close').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
